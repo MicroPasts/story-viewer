@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light dark;
+  overscroll-behavior: contain;
+}
+
+/* Custom thin scrollbars inside Shadow DOM */
+.story-scroll {
+  overscroll-behavior: contain;
+}
+
+.story-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.story-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.story-scroll::-webkit-scrollbar-thumb {
+  background: rgba(168, 162, 158, 0.35);
+  border-radius: 9999px;
+}
+
+.story-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.6);
+}
+
+/* Reader text-size scaling (overrides Tailwind rem utilities inside the viewer) */
+.story-scale-115 .text-xs { font-size: 0.8625rem !important; line-height: 1.35 !important; }
+.story-scale-115 .text-sm { font-size: 1.00625rem !important; line-height: 1.55 !important; }
+.story-scale-115 .text-base { font-size: 1.15rem !important; line-height: 1.6 !important; }
+.story-scale-115 .text-lg { font-size: 1.29375rem !important; line-height: 1.45 !important; }
+.story-scale-115 .text-xl { font-size: 1.4375rem !important; }
+.story-scale-115 .text-2xl { font-size: 1.725rem !important; }
+
+.story-scale-130 .text-xs { font-size: 0.975rem !important; line-height: 1.4 !important; }
+.story-scale-130 .text-sm { font-size: 1.1375rem !important; line-height: 1.6 !important; }
+.story-scale-130 .text-base { font-size: 1.3rem !important; line-height: 1.65 !important; }
+.story-scale-130 .text-lg { font-size: 1.4625rem !important; line-height: 1.5 !important; }
+.story-scale-130 .text-xl { font-size: 1.625rem !important; }
+.story-scale-130 .text-2xl { font-size: 1.95rem !important; }
+
+/* Curatorial accent colour themes */
+.story-accent-indigo .bg-teal-700, .story-accent-indigo .bg-teal-600 { background-color: #3730a3 !important; }
+.story-accent-indigo .text-teal-700, .story-accent-indigo .text-teal-800, .story-accent-indigo .text-teal-900 { color: #312e81 !important; }
+.story-accent-indigo .border-teal-700, .story-accent-indigo .border-teal-600, .story-accent-indigo .border-l-teal-700 { border-color: #3730a3 !important; }
+.story-accent-indigo .bg-teal-50 { background-color: #eef2ff !important; }
+
+.story-accent-amber .bg-teal-700, .story-accent-amber .bg-teal-600 { background-color: #b45309 !important; }
+.story-accent-amber .text-teal-700, .story-accent-amber .text-teal-800, .story-accent-amber .text-teal-900 { color: #92400e !important; }
+.story-accent-amber .border-teal-700, .story-accent-amber .border-teal-600, .story-accent-amber .border-l-teal-700 { border-color: #b45309 !important; }
+.story-accent-amber .bg-teal-50 { background-color: #fffbeb !important; }
+
+.story-accent-emerald .bg-teal-700, .story-accent-emerald .bg-teal-600 { background-color: #047857 !important; }
+.story-accent-emerald .text-teal-700, .story-accent-emerald .text-teal-800, .story-accent-emerald .text-teal-900 { color: #065f46 !important; }
+.story-accent-emerald .border-teal-700, .story-accent-emerald .border-teal-600, .story-accent-emerald .border-l-teal-700 { border-color: #047857 !important; }
+.story-accent-emerald .bg-teal-50 { background-color: #ecfdf5 !important; }
+
+.story-accent-rose .bg-teal-700, .story-accent-rose .bg-teal-600 { background-color: #be123c !important; }
+.story-accent-rose .text-teal-700, .story-accent-rose .text-teal-800, .story-accent-rose .text-teal-900 { color: #9f1239 !important; }
+.story-accent-rose .border-teal-700, .story-accent-rose .border-teal-600, .story-accent-rose .border-l-teal-700 { border-color: #be123c !important; }
+.story-accent-rose .bg-teal-50 { background-color: #fff1f2 !important; }
+
+/* Curated exhibition font presets */
+.story-font-inter { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
+.story-font-editorial { font-family: 'Plus Jakarta Sans', 'Avenir Next', ui-sans-serif, system-ui, sans-serif; }
+.story-font-humanist { font-family: 'Source Sans 3', 'Gill Sans', 'Trebuchet MS', ui-sans-serif, sans-serif; }
+.story-font-geometric { font-family: 'DM Sans', 'Avenir', 'Century Gothic', ui-sans-serif, sans-serif; }
+.story-font-accessible { font-family: 'Atkinson Hyperlegible', 'Verdana', ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.01em; }

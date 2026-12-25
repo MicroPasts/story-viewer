@@ -1,0 +1,117 @@
+{
+  "name": "@micropasts/story-viewer",
+  "version": "0.1.0",
+  "description": "Shadow DOM museum scrollytelling and narrative orchestrator web component and React library for @micropasts/* viewers",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "browserslist": [
+    "defaults"
+  ],
+  "main": "./dist/story-viewer.umd.cjs",
+  "module": "./dist/story-viewer.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/story-viewer.js",
+      "require": "./dist/story-viewer.umd.cjs"
+    },
+    "./web-component": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/story-viewer.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.docs.config.js",
+    "build": "vite build",
+    "build:docs": "vite build --config vite.docs.config.js",
+    "preview:docs": "vite preview --config vite.docs.config.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "scrollytelling",
+    "museum",
+    "cultural-heritage",
+    "iiif",
+    "3d",
+    "linked-art",
+    "provenance",
+    "dicom",
+    "rti",
+    "web-component",
+    "shadow-dom",
+    "micropasts"
+  ],
+  "author": "MicroPasts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/micropasts/story-viewer.git"
+  },
+  "homepage": "https://micropasts.github.io/story-viewer/",
+  "bugs": {
+    "url": "https://github.com/micropasts/story-viewer/issues"
+  },
+  "peerDependencies": {
+    "@micropasts/chrono-manifest": "*",
+    "@micropasts/dicom-viewer": "*",
+    "@micropasts/glb-model-viewer": "^1.0.36",
+    "@micropasts/iiif-manifest-summary": "*",
+    "@micropasts/iiif-viewer": "*",
+    "@micropasts/linked-art-viewer": "*",
+    "@micropasts/provenance-timeline": "*",
+    "@micropasts/rti-viewer": "*",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@micropasts/iiif-viewer": {
+      "optional": true
+    },
+    "@micropasts/iiif-manifest-summary": {
+      "optional": true
+    },
+    "@micropasts/glb-model-viewer": {
+      "optional": true
+    },
+    "@micropasts/linked-art-viewer": {
+      "optional": true
+    },
+    "@micropasts/provenance-timeline": {
+      "optional": true
+    },
+    "@micropasts/dicom-viewer": {
+      "optional": true
+    },
+    "@micropasts/rti-viewer": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true
+  }
+}

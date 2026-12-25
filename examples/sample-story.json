@@ -1,0 +1,64 @@
+{
+  "id": "story-roman-hoard-01",
+  "title": "Reading a Sealed Roman Charter & Hoard",
+  "subtitle": "Connecting archival text, 3D findspot, provenance, and surface inspection",
+  "theme": "auto",
+  "layout": "split-left",
+  "timeline": {
+    "title": "Custody & Discovery Spine",
+    "events": [
+      {
+        "id": "evt-0385-deposit",
+        "date": "c. 385 CE",
+        "title": "Hoard Deposition",
+        "actor": "Romano-British Estate"
+      },
+      {
+        "id": "evt-1892-acquisition",
+        "date": "1892-06-14",
+        "title": "Museum Acquisition",
+        "actor": "Department of Britain, Europe & Prehistory"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch-1",
+      "title": "The Object in Context",
+      "beats": [
+        {
+          "id": "beat-1",
+          "title": "Charter Overview",
+          "narrative": "Rich narrative copy supporting **Markdown**, inline citations, and collapsible long descriptions (> 300 chars).",
+          "viewer": "iiif",
+          "src": "https://example.org/manifest.json",
+          "viewState": {
+            "regionBox": [0.1, 0.2, 0.4, 0.3],
+            "canvasIndex": 0,
+            "layerOpacity": 1.0
+          },
+          "citations": [
+            { "label": "British Museum Record", "url": "https://www.britishmuseum.org/collection" }
+          ],
+          "audioCue": { "src": "", "label": "Curator note (0:42)" },
+          "timelineEventId": "evt-1892-acquisition"
+        },
+        {
+          "id": "beat-2",
+          "title": "3D Silver Vessel",
+          "narrative": "Calibrated 3D camera orbit focusing on the basal foot-ring and pierced lid.",
+          "viewer": "glb",
+          "src": "https://example.org/vessel.glb",
+          "viewState": {
+            "camera": {
+              "position": [2.2, 1.5, 2.8],
+              "target": [0, 0.35, 0],
+              "fov": 38
+            }
+          },
+          "timelineEventId": "evt-0385-deposit"
+        }
+      ]
+    }
+  ]
+}

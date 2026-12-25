@@ -243,7 +243,7 @@ export function StoryViewer({
       tabIndex={0}
       onKeyDown={handleKeyDown}
       role="region"
-      aria-label={story?.title || 'MicroPasts Story Viewer'}
+      aria-label={localize(story?.title, activeLang) || 'MicroPasts Story Viewer'}
       className={`${resolvedTheme === 'dark' ? 'dark' : ''} w-full h-full flex flex-col focus:outline-none overscroll-contain ${className}`}
     >
       <div
@@ -461,7 +461,7 @@ export function StoryViewer({
             </div>
             {story.chapters.map((ch) => (
               <div key={ch.id} className="space-y-1">
-                <p className="text-sm font-semibold text-slate-900">{ch.title}</p>
+                <p className="text-sm font-semibold text-slate-900">{localize(ch.title, activeLang)}</p>
                 <ul className="space-y-1 pl-2 border-l-2 border-slate-200">
                   {ch.beats.map((b) => {
                     const active = b.id === activeBeat?.id;
@@ -479,7 +479,7 @@ export function StoryViewer({
                               : 'text-slate-700 hover:bg-slate-100'
                           }`}
                         >
-                          {b.title}
+                          {localize(b.title, activeLang)}
                         </button>
                       </li>
                     );
@@ -652,8 +652,8 @@ export function StoryViewer({
                     key={b.id}
                     type="button"
                     onClick={() => handleSelectBeat(b.id)}
-                    title={`${idx + 1}. ${b.title}`}
-                    aria-label={`Jump to beat ${idx + 1}: ${b.title}`}
+                    title={`${idx + 1}. ${localize(b.title, activeLang)}`}
+                    aria-label={`Jump to beat ${idx + 1}: ${localize(b.title, activeLang)}`}
                     aria-current={active ? 'step' : undefined}
                     className={`w-2.5 h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${
                       active ? 'bg-teal-700 scale-125' : 'bg-slate-300 hover:bg-teal-500'

@@ -166,8 +166,12 @@ export function StoryViewer({
     containerRef: railRef,
     beatIds,
     activeBeatId: activeBeat?.id,
-    enabled: mode === 'guided' && resolvedLayout !== 'minimal',
-    onSelectBeat: (id) => goToBeat(id),
+    enabled: resolvedLayout !== 'minimal' && !folioCollapsed && !showChronoView,
+    layoutKey: `${resolvedLayout}:${folioCollapsed}:${showChronoView}`,
+    onSelectBeat: (id) => {
+      setHotspotTarget(null);
+      goToBeat(id, { snapToGuided: true });
+    },
   });
 
   const handleSelectBeat = useCallback(

@@ -64,6 +64,7 @@ async function resolvePreviewImage(beat) {
     }
   }
 
+  if (beat.viewer === 'image' && beat.src) return beat.src;
   if (beat.coverImage) return beat.coverImage;
   if (beat.media?.[0]?.type === 'image' && beat.media[0].src) return beat.media[0].src;
   return '';

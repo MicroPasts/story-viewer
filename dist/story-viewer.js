@@ -1,20 +1,20 @@
-import { jsxs as u, jsx as r, Fragment as Ae } from "react/jsx-runtime";
-import Z, { forwardRef as pt, createElement as De, useState as C, useMemo as ue, useEffect as q, useCallback as J, useRef as U } from "react";
-import { createRoot as qt } from "react-dom/client";
+import { jsxs as u, jsx as r, Fragment as Ee } from "react/jsx-runtime";
+import Z, { forwardRef as ht, createElement as Le, useState as E, useMemo as he, useEffect as H, useCallback as J, useRef as U } from "react";
+import { createRoot as Ft } from "react-dom/client";
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ft = (e) => e.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), ut = (...e) => e.filter((t, i, s) => !!t && t.trim() !== "" && s.indexOf(t) === i).join(" ").trim();
+const Ht = (e) => e.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), mt = (...e) => e.filter((t, i, s) => !!t && t.trim() !== "" && s.indexOf(t) === i).join(" ").trim();
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-var Ht = {
+var Vt = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
   height: 24,
@@ -31,7 +31,7 @@ var Ht = {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Vt = pt(
+const Kt = ht(
   ({
     color: e = "currentColor",
     size: t = 24,
@@ -39,22 +39,22 @@ const Vt = pt(
     absoluteStrokeWidth: s,
     className: l = "",
     children: n,
-    iconNode: p,
+    iconNode: d,
     ...a
-  }, o) => De(
+  }, o) => Le(
     "svg",
     {
       ref: o,
-      ...Ht,
+      ...Vt,
       width: t,
       height: t,
       stroke: e,
       strokeWidth: s ? Number(i) * 24 / Number(t) : i,
-      className: ut("lucide", l),
+      className: mt("lucide", l),
       ...a
     },
     [
-      ...p.map(([c, d]) => De(c, d)),
+      ...d.map(([c, p]) => Le(c, p)),
       ...Array.isArray(n) ? n : [n]
     ]
   )
@@ -65,12 +65,12 @@ const Vt = pt(
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const I = (e, t) => {
-  const i = pt(
-    ({ className: s, ...l }, n) => De(Vt, {
+const T = (e, t) => {
+  const i = ht(
+    ({ className: s, ...l }, n) => Le(Kt, {
       ref: n,
       iconNode: t,
-      className: ut(`lucide-${Ft(e)}`, s),
+      className: mt(`lucide-${Ht(e)}`, s),
       ...l
     })
   );
@@ -82,7 +82,7 @@ const I = (e, t) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Kt = I("ArrowRight", [
+const Ot = T("ArrowRight", [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ]);
@@ -92,7 +92,7 @@ const Kt = I("ArrowRight", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ut = I("BookOpen", [
+const Ut = T("BookOpen", [
   ["path", { d: "M12 7v14", key: "1akyts" }],
   [
     "path",
@@ -108,7 +108,7 @@ const Ut = I("BookOpen", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ot = I("Camera", [
+const Gt = T("Camera", [
   [
     "path",
     {
@@ -124,14 +124,14 @@ const Ot = I("Camera", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Be = I("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
+const qe = T("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Re = I("ChevronDown", [
+const je = T("ChevronDown", [
   ["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]
 ]);
 /**
@@ -140,7 +140,7 @@ const Re = I("ChevronDown", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Gt = I("ChevronLeft", [
+const Wt = T("ChevronLeft", [
   ["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]
 ]);
 /**
@@ -149,7 +149,7 @@ const Gt = I("ChevronLeft", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Wt = I("ChevronRight", [
+const Yt = T("ChevronRight", [
   ["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]
 ]);
 /**
@@ -158,14 +158,14 @@ const Wt = I("ChevronRight", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Le = I("ChevronUp", [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]);
+const Re = T("ChevronUp", [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]);
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Yt = I("CircleAlert", [
+const Jt = T("CircleAlert", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
   ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
@@ -176,7 +176,7 @@ const Yt = I("CircleAlert", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Jt = I("CircleHelp", [
+const Xt = T("CircleHelp", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
   ["path", { d: "M12 17h.01", key: "p32p05" }]
@@ -187,7 +187,7 @@ const Jt = I("CircleHelp", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const et = I("Clock", [
+const tt = T("Clock", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
 ]);
@@ -197,7 +197,7 @@ const et = I("Clock", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ht = I("Compass", [
+const gt = T("Compass", [
   [
     "path",
     {
@@ -213,7 +213,7 @@ const ht = I("Compass", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const mt = I("Copy", [
+const bt = T("Copy", [
   ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
   ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
 ]);
@@ -223,7 +223,7 @@ const mt = I("Copy", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const tt = I("Crosshair", [
+const rt = T("Crosshair", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["line", { x1: "22", x2: "18", y1: "12", y2: "12", key: "l9bcsi" }],
   ["line", { x1: "6", x2: "2", y1: "12", y2: "12", key: "13hhkx" }],
@@ -236,7 +236,7 @@ const tt = I("Crosshair", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Xt = I("Download", [
+const Qt = T("Download", [
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
   ["polyline", { points: "7 10 12 15 17 10", key: "2ggqvy" }],
   ["line", { x1: "12", x2: "12", y1: "15", y2: "3", key: "1vk2je" }]
@@ -247,7 +247,7 @@ const Xt = I("Download", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const qe = I("ExternalLink", [
+const Fe = T("ExternalLink", [
   ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
   ["path", { d: "M10 14 21 3", key: "gplh6r" }],
   ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
@@ -258,7 +258,7 @@ const qe = I("ExternalLink", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Qt = I("FastForward", [
+const Zt = T("FastForward", [
   ["polygon", { points: "13 19 22 12 13 5 13 19", key: "587y9g" }],
   ["polygon", { points: "2 19 11 12 2 5 2 19", key: "3pweh0" }]
 ]);
@@ -268,7 +268,7 @@ const Qt = I("FastForward", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Zt = I("Globe", [
+const er = T("Globe", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
   ["path", { d: "M2 12h20", key: "9i4pu4" }]
@@ -279,7 +279,7 @@ const Zt = I("Globe", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const er = I("Headphones", [
+const tr = T("Headphones", [
   [
     "path",
     {
@@ -294,7 +294,18 @@ const er = I("Headphones", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const tr = I("Link2", [
+const rr = T("Image", [
+  ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
+  ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
+  ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
+]);
+/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const ar = T("Link2", [
   ["path", { d: "M9 17H7A5 5 0 0 1 7 7h2", key: "8i5ue5" }],
   ["path", { d: "M15 7h2a5 5 0 1 1 0 10h-2", key: "1b9ql8" }],
   ["line", { x1: "8", x2: "16", y1: "12", y2: "12", key: "1jonct" }]
@@ -305,7 +316,7 @@ const tr = I("Link2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const rr = I("List", [
+const or = T("List", [
   ["path", { d: "M3 12h.01", key: "nlz23k" }],
   ["path", { d: "M3 18h.01", key: "1tta3j" }],
   ["path", { d: "M3 6h.01", key: "1rqtza" }],
@@ -319,7 +330,7 @@ const rr = I("List", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ar = I("Map", [
+const ir = T("Map", [
   [
     "path",
     {
@@ -336,7 +347,7 @@ const ar = I("Map", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const or = I("Maximize2", [
+const nr = T("Maximize2", [
   ["polyline", { points: "15 3 21 3 21 9", key: "mznyad" }],
   ["polyline", { points: "9 21 3 21 3 15", key: "1avn1i" }],
   ["line", { x1: "21", x2: "14", y1: "3", y2: "10", key: "ota7mn" }],
@@ -348,7 +359,7 @@ const or = I("Maximize2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const gt = I("Minimize2", [
+const ft = T("Minimize2", [
   ["polyline", { points: "4 14 10 14 10 20", key: "11kfnr" }],
   ["polyline", { points: "20 10 14 10 14 4", key: "rlmsce" }],
   ["line", { x1: "14", x2: "21", y1: "10", y2: "3", key: "o5lafz" }],
@@ -360,7 +371,7 @@ const gt = I("Minimize2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ir = I("Moon", [
+const sr = T("Moon", [
   ["path", { d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z", key: "a7tn18" }]
 ]);
 /**
@@ -369,7 +380,7 @@ const ir = I("Moon", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const nr = I("Package", [
+const lr = T("Package", [
   [
     "path",
     {
@@ -387,7 +398,7 @@ const nr = I("Package", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const sr = I("PanelLeftClose", [
+const cr = T("PanelLeftClose", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M9 3v18", key: "fh3hqa" }],
   ["path", { d: "m16 15-3-3 3-3", key: "14y99z" }]
@@ -398,7 +409,7 @@ const sr = I("PanelLeftClose", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const lr = I("PanelLeftOpen", [
+const dr = T("PanelLeftOpen", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M9 3v18", key: "fh3hqa" }],
   ["path", { d: "m14 9 3 3-3 3", key: "8010ee" }]
@@ -409,7 +420,7 @@ const lr = I("PanelLeftOpen", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const bt = I("Pause", [
+const wt = T("Pause", [
   ["rect", { x: "14", y: "4", width: "4", height: "16", rx: "1", key: "zuxfzm" }],
   ["rect", { x: "6", y: "4", width: "4", height: "16", rx: "1", key: "1okwgv" }]
 ]);
@@ -419,7 +430,7 @@ const bt = I("Pause", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ft = I("Play", [
+const yt = T("Play", [
   ["polygon", { points: "6 3 20 12 6 21 6 3", key: "1oa8hb" }]
 ]);
 /**
@@ -428,7 +439,7 @@ const ft = I("Play", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const cr = I("Presentation", [
+const pr = T("Presentation", [
   ["path", { d: "M2 3h20", key: "91anmk" }],
   ["path", { d: "M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3", key: "2k9sn8" }],
   ["path", { d: "m7 21 5-5 5 5", key: "bip4we" }]
@@ -439,7 +450,7 @@ const cr = I("Presentation", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const dr = I("Quote", [
+const ur = T("Quote", [
   [
     "path",
     {
@@ -461,7 +472,7 @@ const dr = I("Quote", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const pr = I("RotateCcw", [
+const hr = T("RotateCcw", [
   ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
   ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
 ]);
@@ -471,7 +482,7 @@ const pr = I("RotateCcw", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ur = I("Share2", [
+const mr = T("Share2", [
   ["circle", { cx: "18", cy: "5", r: "3", key: "gq8acd" }],
   ["circle", { cx: "6", cy: "12", r: "3", key: "w7nqdw" }],
   ["circle", { cx: "18", cy: "19", r: "3", key: "1xt0gg" }],
@@ -484,7 +495,7 @@ const ur = I("Share2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const hr = I("SlidersHorizontal", [
+const gr = T("SlidersHorizontal", [
   ["line", { x1: "21", x2: "14", y1: "4", y2: "4", key: "obuewd" }],
   ["line", { x1: "10", x2: "3", y1: "4", y2: "4", key: "1q6298" }],
   ["line", { x1: "21", x2: "12", y1: "12", y2: "12", key: "1iu8h1" }],
@@ -501,7 +512,7 @@ const hr = I("SlidersHorizontal", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const mr = I("Sun", [
+const br = T("Sun", [
   ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }],
   ["path", { d: "M12 2v2", key: "tus03m" }],
   ["path", { d: "M12 20v2", key: "1lh1kg" }],
@@ -518,7 +529,7 @@ const mr = I("Sun", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const gr = I("Type", [
+const fr = T("Type", [
   ["polyline", { points: "4 7 4 4 20 4 20 7", key: "1nosan" }],
   ["line", { x1: "9", x2: "15", y1: "20", y2: "20", key: "swin9y" }],
   ["line", { x1: "12", x2: "12", y1: "4", y2: "20", key: "1tx1rr" }]
@@ -529,7 +540,7 @@ const gr = I("Type", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const br = I("Volume2", [
+const wr = T("Volume2", [
   [
     "path",
     {
@@ -546,7 +557,7 @@ const br = I("Volume2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const fr = I("VolumeX", [
+const yr = T("VolumeX", [
   [
     "path",
     {
@@ -563,10 +574,10 @@ const fr = I("VolumeX", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const he = I("X", [
+const me = T("X", [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
-]), ua = [
+]), ba = [
   "iiif",
   "glb",
   "linked-art",
@@ -575,9 +586,10 @@ const he = I("X", [
   "dicom",
   "rti",
   "narrative",
-  "compare"
-], wt = ["folio", "split-left", "split-right", "overlay", "minimal"], yt = ["light", "dark", "auto"], wr = ["teal", "indigo", "amber", "emerald", "rose"], yr = ["inter", "editorial", "humanist", "geometric", "accessible"], ha = ["guided", "freeform"];
-function R(e, t = "en") {
+  "compare",
+  "image"
+], xt = ["folio", "split-left", "split-right", "overlay", "minimal"], vt = ["light", "dark", "auto"], xr = ["teal", "indigo", "amber", "emerald", "rose"], vr = ["inter", "editorial", "humanist", "geometric", "accessible"], fa = ["guided", "freeform"];
+function z(e, t = "en") {
   return typeof e == "string" ? e : e && typeof e == "object" && !Array.isArray(e) ? String(e[t] ?? e.en ?? Object.values(e)[0] ?? "") : "";
 }
 function ae(e = {}) {
@@ -589,14 +601,14 @@ function ae(e = {}) {
     fov: e.camera.fov !== void 0 ? Number(e.camera.fov) : void 0
   }), Array.isArray(e.regionBox) && e.regionBox.length === 4 && (t.regionBox = e.regionBox.map((i) => Math.max(0, Math.min(1, Number(i) || 0)))), e.canvasIndex !== void 0 && (t.canvasIndex = Math.max(0, parseInt(e.canvasIndex, 10) || 0)), e.zoom !== void 0 && (t.zoom = Number(e.zoom)), Array.isArray(e.center) && e.center.length === 2 && (t.center = [Number(e.center[0]) || 0, Number(e.center[1]) || 0]), e.lightAzimuth !== void 0 && (t.lightAzimuth = Number(e.lightAzimuth)), e.lightElevation !== void 0 && (t.lightElevation = Number(e.lightElevation)), e.shaderMode !== void 0 && (t.shaderMode = String(e.shaderMode)), e.sliceIndex !== void 0 && (t.sliceIndex = Math.max(0, parseInt(e.sliceIndex, 10) || 0)), e.preset !== void 0 && (t.preset = String(e.preset)), e.mprLayout !== void 0 && (t.mprLayout = String(e.mprLayout)), e.layerOpacity !== void 0 && (t.layerOpacity = Math.max(0, Math.min(1, Number(e.layerOpacity)))), e.selectedEntityId !== void 0 && (t.selectedEntityId = String(e.selectedEntityId)), t;
 }
-function xr(e) {
+function kr(e) {
   const t = [], i = [];
   if (!e || typeof e != "object" || Array.isArray(e))
     return { valid: !1, errors: ["Story manifest must be a JSON object."], warnings: i };
   (!e.title || typeof e.title != "string" && (typeof e.title != "object" || Array.isArray(e.title))) && t.push('Manifest requires a string or localized object "title".');
   const s = Array.isArray(e.chapters) && e.chapters.length > 0, l = Array.isArray(e.beats) && e.beats.length > 0;
-  !s && !l && t.push('Manifest must contain a non-empty "chapters" array (or "beats" array).'), e.theme && !yt.includes(e.theme) && i.push(`Unknown theme "${e.theme}"; defaulting to "auto".`), e.layout && !wt.includes(e.layout) && i.push(`Unknown layout "${e.layout}"; defaulting to "split-left".`);
-  const n = s ? e.chapters : l ? [{ id: "ch-1", title: e.title || "Story", beats: e.beats }] : [], p = /* @__PURE__ */ new Set();
+  !s && !l && t.push('Manifest must contain a non-empty "chapters" array (or "beats" array).'), e.theme && !vt.includes(e.theme) && i.push(`Unknown theme "${e.theme}"; defaulting to "auto".`), e.layout && !xt.includes(e.layout) && i.push(`Unknown layout "${e.layout}"; defaulting to "split-left".`);
+  const n = s ? e.chapters : l ? [{ id: "ch-1", title: e.title || "Story", beats: e.beats }] : [], d = /* @__PURE__ */ new Set();
   return n.forEach((a, o) => {
     if (!a || typeof a != "object") {
       t.push(`Chapter at index ${o} must be an object.`);
@@ -606,13 +618,13 @@ function xr(e) {
       t.push(`Chapter "${a.title || a.id || o}" must contain at least one beat.`);
       return;
     }
-    a.beats.forEach((c, d) => {
+    a.beats.forEach((c, p) => {
       if (!c || typeof c != "object") {
-        t.push(`Beat at chapter ${o}, index ${d} must be an object.`);
+        t.push(`Beat at chapter ${o}, index ${p} must be an object.`);
         return;
       }
-      const h = c.id || `beat-${o + 1}-${d + 1}`;
-      p.has(h) && i.push(`Duplicate beat id "${h}".`), p.add(h), (!c.viewer || typeof c.viewer != "string") && t.push(`Beat "${h}" is missing a "viewer" adapter identifier.`), !c.title && !c.narrative && i.push(`Beat "${h}" has neither "title" nor "narrative".`);
+      const h = c.id || `beat-${o + 1}-${p + 1}`;
+      d.has(h) && i.push(`Duplicate beat id "${h}".`), d.add(h), (!c.viewer || typeof c.viewer != "string") && t.push(`Beat "${h}" is missing a "viewer" adapter identifier.`), !c.title && !c.narrative && i.push(`Beat "${h}" has neither "title" nor "narrative".`);
     });
   }), {
     valid: t.length === 0,
@@ -620,16 +632,16 @@ function xr(e) {
     warnings: i
   };
 }
-function rt(e) {
-  const t = xr(e);
+function at(e) {
+  const t = kr(e);
   if (!t.valid)
     throw new Error(t.errors.join(" "));
   const s = (Array.isArray(e.chapters) && e.chapters.length > 0 ? e.chapters : [{ id: "ch-1", title: e.title || "Narrative", beats: e.beats || [] }]).map((l, n) => {
-    const p = l.id || `ch-${n + 1}`, a = (l.beats || []).map((o, c) => {
-      const d = o.id || `beat-${n + 1}-${c + 1}`;
+    const d = l.id || `ch-${n + 1}`, a = (l.beats || []).map((o, c) => {
+      const p = o.id || `beat-${n + 1}-${c + 1}`;
       return {
-        id: d,
-        chapterId: p,
+        id: p,
+        chapterId: d,
         chapterTitle: l.title || `Chapter ${n + 1}`,
         title: o.title || `Beat ${c + 1}`,
         narrative: o.narrative || "",
@@ -648,7 +660,7 @@ function rt(e) {
         audioCue: o.audioCue && typeof o.audioCue == "object" ? o.audioCue : null,
         compare: o.compare && typeof o.compare == "object" ? o.compare : null,
         hotspots: Array.isArray(o.hotspots) ? o.hotspots.filter((h) => h && h.label).map((h, y) => ({
-          id: h.id || `${d}-hs-${y + 1}`,
+          id: h.id || `${p}-hs-${y + 1}`,
           label: h.label,
           viewState: ae(h.viewState || {})
         })) : [],
@@ -672,7 +684,7 @@ function rt(e) {
       };
     });
     return {
-      id: p,
+      id: d,
       title: l.title || `Chapter ${n + 1}`,
       description: l.description || "",
       beats: a
@@ -685,15 +697,15 @@ function rt(e) {
     author: e.author || "",
     institution: e.institution || "",
     license: e.license || "CC-BY-4.0",
-    theme: yt.includes(e.theme) ? e.theme : "auto",
-    accent: wr.includes(e.accent) ? e.accent : "teal",
-    font: yr.includes(e.font) ? e.font : "inter",
+    theme: vt.includes(e.theme) ? e.theme : "auto",
+    accent: xr.includes(e.accent) ? e.accent : "teal",
+    font: vr.includes(e.font) ? e.font : "inter",
     logos: Array.isArray(e.logos) ? e.logos.filter((l) => l && l.url).map((l) => ({
       url: String(l.url),
       alt: l.alt ? String(l.alt) : "Institutional logo",
       href: l.href ? String(l.href) : ""
     })) : [],
-    layout: e.layout === "shorthand" ? "folio" : wt.includes(e.layout) ? e.layout : "split-left",
+    layout: e.layout === "shorthand" ? "folio" : xt.includes(e.layout) ? e.layout : "split-left",
     timeline: e.timeline && typeof e.timeline == "object" ? e.timeline : null,
     hero: e.hero && typeof e.hero == "object" ? e.hero : null,
     audioGuide: e.audioGuide && typeof e.audioGuide == "object" ? e.audioGuide : null,
@@ -702,7 +714,7 @@ function rt(e) {
     warnings: t.warnings
   };
 }
-function Ee(e) {
+function Ce(e) {
   if (!e || !Array.isArray(e.chapters)) return [];
   const t = [];
   return e.chapters.forEach((i, s) => {
@@ -716,12 +728,12 @@ function Ee(e) {
     });
   }), t;
 }
-function at() {
+function ot() {
   if (typeof window > "u") return null;
   const t = (window.location.hash || "").match(/beat=([^&]+)/);
   return t ? decodeURIComponent(t[1]) : null;
 }
-function vr(e) {
+function Nr(e) {
   if (!(typeof window > "u" || !e))
     try {
       const t = `#beat=${encodeURIComponent(e)}`;
@@ -729,193 +741,196 @@ function vr(e) {
     } catch {
     }
 }
-function kr({
+function Ar({
   src: e,
   storyData: t,
   initialBeat: i,
   initialMode: s = "guided",
   syncHash: l = !0,
   onStoryLoaded: n,
-  onBeatChange: p,
+  onBeatChange: d,
   onModeChange: a,
   onStoryError: o
 }) {
-  const [c, d] = C(null), [h, y] = C(!1), [m, w] = C(null), [g, k] = C(0), [x, N] = C(s === "freeform" ? "freeform" : "guided"), [f, S] = C(!1), [D, _] = C({}), E = ue(() => Ee(c), [c]), M = E[g] || null;
-  q(() => {
-    let z = !1;
-    async function H() {
-      if (w(null), t) {
+  const [c, p] = E(null), [h, y] = E(!1), [m, f] = E(null), [g, N] = E(0), [v, x] = E(s === "freeform" ? "freeform" : "guided"), [w, I] = E(!1), [L, $] = E({}), A = he(() => Ce(c), [c]), C = A[g] || null;
+  H(() => {
+    let P = !1;
+    async function j() {
+      if (f(null), t) {
         try {
-          const P = typeof t == "string" ? JSON.parse(t) : t, L = rt(P);
-          if (z) return;
-          d(L), n == null || n({ story: L, beatCount: Ee(L).length });
-        } catch (P) {
-          if (z) return;
-          const L = (P == null ? void 0 : P.message) || "Failed to parse storyData.";
-          w(L), o == null || o({ message: L });
+          const S = typeof t == "string" ? JSON.parse(t) : t, B = at(S);
+          if (P) return;
+          p(B), n == null || n({ story: B, beatCount: Ce(B).length });
+        } catch (S) {
+          if (P) return;
+          const B = (S == null ? void 0 : S.message) || "Failed to parse storyData.";
+          f(B), o == null || o({ message: B });
         }
         return;
       }
       if (!e) {
-        d(null);
+        p(null);
         return;
       }
       y(!0);
       try {
-        const P = await fetch(e);
-        if (!P.ok)
-          throw new Error(`HTTP ${P.status} while loading story manifest from ${e}`);
-        const L = await P.json(), W = rt(L);
-        if (z) return;
-        d(W), n == null || n({ story: W, beatCount: Ee(W).length });
-      } catch (P) {
-        if (z) return;
-        const L = (P == null ? void 0 : P.message) || "Failed to load story manifest.";
-        w(L), o == null || o({ message: L });
+        const S = await fetch(e);
+        if (!S.ok)
+          throw new Error(`HTTP ${S.status} while loading story manifest from ${e}`);
+        const B = await S.json(), W = at(B);
+        if (P) return;
+        p(W), n == null || n({ story: W, beatCount: Ce(W).length });
+      } catch (S) {
+        if (P) return;
+        const B = (S == null ? void 0 : S.message) || "Failed to load story manifest.";
+        f(B), o == null || o({ message: B });
       } finally {
-        z || y(!1);
+        P || y(!1);
       }
     }
-    return H(), () => {
-      z = !0;
+    return j(), () => {
+      P = !0;
     };
-  }, [e, t]), q(() => {
-    var L;
-    if (!E.length) return;
-    const H = (l ? at() : null) ?? i;
-    let P = 0;
-    if (H != null && H !== "") {
-      const W = E.findIndex((j) => j.id === String(H));
+  }, [e, t]), H(() => {
+    var B;
+    if (!A.length) return;
+    const j = (l ? ot() : null) ?? i;
+    let S = 0;
+    if (j != null && j !== "") {
+      const W = A.findIndex((q) => q.id === String(j));
       if (W >= 0)
-        P = W;
+        S = W;
       else {
-        const j = Number(H);
-        Number.isInteger(j) && j >= 0 && j < E.length && (P = j);
+        const q = Number(j);
+        Number.isInteger(q) && q >= 0 && q < A.length && (S = q);
       }
     }
-    k(P), _(ae(((L = E[P]) == null ? void 0 : L.viewState) || {}));
-  }, [c, i, l]), q(() => {
-    if (!l || !E.length) return;
-    const z = () => {
-      var L;
-      const H = at();
-      if (!H) return;
-      const P = E.findIndex((W) => W.id === H);
-      P >= 0 && P !== g && (k(P), _(ae(((L = E[P]) == null ? void 0 : L.viewState) || {})));
+    N(S), $(ae(((B = A[S]) == null ? void 0 : B.viewState) || {}));
+  }, [c, i, l]), H(() => {
+    if (!l || !A.length) return;
+    const P = () => {
+      var B;
+      const j = ot();
+      if (!j) return;
+      const S = A.findIndex((W) => W.id === j);
+      S >= 0 && S !== g && (N(S), $(ae(((B = A[S]) == null ? void 0 : B.viewState) || {})));
     };
-    return window.addEventListener("hashchange", z), () => window.removeEventListener("hashchange", z);
-  }, [l, E, g]);
-  const $ = J(
-    (z, { snapToGuided: H = !1 } = {}) => {
-      if (!E.length) return;
-      let P = g;
-      if (typeof z == "number")
-        P = Math.max(0, Math.min(E.length - 1, z));
-      else if (typeof z == "string") {
-        const W = E.findIndex((j) => j.id === z);
-        W >= 0 && (P = W);
+    return window.addEventListener("hashchange", P), () => window.removeEventListener("hashchange", P);
+  }, [l, A, g]);
+  const D = J(
+    (P, { snapToGuided: j = !1 } = {}) => {
+      if (!A.length) return;
+      let S = g;
+      if (typeof P == "number")
+        S = Math.max(0, Math.min(A.length - 1, P));
+      else if (typeof P == "string") {
+        const W = A.findIndex((q) => q.id === P);
+        W >= 0 && (S = W);
       }
-      const L = E[P];
-      L && (k(P), _(ae(L.viewState || {})), l && vr(L.id), H && x !== "guided" && (N("guided"), a == null || a({ mode: "guided", reason: "return-to-narrative" })), p == null || p({
-        beat: L,
-        index: P,
-        total: E.length,
-        chapterId: L.chapterId
+      const B = A[S];
+      B && (N(S), $(ae(B.viewState || {})), l && Nr(B.id), j && v !== "guided" && (x("guided"), a == null || a({ mode: "guided", reason: "return-to-narrative" })), d == null || d({
+        beat: B,
+        index: S,
+        total: A.length,
+        chapterId: B.chapterId
       }));
     },
-    [E, g, l, x, p, a]
-  ), F = J(() => {
-    g < E.length - 1 ? $(g + 1) : S(!1);
-  }, [g, E.length, $]), K = J(() => {
-    g > 0 && $(g - 1);
-  }, [g, $]), V = J(
-    (z, H = "user") => {
-      const P = z === "freeform" ? "freeform" : "guided";
-      P !== x && (N(P), P === "freeform" && S(!1), a == null || a({ mode: P, reason: H }));
+    [A, g, l, v, d, a]
+  ), V = J(() => {
+    g < A.length - 1 ? D(g + 1) : I(!1);
+  }, [g, A.length, D]), O = J(() => {
+    g > 0 && D(g - 1);
+  }, [g, D]), K = J(
+    (P, j = "user") => {
+      const S = P === "freeform" ? "freeform" : "guided";
+      S !== v && (x(S), S === "freeform" && I(!1), a == null || a({ mode: S, reason: j }));
     },
-    [x, a]
-  ), A = J(() => {
-    M && (_(ae(M.viewState || {})), N("guided"), a == null || a({ mode: "guided", reason: "return-to-narrative" }));
-  }, [M, a]), O = J(
-    (z) => {
-      z && typeof z == "object" && _((H) => ae({ ...H, ...z })), x === "guided" && (N("freeform"), S(!1), a == null || a({ mode: "freeform", reason: "stage-interaction" }));
+    [v, a]
+  ), R = J(() => {
+    C && ($(ae(C.viewState || {})), x("guided"), a == null || a({ mode: "guided", reason: "return-to-narrative" }));
+  }, [C, a]), _ = J(
+    (P) => {
+      P && typeof P == "object" && $((j) => ae({ ...j, ...P })), v === "guided" && (x("freeform"), I(!1), a == null || a({ mode: "freeform", reason: "stage-interaction" }));
     },
-    [x, a]
+    [v, a]
   );
-  return q(() => {
-    if (!f || x !== "guided" || !M) return;
-    const z = M.durationMs || 8e3, H = setTimeout(() => {
-      g < E.length - 1 ? $(g + 1) : S(!1);
-    }, z);
-    return () => clearTimeout(H);
-  }, [f, x, M, g, E.length, $]), {
+  return H(() => {
+    if (!w || v !== "guided" || !C) return;
+    const P = C.durationMs || 8e3, j = setTimeout(() => {
+      g < A.length - 1 ? D(g + 1) : I(!1);
+    }, P);
+    return () => clearTimeout(j);
+  }, [w, v, C, g, A.length, D]), {
     story: c,
-    beats: E,
-    activeBeat: M,
+    beats: A,
+    activeBeat: C,
     activeBeatIndex: g,
     loading: h,
     error: m,
-    mode: x,
-    isPlaying: f,
-    liveViewState: D,
-    setLiveViewState: _,
-    setIsPlaying: S,
-    setMode: V,
-    goToBeat: $,
-    nextBeat: F,
-    prevBeat: K,
-    returnToNarrative: A,
-    handleStageInteraction: O
+    mode: v,
+    isPlaying: w,
+    liveViewState: L,
+    setLiveViewState: $,
+    setIsPlaying: I,
+    setMode: K,
+    goToBeat: D,
+    nextBeat: V,
+    prevBeat: O,
+    returnToNarrative: R,
+    handleStageInteraction: _
   };
 }
-function Nr({
+function Er({
   containerRef: e,
   beatIds: t,
   activeBeatId: i,
   enabled: s = !0,
   onSelectBeat: l
 }) {
-  const n = U(/* @__PURE__ */ new Map()), p = U(!1), a = U(null), o = (d) => (h) => {
-    h ? n.current.set(d, h) : n.current.delete(d);
-  }, c = (d) => {
-    const h = n.current.get(d);
-    h && (p.current = !0, clearTimeout(a.current), h.scrollIntoView({ behavior: "smooth", block: "center" }), a.current = setTimeout(() => {
-      p.current = !1;
+  const n = U(/* @__PURE__ */ new Map()), d = U(!1), a = U(null), o = (p) => (h) => {
+    h ? n.current.set(p, h) : n.current.delete(p);
+  }, c = (p) => {
+    const h = n.current.get(p);
+    h && (d.current = !0, clearTimeout(a.current), h.scrollIntoView({ behavior: "smooth", block: "center" }), a.current = setTimeout(() => {
+      d.current = !1;
     }, 550));
   };
-  return q(() => {
+  return H(() => {
     if (!s || typeof IntersectionObserver > "u") return;
-    const d = (e == null ? void 0 : e.current) || null;
-    if (!d) return;
+    const p = (e == null ? void 0 : e.current) || null;
+    if (!p) return;
     const h = /* @__PURE__ */ new Map(), y = new IntersectionObserver(
       (m) => {
-        if (p.current) return;
-        m.forEach((k) => {
-          const x = k.target.getAttribute("data-beat-id");
-          x && h.set(x, k.isIntersecting ? k.intersectionRatio : 0);
+        if (d.current) return;
+        m.forEach((N) => {
+          const v = N.target.getAttribute("data-beat-id");
+          v && h.set(v, N.isIntersecting ? N.intersectionRatio : 0);
         });
-        let w = null, g = 0.45;
-        h.forEach((k, x) => {
-          k > g && (g = k, w = x);
-        }), w && w !== i && (l == null || l(w));
+        let f = null, g = 0.45;
+        h.forEach((N, v) => {
+          N > g && (g = N, f = v);
+        }), f && f !== i && (l == null || l(f));
       },
       {
-        root: d,
+        root: p,
         rootMargin: "-22% 0px -38% 0px",
         threshold: [0.25, 0.5, 0.75]
       }
     );
     return t.forEach((m) => {
-      const w = n.current.get(m);
-      w && y.observe(w);
+      const f = n.current.get(m);
+      f && y.observe(f);
     }), () => {
       y.disconnect(), clearTimeout(a.current);
     };
   }, [s, e, t.join("|"), i, l]), { registerCardRef: o, scrollToBeat: c };
 }
-const Ar = {
+const Cr = {
   id: "story-bm-egyptian-archaeology",
-  languages: ["en", "fr"],
+  languages: [
+    "en",
+    "fr"
+  ],
   title: {
     en: "Kingship, Ritual & Stone: Ancient Egypt in the British Museum",
     fr: "Royauté, rituel et pierre : l’Égypte ancienne au British Museum"
@@ -931,7 +946,8 @@ const Ar = {
   layout: "folio",
   hero: {
     badge: "British Museum · Egypt & Sudan",
-    ctaLabel: "Begin Exhibition"
+    ctaLabel: "Begin Exhibition",
+    image: "https://museologi.st/static/0360990bd214cf42ab30bb8c9aea9238/13088/british-museum.webp"
   },
   audioGuide: {
     title: "Curatorial Audio Tour — Egyptian Sculpture Gallery (Room 4)",
@@ -940,22 +956,166 @@ const Ar = {
   timeline: {
     title: "Egyptian Sculpture Gallery Chronology (2440 BCE – 2022)",
     events: [
-      { id: "evt-2440bce-ptahshepses", date: "c. 2440 BCE", year: -2440, lat: 29.8713, lng: 31.2164, title: "False Door of Ptahshepses Carved (EA682)", actor: "5th Dynasty Royal Workshops", place: "Saqqara, Egypt" },
-      { id: "evt-1370bce-prudhoe", date: "c. 1370 BCE", year: -1370, lat: 20.4396, lng: 30.3333, title: "Prudhoe Lions Erected at Soleb (EA1 & EA2)", actor: "Amenhotep III Workshops", place: "Soleb, Nubia (Sudan)" },
-      { id: "evt-1210bce-roy", date: "c. 1210 BCE", year: -1210, lat: 25.7188, lng: 32.6573, title: "Statue of Roy, High Priest of Amun (EA81)", actor: "19th Dynasty Theban Sculptors", place: "Karnak, Thebes, Egypt" },
-      { id: "evt-0680bce-taharqa", date: "c. 680 BCE", year: -680, lat: 19.1244, lng: 30.4956, title: "Ram of Amun Protecting King Taharqa (EA1779)", actor: "25th Dynasty Kushite Workshops", place: "Kawa, Nubia (Sudan)" },
-      { id: "evt-0645bce-nesptah", date: "c. 645 BCE", year: -645, lat: 25.7347, lng: 32.6128, title: "Offering Table of Nesptah Carved", actor: "Saite Period Theban Artisans", place: "Asasif, Thebes, Egypt" },
-      { id: "evt-0600bce-hapmen", date: "c. 600 BCE", year: -600, lat: 30.0444, lng: 31.2357, title: "Sarcophagus of Hapmen Inscribed (EA23)", actor: "26th Dynasty Funerary Workshop", place: "Lower Egypt" },
-      { id: "evt-0196bce-memphis", date: "196 BCE", year: -196, lat: 29.8447, lng: 31.2508, title: "Memphis Decree Inscribed (Rosetta Stone, EA24)", actor: "Priests of Memphis for Ptolemy V", place: "Memphis, Egypt" },
-      { id: "evt-1450-mamluk", date: "c. 1450 CE", year: 1450, lat: 31.4408, lng: 30.3822, title: "EA24 Built into Fort Julien Foundations", actor: "Mamluk Builders", place: "Rashid (Rosetta), Egypt" },
-      { id: "evt-1799-rosetta", date: "1799-07-15", year: 1799, lat: 31.4408, lng: 30.3822, title: "Rediscovery of the Rosetta Stone at Fort Julien", actor: "Pierre-François Bouchard", place: "Rashid (Rosetta), Egypt" },
-      { id: "evt-1801-alexandria", date: "1801-09", year: 1801, lat: 31.2001, lng: 29.9187, title: "Treaty of Alexandria Transfer (EA23 & EA24)", actor: "British & French Expeditions", place: "Alexandria, Egypt" },
-      { id: "evt-1802-bm", date: "1802-03", year: 1802, lat: 51.5194, lng: -0.127, title: "Presented to the British Museum by George III", actor: "The British Museum", place: "London, UK" },
-      { id: "evt-1822-champollion", date: "1822-09-27", year: 1822, lat: 48.8566, lng: 2.3522, title: "Lettre à M. Dacier: Decipherment of Hieroglyphs", actor: "Jean-François Champollion", place: "Paris, France" },
-      { id: "evt-1835-prudhoe", date: "1835", year: 1835, lat: 18.5364, lng: 31.8286, title: "Prudhoe Lions Donated to British Museum", actor: "Lord Prudhoe (Algernon Percy)", place: "Jebel Barkal → London" },
-      { id: "evt-1933-kawa", date: "1933", year: 1933, lat: 19.1244, lng: 30.4956, title: "Kawa Excavations & Accession of EA1779", actor: "Prof. Francis Llewellyn Griffith", place: "Kawa → London" },
-      { id: "evt-1999-cleaning", date: "1999", year: 1999, lat: 51.5194, lng: -0.127, title: "Conservation Cleaning of EA24 Surface", actor: "BM Department of Conservation", place: "London, UK" },
-      { id: "evt-2022-rosetta200", date: "2022", year: 2022, lat: 51.5194, lng: -0.127, title: "Hieroglyphs: Unlocking Ancient Egypt", actor: "The British Museum", place: "London, UK" }
+      {
+        id: "evt-2440bce-ptahshepses",
+        date: "c. 2440 BCE",
+        year: -2440,
+        lat: 29.8713,
+        lng: 31.2164,
+        title: "False Door of Ptahshepses Carved (EA682)",
+        actor: "5th Dynasty Royal Workshops",
+        place: "Saqqara, Egypt"
+      },
+      {
+        id: "evt-1370bce-prudhoe",
+        date: "c. 1370 BCE",
+        year: -1370,
+        lat: 20.4396,
+        lng: 30.3333,
+        title: "Prudhoe Lions Erected at Soleb (EA1 & EA2)",
+        actor: "Amenhotep III Workshops",
+        place: "Soleb, Nubia (Sudan)"
+      },
+      {
+        id: "evt-1210bce-roy",
+        date: "c. 1210 BCE",
+        year: -1210,
+        lat: 25.7188,
+        lng: 32.6573,
+        title: "Statue of Roy, High Priest of Amun (EA81)",
+        actor: "19th Dynasty Theban Sculptors",
+        place: "Karnak, Thebes, Egypt"
+      },
+      {
+        id: "evt-0680bce-taharqa",
+        date: "c. 680 BCE",
+        year: -680,
+        lat: 19.1244,
+        lng: 30.4956,
+        title: "Ram of Amun Protecting King Taharqa (EA1779)",
+        actor: "25th Dynasty Kushite Workshops",
+        place: "Kawa, Nubia (Sudan)"
+      },
+      {
+        id: "evt-0645bce-nesptah",
+        date: "c. 645 BCE",
+        year: -645,
+        lat: 25.7347,
+        lng: 32.6128,
+        title: "Offering Table of Nesptah Carved",
+        actor: "Saite Period Theban Artisans",
+        place: "Asasif, Thebes, Egypt"
+      },
+      {
+        id: "evt-0600bce-hapmen",
+        date: "c. 600 BCE",
+        year: -600,
+        lat: 30.0444,
+        lng: 31.2357,
+        title: "Sarcophagus of Hapmen Inscribed (EA23)",
+        actor: "26th Dynasty Funerary Workshop",
+        place: "Lower Egypt"
+      },
+      {
+        id: "evt-0196bce-memphis",
+        date: "196 BCE",
+        year: -196,
+        lat: 29.8447,
+        lng: 31.2508,
+        title: "Memphis Decree Inscribed (Rosetta Stone, EA24)",
+        actor: "Priests of Memphis for Ptolemy V",
+        place: "Memphis, Egypt"
+      },
+      {
+        id: "evt-1450-mamluk",
+        date: "c. 1450 CE",
+        year: 1450,
+        lat: 31.4408,
+        lng: 30.3822,
+        title: "EA24 Built into Fort Julien Foundations",
+        actor: "Mamluk Builders",
+        place: "Rashid (Rosetta), Egypt"
+      },
+      {
+        id: "evt-1799-rosetta",
+        date: "1799-07-15",
+        year: 1799,
+        lat: 31.4408,
+        lng: 30.3822,
+        title: "Rediscovery of the Rosetta Stone at Fort Julien",
+        actor: "Pierre-François Bouchard",
+        place: "Rashid (Rosetta), Egypt"
+      },
+      {
+        id: "evt-1801-alexandria",
+        date: "1801-09",
+        year: 1801,
+        lat: 31.2001,
+        lng: 29.9187,
+        title: "Treaty of Alexandria Transfer (EA23 & EA24)",
+        actor: "British & French Expeditions",
+        place: "Alexandria, Egypt"
+      },
+      {
+        id: "evt-1802-bm",
+        date: "1802-03",
+        year: 1802,
+        lat: 51.5194,
+        lng: -0.127,
+        title: "Presented to the British Museum by George III",
+        actor: "The British Museum",
+        place: "London, UK"
+      },
+      {
+        id: "evt-1822-champollion",
+        date: "1822-09-27",
+        year: 1822,
+        lat: 48.8566,
+        lng: 2.3522,
+        title: "Lettre à M. Dacier: Decipherment of Hieroglyphs",
+        actor: "Jean-François Champollion",
+        place: "Paris, France"
+      },
+      {
+        id: "evt-1835-prudhoe",
+        date: "1835",
+        year: 1835,
+        lat: 18.5364,
+        lng: 31.8286,
+        title: "Prudhoe Lions Donated to British Museum",
+        actor: "Lord Prudhoe (Algernon Percy)",
+        place: "Jebel Barkal → London"
+      },
+      {
+        id: "evt-1933-kawa",
+        date: "1933",
+        year: 1933,
+        lat: 19.1244,
+        lng: 30.4956,
+        title: "Kawa Excavations & Accession of EA1779",
+        actor: "Prof. Francis Llewellyn Griffith",
+        place: "Kawa → London"
+      },
+      {
+        id: "evt-1999-cleaning",
+        date: "1999",
+        year: 1999,
+        lat: 51.5194,
+        lng: -0.127,
+        title: "Conservation Cleaning of EA24 Surface",
+        actor: "BM Department of Conservation",
+        place: "London, UK"
+      },
+      {
+        id: "evt-2022-rosetta200",
+        date: "2022",
+        year: 2022,
+        lat: 51.5194,
+        lng: -0.127,
+        title: "Hieroglyphs: Unlocking Ancient Egypt",
+        actor: "The British Museum",
+        place: "London, UK"
+      }
     ]
   },
   chapters: [
@@ -988,7 +1148,11 @@ In the chapters ahead, explore **seven interactive 3D monuments** from the Briti
           viewer: "narrative",
           src: "",
           date: "c. 2440 BCE",
-          location: { place: "London, UK", lat: 51.5194, lng: -0.127 },
+          location: {
+            place: "London, UK",
+            lat: 51.5194,
+            lng: -0.127
+          },
           citations: [
             {
               label: "British Museum — Egyptian Sculpture (Room 4)",
@@ -1013,7 +1177,11 @@ In Old Kingdom funerary belief, a false door was a ritual threshold between the 
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/false-door-of-ptahshepses-482d017409764141accdbd257faf17b0",
           date: "c. 2440 BCE",
-          location: { place: "Saqqara, Egypt", lat: 29.8713, lng: 31.2164 },
+          location: {
+            place: "Saqqara, Egypt",
+            lat: 29.8713,
+            lng: 31.2164
+          },
           prompt: {
             question: {
               en: "Why was this limestone monument painted to resemble speckled pink granite?",
@@ -1062,7 +1230,11 @@ Originally paired with its twin (**EA1**) to guard the entrance of Amenhotep III
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/the-left-prudhoe-lion-9ce750612c4e47daa11b5ce4656ad58e",
           date: "c. 1370 BCE",
-          location: { place: "Soleb, Nubia (Sudan)", lat: 20.4396, lng: 30.3333 },
+          location: {
+            place: "Soleb, Nubia (Sudan)",
+            lat: 20.4396,
+            lng: 30.3333
+          },
           prompt: {
             question: {
               en: "What makes the pose of the Prudhoe Lion unusual compared to most earlier Egyptian royal guardian statues?",
@@ -1106,7 +1278,11 @@ Carved in dark **granodiorite**, this compact **block statue** wraps Roy in a he
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/a-statue-of-roy-high-priest-of-amun-55fc3feb375842779c07c2a9b4b9f5ea",
           date: "c. 1210 BCE",
-          location: { place: "Karnak, Thebes, Egypt", lat: 25.7188, lng: 32.6573 },
+          location: {
+            place: "Karnak, Thebes, Egypt",
+            lat: 25.7188,
+            lng: 32.6573
+          },
           citations: [
             {
               label: "British Museum Collection Record EA81",
@@ -1145,7 +1321,11 @@ Rotate the 3D model to look directly beneath the ram’s massive chin: nestled s
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/statue-of-the-ram-of-amun-35d49b6d599045d6ba1dd41999b0012e",
           date: "c. 680 BCE",
-          location: { place: "Kawa, Nubia (Sudan)", lat: 19.1244, lng: 30.4956 },
+          location: {
+            place: "Kawa, Nubia (Sudan)",
+            lat: 19.1244,
+            lng: 30.4956
+          },
           prompt: {
             question: {
               en: "Why is the statue of Pharaoh Taharqa carved so much smaller than the ram of Amun?",
@@ -1184,7 +1364,11 @@ Orbit above the flat upper surface to examine the carved relief menu of eternal 
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/offering-table-of-nesptah-41b4e7d9085b41788f96dbd85c41c0d3",
           date: "c. 645 BCE",
-          location: { place: "Asasif, Thebes, Egypt", lat: 25.7347, lng: 32.6128 },
+          location: {
+            place: "Asasif, Thebes, Egypt",
+            lat: 25.7347,
+            lng: 32.6128
+          },
           citations: [
             {
               label: "3D Source Data (GitHub · CC-BY-NC-SA)",
@@ -1215,7 +1399,11 @@ Centuries later in medieval Cairo, a circular drainage hole was drilled through 
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/sarcophagus-c0bf465753ef4a76b2aff585e14b28de",
           date: "c. 600 BCE",
-          location: { place: "Cairo, Egypt", lat: 30.0444, lng: 31.2357 },
+          location: {
+            place: "Cairo, Egypt",
+            lat: 30.0444,
+            lng: 31.2357
+          },
           prompt: {
             question: {
               en: "What physical modification on the sarcophagus reveals its later medieval reuse in Cairo?",
@@ -1269,7 +1457,11 @@ Spin the model around to examine its **roughly dressed reverse** (intended to st
           viewer: "glb",
           src: "https://sketchfab.com/3d-models/the-rosetta-stone-1e03509704a3490e99a173e53b93e282",
           date: "196 BCE",
-          location: { place: "Memphis, Egypt", lat: 29.8447, lng: 31.2508 },
+          location: {
+            place: "Memphis, Egypt",
+            lat: 29.8447,
+            lng: 31.2508
+          },
           citations: [
             {
               label: "British Museum Collection Record EA24",
@@ -1298,9 +1490,18 @@ The upper register preserves fourteen lines of sacred **hieroglyphs**, while the
           viewer: "iiif",
           src: "https://micropasts.github.io/iiif-viewer/examples/rosetta-stone-manifest.json",
           date: "1799-07-15",
-          location: { place: "Rashid (Rosetta), Egypt", lat: 31.4408, lng: 30.3822 },
+          location: {
+            place: "Rashid (Rosetta), Egypt",
+            lat: 31.4408,
+            lng: 30.3822
+          },
           viewState: {
-            regionBox: [0.1, 0.06, 0.8, 0.5],
+            regionBox: [
+              0.1,
+              0.06,
+              0.8,
+              0.5
+            ],
             canvasIndex: 0,
             layerOpacity: 1
           },
@@ -1315,7 +1516,12 @@ The upper register preserves fourteen lines of sacred **hieroglyphs**, while the
             },
             focusViewState: {
               canvasIndex: 0,
-              regionBox: [0.18, 0.08, 0.64, 0.24]
+              regionBox: [
+                0.18,
+                0.08,
+                0.64,
+                0.24
+              ]
             }
           },
           citations: [
@@ -1349,9 +1555,18 @@ Because scholars could read Greek immediately, this closing clause proved that a
           viewer: "iiif",
           src: "https://micropasts.github.io/iiif-viewer/examples/rosetta-stone-manifest.json",
           date: "1822-09-27",
-          location: { place: "Paris, France", lat: 48.8566, lng: 2.3522 },
+          location: {
+            place: "Paris, France",
+            lat: 48.8566,
+            lng: 2.3522
+          },
           viewState: {
-            regionBox: [0.14, 0.6, 0.72, 0.34],
+            regionBox: [
+              0.14,
+              0.6,
+              0.72,
+              0.34
+            ],
             canvasIndex: 0,
             layerOpacity: 1
           },
@@ -1366,7 +1581,12 @@ Because scholars could read Greek immediately, this closing clause proved that a
             },
             focusViewState: {
               canvasIndex: 0,
-              regionBox: [0.16, 0.76, 0.68, 0.16]
+              regionBox: [
+                0.16,
+                0.76,
+                0.68,
+                0.16
+              ]
             }
           },
           citations: [
@@ -1403,7 +1623,11 @@ Synchronized with the 16-event timeline strip below and the **ChronoMap** view i
           viewer: "provenance",
           src: "",
           date: "1802-03",
-          location: { place: "London, UK", lat: 51.5194, lng: -0.127 },
+          location: {
+            place: "London, UK",
+            lat: 51.5194,
+            lng: -0.127
+          },
           data: {
             "@context": "https://linked.art/ns/v1/linked-art.json",
             id: "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture",
@@ -1412,27 +1636,67 @@ Synchronized with the 16-event timeline strip below and the **ChronoMap** view i
             produced_by: {
               type: "Production",
               _label: "Old Kingdom to Ptolemaic Stone Monuments",
-              timespan: { type: "TimeSpan", _label: "2440–196 BCE", begin_of_the_begin: "-2440-01-01", end_of_the_end: "-0196-12-31" },
-              took_place_at: [{ type: "Place", _label: "Nile Valley (Egypt & Nubia)" }]
+              timespan: {
+                type: "TimeSpan",
+                _label: "2440–196 BCE",
+                begin_of_the_begin: "-2440-01-01",
+                end_of_the_end: "-0196-12-31"
+              },
+              took_place_at: [
+                {
+                  type: "Place",
+                  _label: "Nile Valley (Egypt & Nubia)"
+                }
+              ]
             },
             changed_ownership_through: [
               {
                 type: "Acquisition",
                 _label: "Treaty of Alexandria & Royal Presentation (EA23, EA24)",
-                timespan: { type: "TimeSpan", _label: "1802", begin_of_the_begin: "1802-01-01", end_of_the_end: "1802-12-31" },
-                transferred_title_to: [{ type: "Group", _label: "The British Museum" }]
+                timespan: {
+                  type: "TimeSpan",
+                  _label: "1802",
+                  begin_of_the_begin: "1802-01-01",
+                  end_of_the_end: "1802-12-31"
+                },
+                transferred_title_to: [
+                  {
+                    type: "Group",
+                    _label: "The British Museum"
+                  }
+                ]
               },
               {
                 type: "Acquisition",
                 _label: "Prudhoe Lions Gift (EA1 & EA2)",
-                timespan: { type: "TimeSpan", _label: "1835", begin_of_the_begin: "1835-01-01", end_of_the_end: "1835-12-31" },
-                transferred_title_to: [{ type: "Group", _label: "The British Museum" }]
+                timespan: {
+                  type: "TimeSpan",
+                  _label: "1835",
+                  begin_of_the_begin: "1835-01-01",
+                  end_of_the_end: "1835-12-31"
+                },
+                transferred_title_to: [
+                  {
+                    type: "Group",
+                    _label: "The British Museum"
+                  }
+                ]
               },
               {
                 type: "Acquisition",
                 _label: "Kawa Excavations Accession (EA1779)",
-                timespan: { type: "TimeSpan", _label: "1933", begin_of_the_begin: "1933-06-10", end_of_the_end: "1933-06-10" },
-                transferred_title_to: [{ type: "Group", _label: "The British Museum" }]
+                timespan: {
+                  type: "TimeSpan",
+                  _label: "1933",
+                  begin_of_the_begin: "1933-06-10",
+                  end_of_the_end: "1933-06-10"
+                },
+                transferred_title_to: [
+                  {
+                    type: "Group",
+                    _label: "The British Museum"
+                  }
+                ]
               }
             ]
           },
@@ -1440,47 +1704,60 @@ Synchronized with the 16-event timeline strip below and the **ChronoMap** view i
             selectedEntityId: "evt-1802-bm"
           },
           citations: [
-            { label: "British Museum — Room 4", url: "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture" },
-            { label: "British Museum Digital Humanities (GitHub)", url: "https://github.com/BritishMuseumDH" }
+            {
+              label: "British Museum — Room 4",
+              url: "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture"
+            },
+            {
+              label: "British Museum Digital Humanities (GitHub)",
+              url: "https://github.com/BritishMuseumDH"
+            }
           ],
           timelineEventId: "evt-2022-rosetta200",
           caption: "Custody and collection history across Egypt, Nubia, and London."
         }
       ]
     }
+  ],
+  logos: [
+    {
+      url: "https://micropasts.org/static/a6f6fbeb8c296b607de13a09a47603a7/cbcd2/MP_SOCIALMEDIA.webp",
+      alt: "MicroPasts",
+      href: "https://micropasts.org"
+    }
   ]
 };
-function Er({
+function Mr({
   storyTitle: e,
   logos: t = [],
   activeBeatIndex: i,
   totalBeats: s,
   mode: l,
   isPlaying: n,
-  showToc: p,
+  showToc: d,
   showAuthorDrawer: a,
   enableAuthoring: o = !1,
   showChronoView: c,
-  isFullscreen: d,
+  isFullscreen: p,
   linkCopied: h = !1,
   languages: y = ["en"],
   activeLang: m = "en",
-  showReadingSettings: w = !1,
+  showReadingSettings: f = !1,
   onChangeLang: g,
-  onToggleReadingSettings: k,
-  onOpenCite: x,
-  onPrev: N,
-  onNext: f,
-  onTogglePlay: S,
-  onToggleMode: D,
-  onToggleToc: _,
-  onToggleAuthorDrawer: E,
-  onToggleChronoView: M,
-  onShareBeat: $,
-  onTogglePresentation: F,
-  onToggleFullscreen: K
+  onToggleReadingSettings: N,
+  onOpenCite: v,
+  onPrev: x,
+  onNext: w,
+  onTogglePlay: I,
+  onToggleMode: L,
+  onToggleToc: $,
+  onToggleAuthorDrawer: A,
+  onToggleChronoView: C,
+  onShareBeat: D,
+  onTogglePresentation: V,
+  onToggleFullscreen: O
 }) {
-  const V = (A) => String(A).padStart(2, "0");
+  const K = (R) => String(R).padStart(2, "0");
   return /* @__PURE__ */ u(
     "header",
     {
@@ -1492,33 +1769,33 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: _,
-              "aria-expanded": p,
+              onClick: $,
+              "aria-expanded": d,
               "aria-controls": "story-toc-dialog",
               "aria-label": "Toggle table of contents (M)",
               title: "Table of contents (M)",
-              className: `p-2 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${p ? "border-teal-700 bg-teal-50 text-teal-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}`,
-              children: /* @__PURE__ */ r(rr, { className: "w-4 h-4", "aria-hidden": "true" })
+              className: `p-2 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${d ? "border-teal-700 bg-teal-50 text-teal-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}`,
+              children: /* @__PURE__ */ r(or, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
-          t.length > 0 && /* @__PURE__ */ r("div", { className: "hidden md:flex items-center gap-1.5 shrink-0", children: t.slice(0, 3).map((A, O) => {
-            const z = /* @__PURE__ */ r(
+          t.length > 0 && /* @__PURE__ */ r("div", { className: "hidden md:flex items-center gap-1.5 shrink-0", children: t.slice(0, 3).map((R, _) => {
+            const P = /* @__PURE__ */ r(
               "img",
               {
-                src: A.url,
-                alt: A.alt || "Institutional logo",
+                src: R.url,
+                alt: R.alt || "Institutional logo",
                 className: "h-6 max-w-[88px] object-contain"
               }
             );
-            return A.href ? /* @__PURE__ */ r("a", { href: A.href, target: "_blank", rel: "noopener noreferrer", className: "shrink-0", children: z }, O) : /* @__PURE__ */ r("span", { className: "shrink-0", children: z }, O);
+            return R.href ? /* @__PURE__ */ r("a", { href: R.href, target: "_blank", rel: "noopener noreferrer", className: "shrink-0", children: P }, _) : /* @__PURE__ */ r("span", { className: "shrink-0", children: P }, _);
           }) }),
           /* @__PURE__ */ u("div", { className: "min-w-0", children: [
             /* @__PURE__ */ r("h1", { className: "text-sm sm:text-base font-semibold tracking-tight text-slate-900 truncate", children: e || "Heritage Story" }),
             /* @__PURE__ */ u("p", { className: "text-[11px] font-mono text-slate-600", children: [
               "Beat ",
-              s > 0 ? V(i + 1) : "00",
+              s > 0 ? K(i + 1) : "00",
               " / ",
-              V(s)
+              K(s)
             ] })
           ] })
         ] }),
@@ -1527,25 +1804,25 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: N,
+              onClick: x,
               disabled: i <= 0,
               "aria-label": "Previous beat (K or Arrow Up)",
               title: "Previous beat (K)",
               className: "p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: /* @__PURE__ */ r(Gt, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(Wt, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ u(
             "button",
             {
               type: "button",
-              onClick: S,
+              onClick: I,
               "aria-pressed": n,
               "aria-label": n ? "Pause guided tour (Space)" : "Play guided tour (Space)",
               title: n ? "Pause tour (Space)" : "Autoplay tour (Space)",
               className: `flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${n ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`,
               children: [
-                n ? /* @__PURE__ */ r(bt, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(ft, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+                n ? /* @__PURE__ */ r(wt, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(yt, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
                 /* @__PURE__ */ r("span", { className: "hidden sm:inline", children: n ? "Pause" : "Tour" })
               ]
             }
@@ -1554,12 +1831,12 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: f,
+              onClick: w,
               disabled: i >= s - 1,
               "aria-label": "Next beat (J or Arrow Down)",
               title: "Next beat (J)",
               className: "p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: /* @__PURE__ */ r(Wt, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(Yt, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           )
         ] }),
@@ -1568,13 +1845,13 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: M,
+              onClick: C,
               "aria-pressed": c,
               "aria-label": "Toggle whole-story ChronoManifest map view",
               title: "View entire story in ChronoManifest",
               className: `flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${c ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`,
               children: [
-                /* @__PURE__ */ r(ar, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+                /* @__PURE__ */ r(ir, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
                 /* @__PURE__ */ r("span", { className: "hidden md:inline", children: c ? "Story View" : "ChronoMap" })
               ]
             }
@@ -1590,7 +1867,7 @@ function Er({
                   "button",
                   {
                     type: "button",
-                    onClick: () => l !== "guided" && D(),
+                    onClick: () => l !== "guided" && L(),
                     "aria-pressed": l === "guided",
                     title: "Guided narrative mode (E)",
                     className: `flex items-center gap-1 px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${l === "guided" ? "bg-teal-700 text-white font-semibold shadow-sm" : "text-slate-700 hover:text-slate-950"}`,
@@ -1604,12 +1881,12 @@ function Er({
                   "button",
                   {
                     type: "button",
-                    onClick: () => l !== "freeform" && D(),
+                    onClick: () => l !== "freeform" && L(),
                     "aria-pressed": l === "freeform",
                     title: "Freeform explore mode (E)",
                     className: `flex items-center gap-1 px-2 py-1 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${l === "freeform" ? "bg-teal-700 text-white font-semibold shadow-sm" : "text-slate-700 hover:text-slate-950"}`,
                     children: [
-                      /* @__PURE__ */ r(ht, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+                      /* @__PURE__ */ r(gt, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
                       /* @__PURE__ */ r("span", { className: "hidden md:inline", children: "Freeform" })
                     ]
                   }
@@ -1621,24 +1898,24 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: E,
+              onClick: A,
               "aria-expanded": a,
               "aria-label": "Toggle curator view-state authoring drawer",
               title: "Curator ViewState Capture",
               className: `p-2 rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${a ? "border-teal-700 bg-teal-50 text-teal-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}`,
-              children: /* @__PURE__ */ r(hr, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(gr, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           y.length > 1 && /* @__PURE__ */ u("div", { className: "inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-md border border-slate-300 bg-white text-xs text-slate-700", children: [
-            /* @__PURE__ */ r(Zt, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }),
+            /* @__PURE__ */ r(er, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }),
             /* @__PURE__ */ r(
               "select",
               {
                 "aria-label": "Exhibition language",
                 value: m,
-                onChange: (A) => g == null ? void 0 : g(A.target.value),
+                onChange: (R) => g == null ? void 0 : g(R.target.value),
                 className: "bg-transparent text-xs font-semibold uppercase focus:outline-none cursor-pointer",
-                children: y.map((A) => /* @__PURE__ */ r("option", { value: A, children: A.toUpperCase() }, A))
+                children: y.map((R) => /* @__PURE__ */ r("option", { value: R, children: R.toUpperCase() }, R))
               }
             )
           ] }),
@@ -1646,56 +1923,56 @@ function Er({
             "button",
             {
               type: "button",
-              onClick: k,
-              "aria-expanded": w,
+              onClick: N,
+              "aria-expanded": f,
               "aria-label": "Reading and accessibility settings",
               title: "Reading settings (text size, spacing, contrast)",
-              className: `inline-flex p-1.5 sm:p-2 rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${w ? "border-teal-700 bg-teal-50 text-teal-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}`,
-              children: /* @__PURE__ */ r(gr, { className: "w-4 h-4", "aria-hidden": "true" })
+              className: `inline-flex p-1.5 sm:p-2 rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1 ${f ? "border-teal-700 bg-teal-50 text-teal-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}`,
+              children: /* @__PURE__ */ r(fr, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ r(
             "button",
             {
               type: "button",
-              onClick: x,
+              onClick: v,
               "aria-label": "Cite this exhibition",
               title: "Cite this exhibition (APA, Chicago, BibTeX)",
               className: "inline-flex p-1.5 sm:p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: /* @__PURE__ */ r(dr, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(ur, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ r(
             "button",
             {
               type: "button",
-              onClick: $,
+              onClick: D,
               "aria-label": "Copy shareable link to current beat",
               title: h ? "Link copied!" : "Copy link to this beat",
               className: "inline-flex p-1.5 sm:p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: h ? /* @__PURE__ */ r(Be, { className: "w-4 h-4 text-teal-700", "aria-hidden": "true" }) : /* @__PURE__ */ r(ur, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: h ? /* @__PURE__ */ r(qe, { className: "w-4 h-4 text-teal-700", "aria-hidden": "true" }) : /* @__PURE__ */ r(mr, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ r(
             "button",
             {
               type: "button",
-              onClick: F,
+              onClick: V,
               "aria-label": "Enter presentation mode (P)",
               title: "Presentation / Kiosk mode (P)",
               className: "hidden sm:inline-flex p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: /* @__PURE__ */ r(cr, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(pr, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ r(
             "button",
             {
               type: "button",
-              onClick: K,
-              "aria-label": d ? "Exit fullscreen" : "Enter fullscreen",
-              title: d ? "Exit fullscreen" : "Fullscreen",
+              onClick: O,
+              "aria-label": p ? "Exit fullscreen" : "Enter fullscreen",
+              title: p ? "Exit fullscreen" : "Fullscreen",
               className: "hidden sm:inline-flex p-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-1",
-              children: d ? /* @__PURE__ */ r(gt, { className: "w-4 h-4", "aria-hidden": "true" }) : /* @__PURE__ */ r(or, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: p ? /* @__PURE__ */ r(ft, { className: "w-4 h-4", "aria-hidden": "true" }) : /* @__PURE__ */ r(nr, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           )
         ] })
@@ -1706,7 +1983,7 @@ function Er({
 function ne({ packageName: e, label: t, beat: i, viewState: s }) {
   return /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center p-6 bg-slate-50", children: /* @__PURE__ */ u("div", { className: "max-w-lg w-full rounded-lg border border-slate-200 bg-white p-6 space-y-4 shadow-sm", children: [
     /* @__PURE__ */ u("div", { className: "flex items-center gap-3", children: [
-      /* @__PURE__ */ r("div", { className: "w-10 h-10 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center shrink-0", children: /* @__PURE__ */ r(nr, { className: "w-5 h-5", "aria-hidden": "true" }) }),
+      /* @__PURE__ */ r("div", { className: "w-10 h-10 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center shrink-0", children: /* @__PURE__ */ r(lr, { className: "w-5 h-5", "aria-hidden": "true" }) }),
       /* @__PURE__ */ u("div", { className: "min-w-0", children: [
         /* @__PURE__ */ r("p", { className: "text-[11px] font-mono uppercase tracking-wider text-teal-800 font-semibold", children: "Optional Peer Package Not Installed" }),
         /* @__PURE__ */ u("h3", { className: "text-base font-semibold text-slate-900 truncate", children: [
@@ -1734,13 +2011,13 @@ function ne({ packageName: e, label: t, beat: i, viewState: s }) {
         className: "inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:text-teal-900 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded",
         children: [
           "Open source resource ",
-          /* @__PURE__ */ r(qe, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
+          /* @__PURE__ */ r(Fe, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
         ]
       }
     )
   ] }) });
 }
-function Cr(e) {
+function Sr(e) {
   return String(e || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 function de(e) {
@@ -1761,173 +2038,173 @@ function de(e) {
   }
   return "";
 }
-function pe(e, t, i) {
+function ue(e, t, i) {
   if (!e || !t || !i) return null;
   const s = String(e).match(
     /xywh=percent:([\d.]+),([\d.]+),([\d.]+),([\d.]+)/i
   );
   if (s) {
-    const [, n, p, a, o] = s.map(Number);
+    const [, n, d, a, o] = s.map(Number);
     return [
       Math.max(0, Math.min(1, n / 100)),
-      Math.max(0, Math.min(1, p / 100)),
+      Math.max(0, Math.min(1, d / 100)),
       Math.max(0.02, Math.min(1, a / 100)),
       Math.max(0.02, Math.min(1, o / 100))
     ];
   }
   const l = String(e).match(/xywh=([\d.]+),([\d.]+),([\d.]+),([\d.]+)/i);
   if (l) {
-    const [, n, p, a, o] = l.map(Number);
+    const [, n, d, a, o] = l.map(Number);
     return [
       Math.max(0, Math.min(1, n / t)),
-      Math.max(0, Math.min(1, p / i)),
+      Math.max(0, Math.min(1, d / i)),
       Math.max(0.02, Math.min(1, a / t)),
       Math.max(0.02, Math.min(1, o / i))
     ];
   }
   return null;
 }
-function je(e, t, i) {
+function Be(e, t, i) {
   var s;
   if (!e) return null;
   if (typeof e == "string")
-    return pe(e, t, i);
+    return ue(e, t, i);
   if (Array.isArray(e)) {
     for (const l of e) {
-      const n = je(l, t, i);
+      const n = Be(l, t, i);
       if (n) return n;
     }
     return null;
   }
   if (typeof e == "object") {
     if (typeof e.id == "string") {
-      const n = pe(e.id, t, i);
+      const n = ue(e.id, t, i);
       if (n) return n;
     }
     if (typeof e.source == "string") {
-      const n = pe(e.source, t, i);
+      const n = ue(e.source, t, i);
       if (n) return n;
     }
     const l = Array.isArray(e.selector) ? e.selector : e.selector ? [e.selector] : [];
     for (const n of l)
       if (typeof n == "string") {
-        const p = pe(n, t, i);
-        if (p) return p;
+        const d = ue(n, t, i);
+        if (d) return d;
       } else if (n && typeof n == "object") {
-        const p = n.value || ((s = n.default) == null ? void 0 : s.value) || "", a = pe(p, t, i);
+        const d = n.value || ((s = n.default) == null ? void 0 : s.value) || "", a = ue(d, t, i);
         if (a) return a;
       }
   }
   return null;
 }
-function xt(e, t, i) {
+function kt(e, t, i) {
   if (!Array.isArray(e) || e.length !== 4 || !t || !i) return null;
-  const [s, l, n, p] = e.map(Number);
-  return [s, l, n, p].every(Number.isFinite) ? [
+  const [s, l, n, d] = e.map(Number);
+  return [s, l, n, d].every(Number.isFinite) ? [
     Math.max(0, Math.min(1, s / t)),
     Math.max(0, Math.min(1, l / i)),
     Math.max(0.02, Math.min(1, n / t)),
-    Math.max(0.02, Math.min(1, p / i))
+    Math.max(0.02, Math.min(1, d / i))
   ] : null;
 }
-function Mr(e, t, i) {
+function Tr(e, t, i) {
   if (!Array.isArray(e) || e.length < 2 || !t || !i) return null;
   const s = e.map((c) => Number(Array.isArray(c) ? c[0] : c == null ? void 0 : c.x)).filter(Number.isFinite), l = e.map((c) => Number(Array.isArray(c) ? c[1] : c == null ? void 0 : c.y)).filter(Number.isFinite);
   if (!s.length || !l.length) return null;
-  const n = Math.min(...s), p = Math.min(...l), a = Math.max(...s), o = Math.max(...l);
-  return xt([n, p, Math.max(1, a - n), Math.max(1, o - p)], t, i);
+  const n = Math.min(...s), d = Math.min(...l), a = Math.max(...s), o = Math.max(...l);
+  return kt([n, d, Math.max(1, a - n), Math.max(1, o - d)], t, i);
 }
-function ot(e) {
-  var p, a;
+function it(e) {
+  var d, a;
   if (!e || typeof e != "object") return [];
-  const t = [], i = /* @__PURE__ */ new Set(), s = (o, c, d, h) => {
+  const t = [], i = /* @__PURE__ */ new Set(), s = (o, c, p, h) => {
     if (!h) return;
-    const y = o || `${d}:${h.map((w) => w.toFixed(4)).join(",")}`;
+    const y = o || `${p}:${h.map((f) => f.toFixed(4)).join(",")}`;
     if (i.has(y)) return;
     i.add(y);
-    const m = Cr(c) || `Annotation ${t.length + 1}`;
+    const m = Sr(c) || `Annotation ${t.length + 1}`;
     t.push({
-      id: o || `iiif-hs-${d}-${t.length}`,
+      id: o || `iiif-hs-${p}-${t.length}`,
       label: m.length > 60 ? `${m.slice(0, 59)}…` : m,
       fullText: m,
       viewState: {
-        canvasIndex: d,
+        canvasIndex: p,
         regionBox: h
       }
     });
   };
   if (Array.isArray(e.canvases) && (e.canvases.forEach((o, c) => {
-    var m, w;
-    const d = Number(o.canvasWidth) || Number((m = o.image) == null ? void 0 : m.width) || 0, h = Number(o.canvasHeight) || Number((w = o.image) == null ? void 0 : w.height) || 0;
-    if (!d || !h) return;
-    (Array.isArray(o.annotations) ? o.annotations : []).forEach((g, k) => {
-      const x = xt(g.xywh, d, h) || Mr(g.polygon, d, h) || je(g.target, d, h);
-      if (!x) return;
-      const N = g.text || de(g.rawText) || `Annotation ${k + 1}`;
-      s(g.id || `iiif-hs-${c}-${k}`, N, c, x);
+    var m, f;
+    const p = Number(o.canvasWidth) || Number((m = o.image) == null ? void 0 : m.width) || 0, h = Number(o.canvasHeight) || Number((f = o.image) == null ? void 0 : f.height) || 0;
+    if (!p || !h) return;
+    (Array.isArray(o.annotations) ? o.annotations : []).forEach((g, N) => {
+      const v = kt(g.xywh, p, h) || Tr(g.polygon, p, h) || Be(g.target, p, h);
+      if (!v) return;
+      const x = g.text || de(g.rawText) || `Annotation ${N + 1}`;
+      s(g.id || `iiif-hs-${c}-${N}`, x, c, v);
     });
   }), t.length > 0))
     return t.slice(0, 24);
   const l = e.raw || e;
-  return (l.items || ((a = (p = l.sequences) == null ? void 0 : p[0]) == null ? void 0 : a.canvases) || []).forEach((o, c) => {
-    var g, k, x, N, f, S;
-    const d = (N = (x = (k = (g = o.items) == null ? void 0 : g[0]) == null ? void 0 : k.items) == null ? void 0 : x[0]) == null ? void 0 : N.body, h = (S = (f = o.images) == null ? void 0 : f[0]) == null ? void 0 : S.resource, y = Number(o.width) || Number(d == null ? void 0 : d.width) || Number(h == null ? void 0 : h.width) || 0, m = Number(o.height) || Number(d == null ? void 0 : d.height) || Number(h == null ? void 0 : h.height) || 0;
+  return (l.items || ((a = (d = l.sequences) == null ? void 0 : d[0]) == null ? void 0 : a.canvases) || []).forEach((o, c) => {
+    var g, N, v, x, w, I;
+    const p = (x = (v = (N = (g = o.items) == null ? void 0 : g[0]) == null ? void 0 : N.items) == null ? void 0 : v[0]) == null ? void 0 : x.body, h = (I = (w = o.images) == null ? void 0 : w[0]) == null ? void 0 : I.resource, y = Number(o.width) || Number(p == null ? void 0 : p.width) || Number(h == null ? void 0 : h.width) || 0, m = Number(o.height) || Number(p == null ? void 0 : p.height) || Number(h == null ? void 0 : h.height) || 0;
     if (!y || !m) return;
     [
       ...Array.isArray(o.annotations) ? o.annotations : [],
       ...Array.isArray(o.otherContent) ? o.otherContent : []
-    ].forEach((D) => {
-      ((D == null ? void 0 : D.items) || (D == null ? void 0 : D.resources) || []).forEach((E, M) => {
-        const $ = E.target ?? E.on, F = je($, y, m);
-        if (!F) return;
-        const K = de(E.body) || de(E.resource) || de(E.label) || `Annotation ${t.length + 1}`;
-        s(E.id || E["@id"] || `iiif-hs-${c}-${M}`, K, c, F);
+    ].forEach((L) => {
+      ((L == null ? void 0 : L.items) || (L == null ? void 0 : L.resources) || []).forEach((A, C) => {
+        const D = A.target ?? A.on, V = Be(D, y, m);
+        if (!V) return;
+        const O = de(A.body) || de(A.resource) || de(A.label) || `Annotation ${t.length + 1}`;
+        s(A.id || A["@id"] || `iiif-hs-${c}-${C}`, O, c, V);
       });
     });
   }), t.slice(0, 24);
 }
-function it(e, t) {
+function nt(e, t) {
   var l, n;
   if (Array.isArray(e == null ? void 0 : e.canvases) && e.canvases.length > 0)
-    return e.canvases.map((p, a) => {
+    return e.canvases.map((d, a) => {
       var o, c;
       return {
-        id: p.id || `canvas-${a}`,
-        width: Number(p.canvasWidth) || Number((o = p.image) == null ? void 0 : o.width) || 2e3,
-        height: Number(p.canvasHeight) || Number((c = p.image) == null ? void 0 : c.height) || 2e3
+        id: d.id || `canvas-${a}`,
+        width: Number(d.canvasWidth) || Number((o = d.image) == null ? void 0 : o.width) || 2e3,
+        height: Number(d.canvasHeight) || Number((c = d.image) == null ? void 0 : c.height) || 2e3
       };
     });
   const i = t || (e == null ? void 0 : e.raw) || e;
-  return !i || typeof i != "object" ? [] : (i.items || ((n = (l = i.sequences) == null ? void 0 : l[0]) == null ? void 0 : n.canvases) || []).map((p, a) => {
-    var d, h, y, m, w, g;
-    const o = (m = (y = (h = (d = p.items) == null ? void 0 : d[0]) == null ? void 0 : h.items) == null ? void 0 : y[0]) == null ? void 0 : m.body, c = (g = (w = p.images) == null ? void 0 : w[0]) == null ? void 0 : g.resource;
+  return !i || typeof i != "object" ? [] : (i.items || ((n = (l = i.sequences) == null ? void 0 : l[0]) == null ? void 0 : n.canvases) || []).map((d, a) => {
+    var p, h, y, m, f, g;
+    const o = (m = (y = (h = (p = d.items) == null ? void 0 : p[0]) == null ? void 0 : h.items) == null ? void 0 : y[0]) == null ? void 0 : m.body, c = (g = (f = d.images) == null ? void 0 : f[0]) == null ? void 0 : g.resource;
     return {
-      id: p.id || p["@id"] || `canvas-${a}`,
-      width: Number(p.width) || Number(o == null ? void 0 : o.width) || Number(c == null ? void 0 : c.width) || 2e3,
-      height: Number(p.height) || Number(o == null ? void 0 : o.height) || Number(c == null ? void 0 : c.height) || 2e3
+      id: d.id || d["@id"] || `canvas-${a}`,
+      width: Number(d.width) || Number(o == null ? void 0 : o.width) || Number(c == null ? void 0 : c.width) || 2e3,
+      height: Number(d.height) || Number(o == null ? void 0 : o.height) || Number(c == null ? void 0 : c.height) || 2e3
     };
   });
 }
-function Sr(e, t) {
+function Ir(e, t) {
   if (!Array.isArray(e) || e.length !== 4) return;
   const [i, s, l, n] = e.map(Number);
   if (![i, s, l, n].every(Number.isFinite)) return;
-  const p = (t == null ? void 0 : t.width) || 2e3, a = (t == null ? void 0 : t.height) || 2e3;
+  const d = (t == null ? void 0 : t.width) || 2e3, a = (t == null ? void 0 : t.height) || 2e3;
   return [
-    Math.round(Math.max(0, Math.min(1, i)) * p),
+    Math.round(Math.max(0, Math.min(1, i)) * d),
     Math.round(Math.max(0, Math.min(1, s)) * a),
-    Math.round(Math.max(0.02, Math.min(1, l)) * p),
+    Math.round(Math.max(0.02, Math.min(1, l)) * d),
     Math.round(Math.max(0.02, Math.min(1, n)) * a)
   ];
 }
-function nt(e, t, i) {
-  var a, o, c, d, h, y, m, w, g, k;
+function st(e, t, i) {
+  var a, o, c, p, h, y, m, f, g, N;
   if (!e || !t) return;
-  const s = typeof t.canvasIndex == "number" ? t.canvasIndex : 0, l = i[s], n = Sr(t.regionBox, l), p = !!t._highlightRegion;
+  const s = typeof t.canvasIndex == "number" ? t.canvasIndex : 0, l = i[s], n = Ir(t.regionBox, l), d = !!t._highlightRegion;
   if (n) {
-    const x = ((a = e.state) == null ? void 0 : a.canvasIndex) === s, N = e.osdController, f = !!((d = (c = (o = N == null ? void 0 : N.osd) == null ? void 0 : o.world) == null ? void 0 : c.getItemAt) != null && d.call(c, 0));
-    if (x && f && typeof N.focusAnnotation == "function") {
-      (h = N.setStructureRegion) == null || h.call(N, p ? n : null, p && l || null), N.focusAnnotation({
+    const v = ((a = e.state) == null ? void 0 : a.canvasIndex) === s, x = e.osdController, w = !!((p = (c = (o = x == null ? void 0 : x.osd) == null ? void 0 : o.world) == null ? void 0 : c.getItemAt) != null && p.call(c, 0));
+    if (v && w && typeof x.focusAnnotation == "function") {
+      (h = x.setStructureRegion) == null || h.call(x, d ? n : null, d && l || null), x.focusAnnotation({
         xywh: n,
         canvasSize: l || null
       });
@@ -1936,35 +2213,35 @@ function nt(e, t, i) {
     (y = e.goToCanvas) == null || y.call(
       e,
       s,
-      p ? { focusRegion: n, exactRegion: n } : { focusRegion: n }
+      d ? { focusRegion: n, exactRegion: n } : { focusRegion: n }
     );
   } else
-    (w = (m = e.osdController) == null ? void 0 : m.setStructureRegion) == null || w.call(m, null), typeof t.canvasIndex == "number" && ((g = e.state) == null ? void 0 : g.canvasIndex) !== s && ((k = e.goToCanvas) == null || k.call(e, s));
+    (f = (m = e.osdController) == null ? void 0 : m.setStructureRegion) == null || f.call(m, null), typeof t.canvasIndex == "number" && ((g = e.state) == null ? void 0 : g.canvasIndex) !== s && ((N = e.goToCanvas) == null || N.call(e, s));
 }
-function Tr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotspots: l }) {
+function Pr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotspots: l }) {
   var m;
-  const n = U(null), p = U(null), a = U([]), o = U(null), c = U(!1), d = U(t);
-  d.current = t;
-  const [h, y] = C({ checked: !1, available: !1, mod: null });
-  if (q(() => {
-    let w = !1;
+  const n = U(null), d = U(null), a = U([]), o = U(null), c = U(!1), p = U(t);
+  p.current = t;
+  const [h, y] = E({ checked: !1, available: !1, mod: null });
+  if (H(() => {
+    let f = !1;
     return se("@micropasts/iiif-viewer", null).then((g) => {
-      w || y({ checked: !0, ...g });
+      f || y({ checked: !0, ...g });
     }), () => {
-      w = !0;
+      f = !0;
     };
-  }, []), q(() => {
-    var D, _, E;
-    if (!h.available || !((D = h.mod) != null && D.IIIFViewer) || !n.current) return;
-    const w = n.current;
-    w.innerHTML = "";
-    let g = !1, k = null, x = null;
+  }, []), H(() => {
+    var L, $, A;
+    if (!h.available || !((L = h.mod) != null && L.IIIFViewer) || !n.current) return;
+    const f = n.current;
+    f.innerHTML = "";
+    let g = !1, N = null, v = null;
     c.current = !1, o.current = null, a.current = [];
-    const N = (M, $) => {
+    const x = (C, D) => {
       if (g) return;
-      const F = M ? ot(M) : [], K = $ ? ot($) : [], V = F.length >= K.length ? F : K;
-      V.length > 0 && (l == null || l(e.id, V));
-    }, f = new h.mod.IIIFViewer(w, {
+      const V = C ? it(C) : [], O = D ? it(D) : [], K = V.length >= O.length ? V : O;
+      K.length > 0 && (l == null || l(e.id, K));
+    }, w = new h.mod.IIIFViewer(f, {
       manifestUrl: e.src || "",
       theme: "light",
       height: "100%",
@@ -1972,45 +2249,45 @@ function Tr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotsp
       showSidebar: !1,
       allowManifestDrop: !1,
       externalViewers: !1,
-      onManifestLoad: (M, $) => {
-        var F, K, V;
-        g || ((V = (K = (F = p.current) == null ? void 0 : F.osdController) == null ? void 0 : K.setAnnotationsVisible) == null || V.call(K, !1), o.current = M || null, a.current = it(M, $), c.current = !0, N(M, $), k = setTimeout(() => {
-          var A, O;
-          g || !p.current || ((O = (A = p.current.osdController) == null ? void 0 : A.setAnnotationsVisible) == null || O.call(A, !1), nt(p.current, d.current, a.current));
+      onManifestLoad: (C, D) => {
+        var V, O, K;
+        g || ((K = (O = (V = d.current) == null ? void 0 : V.osdController) == null ? void 0 : O.setAnnotationsVisible) == null || K.call(O, !1), o.current = C || null, a.current = nt(C, D), c.current = !0, x(C, D), N = setTimeout(() => {
+          var R, _;
+          g || !d.current || ((_ = (R = d.current.osdController) == null ? void 0 : R.setAnnotationsVisible) == null || _.call(R, !1), st(d.current, p.current, a.current));
         }, 0));
       },
       onCanvasChange: () => {
-        var M, $, F;
-        g || !o.current || ((F = ($ = (M = p.current) == null ? void 0 : M.osdController) == null ? void 0 : $.setAnnotationsVisible) == null || F.call($, !1), clearTimeout(x), x = setTimeout(() => {
-          var K, V, A;
-          !g && o.current && ((A = (V = (K = p.current) == null ? void 0 : K.osdController) == null ? void 0 : V.setAnnotationsVisible) == null || A.call(V, !1), N(o.current, null));
+        var C, D, V;
+        g || !o.current || ((V = (D = (C = d.current) == null ? void 0 : C.osdController) == null ? void 0 : D.setAnnotationsVisible) == null || V.call(D, !1), clearTimeout(v), v = setTimeout(() => {
+          var O, K, R;
+          !g && o.current && ((R = (K = (O = d.current) == null ? void 0 : O.osdController) == null ? void 0 : K.setAnnotationsVisible) == null || R.call(K, !1), x(o.current, null));
         }, 400));
       }
     });
-    (E = (_ = f.osdController) == null ? void 0 : _.setAnnotationsVisible) == null || E.call(_, !1), p.current = f, e.src && fetch(e.src).then((M) => M.ok ? M.json() : null).then((M) => {
-      g || !M || (a.current.length === 0 && (a.current = it(null, M)), o.current || N(null, M));
+    (A = ($ = w.osdController) == null ? void 0 : $.setAnnotationsVisible) == null || A.call($, !1), d.current = w, e.src && fetch(e.src).then((C) => C.ok ? C.json() : null).then((C) => {
+      g || !C || (a.current.length === 0 && (a.current = nt(null, C)), o.current || x(null, C));
     }).catch(() => {
     });
-    const S = () => {
-      var M, $;
+    const I = () => {
+      var C, D;
       s == null || s({
-        canvasIndex: ((M = d.current) == null ? void 0 : M.canvasIndex) ?? 0,
-        regionBox: ($ = d.current) == null ? void 0 : $.regionBox
+        canvasIndex: ((C = p.current) == null ? void 0 : C.canvasIndex) ?? 0,
+        regionBox: (D = p.current) == null ? void 0 : D.regionBox
       });
     };
-    return w.addEventListener("pointerdown", S), () => {
-      var M;
-      g = !0, clearTimeout(k), clearTimeout(x), w.removeEventListener("pointerdown", S), c.current = !1, o.current = null, p.current = null, (M = f == null ? void 0 : f.destroy) == null || M.call(f);
+    return f.addEventListener("pointerdown", I), () => {
+      var C;
+      g = !0, clearTimeout(N), clearTimeout(v), f.removeEventListener("pointerdown", I), c.current = !1, o.current = null, d.current = null, (C = w == null ? void 0 : w.destroy) == null || C.call(w);
     };
-  }, [h, e.id, e.src, i]), q(() => {
-    var g, k, x, N;
-    const w = p.current;
-    if (!(!w || !c.current)) {
-      if ((k = (g = w.osdController) == null ? void 0 : g.setAnnotationsVisible) == null || k.call(g, !1), !(t != null && t._highlightRegion) && !(t != null && t._focusNonce)) {
-        (N = (x = w.osdController) == null ? void 0 : x.setStructureRegion) == null || N.call(x, null);
+  }, [h, e.id, e.src, i]), H(() => {
+    var g, N, v, x;
+    const f = d.current;
+    if (!(!f || !c.current)) {
+      if ((N = (g = f.osdController) == null ? void 0 : g.setAnnotationsVisible) == null || N.call(g, !1), !(t != null && t._highlightRegion) && !(t != null && t._focusNonce)) {
+        (x = (v = f.osdController) == null ? void 0 : v.setStructureRegion) == null || x.call(v, null);
         return;
       }
-      nt(w, t, a.current);
+      st(f, t, a.current);
     }
   }, [
     t == null ? void 0 : t.canvasIndex,
@@ -2020,10 +2297,10 @@ function Tr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotsp
   ]), !h.checked)
     return /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/iiif-viewer…" });
   if (h.available && ((m = h.mod) != null && m.IIIFViewer)) {
-    const w = t != null && t._highlightRegion && (t != null && t._activeAnnotationText) ? t._activeAnnotationText : "";
+    const f = t != null && t._highlightRegion && (t != null && t._activeAnnotationText) ? t._activeAnnotationText : "";
     return /* @__PURE__ */ u("div", { className: "relative w-full h-full", children: [
       /* @__PURE__ */ r("div", { ref: n, className: "w-full h-full" }),
-      w && /* @__PURE__ */ u(
+      f && /* @__PURE__ */ u(
         "div",
         {
           role: "status",
@@ -2031,7 +2308,7 @@ function Tr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotsp
           className: "absolute bottom-3 right-3 z-20 max-w-xs sm:max-w-sm rounded-lg border-2 border-teal-700 bg-white shadow-2xl px-3.5 py-2.5 text-xs text-slate-900 pointer-events-auto",
           children: [
             /* @__PURE__ */ r("span", { className: "block font-mono uppercase tracking-wider text-[10px] font-bold text-teal-800 mb-0.5", children: "Annotation" }),
-            /* @__PURE__ */ r("p", { className: "leading-relaxed", children: w })
+            /* @__PURE__ */ r("p", { className: "leading-relaxed", children: f })
           ]
         }
       )
@@ -2047,33 +2324,33 @@ function Tr({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotsp
     }
   );
 }
-const Pr = {
+const zr = {
   type: "iiif",
   label: "IIIF",
   packageName: "@micropasts/iiif-viewer",
   optional: !0,
   render(e) {
-    return Z.createElement(Tr, e);
+    return Z.createElement(Pr, e);
   }
 };
-function Ir(e) {
+function _r(e) {
   if (!e || typeof e != "string" || !/sketchfab\.com/i.test(e)) return null;
   const t = e.match(/sketchfab\.com\/models\/([a-f0-9]{32})/i);
   if (t) return t[1];
   const i = e.match(/sketchfab\.com\/3d-models\/(?:[^/?#]*-)?([a-f0-9]{32})(?:[/?#]|$)/i);
   return i ? i[1] : null;
 }
-function zr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = U(null), [n, p] = C({ checked: !1, available: !1, tag: null }), a = Ir(e.src), o = R(e.title) || "3D Model";
-  if (q(() => {
+function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
+  const l = U(null), [n, d] = E({ checked: !1, available: !1, tag: null }), a = _r(e.src), o = z(e.title) || "3D Model";
+  if (H(() => {
     if (a) return;
     let c = !1;
-    return se("@micropasts/glb-model-viewer/web-component", "glb-model-viewer").then((d) => {
-      c || p({ checked: !0, ...d });
+    return se("@micropasts/glb-model-viewer/web-component", "glb-model-viewer").then((p) => {
+      c || d({ checked: !0, ...p });
     }), () => {
       c = !0;
     };
-  }, [a]), q(() => {
+  }, [a]), H(() => {
     if (a || !n.available || !n.tag || !l.current) return;
     const c = document.createElement(n.tag);
     c.setAttribute("model-url", e.src || ""), c.setAttribute("initial-theme", i === "light" ? "light" : "dark"), c.setAttribute("title", o), [
@@ -2110,12 +2387,12 @@ function zr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
       });
     };
   }, [a, n, e.src, o, i]), a) {
-    const d = `https://sketchfab.com/models/${a}/embed?autostart=1&ui_theme=${i === "dark" ? "dark" : "light"}&ui_infos=0&ui_watermark_link=0&dnt=1`;
+    const p = `https://sketchfab.com/models/${a}/embed?autostart=1&ui_theme=${i === "dark" ? "dark" : "light"}&ui_infos=0&ui_watermark_link=0&dnt=1`;
     return /* @__PURE__ */ r("div", { className: "w-full h-full bg-slate-100 relative", children: /* @__PURE__ */ r(
       "iframe",
       {
         title: o,
-        src: d,
+        src: p,
         className: "w-full h-full border-0 block",
         allow: "autoplay; fullscreen; xr-spatial-tracking",
         allowFullScreen: !0,
@@ -2134,25 +2411,25 @@ function zr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/glb-model-viewer…" });
 }
-const _r = {
+const Dr = {
   type: "glb",
   label: "3D Model",
   packageName: "@micropasts/glb-model-viewer",
   optional: !0,
   render(e) {
-    return Z.createElement(zr, e);
+    return Z.createElement($r, e);
   }
 };
-function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = U(null), [n, p] = C({ checked: !1, available: !1, tag: null, mod: null });
-  return q(() => {
+function Lr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
+  const l = U(null), [n, d] = E({ checked: !1, available: !1, tag: null, mod: null });
+  return H(() => {
     let a = !1;
     return se("@micropasts/linked-art-viewer", "linked-art-viewer").then((o) => {
-      a || p({ checked: !0, ...o });
+      a || d({ checked: !0, ...o });
     }), () => {
       a = !0;
     };
-  }, []), q(() => {
+  }, []), H(() => {
     var c;
     if (!n.available || !l.current) return;
     const a = l.current;
@@ -2161,11 +2438,11 @@ function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
       s == null || s({ selectedEntityId: t.selectedEntityId || e.id });
     };
     if (n.tag && typeof customElements < "u" && customElements.get(n.tag)) {
-      const d = document.createElement(n.tag);
-      return e.src && d.setAttribute("url", e.src), e.data && d.setAttribute("data", JSON.stringify(e.data)), d.setAttribute("theme", i === "light" ? "light" : "dark"), d.setAttribute("layout", "inline"), d.setAttribute("height", "100%"), d.setAttribute("show-url-input", "false"), d.style.width = "100%", d.style.height = "100%", d.style.display = "block", d.addEventListener("pointerdown", o), a.appendChild(d), () => d.removeEventListener("pointerdown", o);
+      const p = document.createElement(n.tag);
+      return e.src && p.setAttribute("url", e.src), e.data && p.setAttribute("data", JSON.stringify(e.data)), p.setAttribute("theme", i === "light" ? "light" : "dark"), p.setAttribute("layout", "inline"), p.setAttribute("height", "100%"), p.setAttribute("show-url-input", "false"), p.style.width = "100%", p.style.height = "100%", p.style.display = "block", p.addEventListener("pointerdown", o), a.appendChild(p), () => p.removeEventListener("pointerdown", o);
     }
     if ((c = n.mod) != null && c.LinkedArtViewer) {
-      const d = new n.mod.LinkedArtViewer(a, {
+      const p = new n.mod.LinkedArtViewer(a, {
         url: e.src || void 0,
         data: e.data || void 0,
         theme: i === "light" ? "light" : "dark",
@@ -2175,7 +2452,7 @@ function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
       });
       return a.addEventListener("pointerdown", o), () => {
         var h;
-        a.removeEventListener("pointerdown", o), (h = d == null ? void 0 : d.destroy) == null || h.call(d);
+        a.removeEventListener("pointerdown", o), (h = p == null ? void 0 : p.destroy) == null || h.call(p);
       };
     }
   }, [n, e.src, e.data, i]), n.checked ? n.available ? /* @__PURE__ */ r("div", { ref: l, className: "w-full h-full" }) : /* @__PURE__ */ r(
@@ -2188,27 +2465,27 @@ function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/linked-art-viewer…" });
 }
-const Dr = {
+const jr = {
   type: "linked-art",
   label: "Linked Art",
   packageName: "@micropasts/linked-art-viewer",
   optional: !0,
   render(e) {
-    return Z.createElement($r, e);
+    return Z.createElement(Lr, e);
   }
 };
 function Rr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = U(null), [n, p] = C({ checked: !1, available: !1, tag: null, mod: null });
-  return q(() => {
+  const l = U(null), [n, d] = E({ checked: !1, available: !1, tag: null, mod: null });
+  return H(() => {
     let a = !1;
     return se("@micropasts/provenance-timeline/web-component", "provenance-timeline").then(
       (o) => {
-        a || p({ checked: !0, ...o });
+        a || d({ checked: !0, ...o });
       }
     ), () => {
       a = !0;
     };
-  }, []), q(() => {
+  }, []), H(() => {
     var c;
     if (!n.available || !l.current) return;
     const a = l.current;
@@ -2217,11 +2494,11 @@ function Rr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
       s == null || s({ selectedEntityId: t.selectedEntityId || e.timelineEventId });
     };
     if (n.tag && typeof customElements < "u" && customElements.get(n.tag)) {
-      const d = document.createElement(n.tag);
-      return e.src && d.setAttribute("url", e.src), e.data && d.setAttribute("data", JSON.stringify(e.data)), d.setAttribute("theme", i === "light" ? "light" : "dark"), d.setAttribute("show-url-input", "false"), d.setAttribute("show-theme-toggle", "false"), d.style.width = "100%", d.style.minHeight = "100%", d.style.height = "auto", d.style.display = "block", d.addEventListener("pointerdown", o), a.appendChild(d), () => d.removeEventListener("pointerdown", o);
+      const p = document.createElement(n.tag);
+      return e.src && p.setAttribute("url", e.src), e.data && p.setAttribute("data", JSON.stringify(e.data)), p.setAttribute("theme", i === "light" ? "light" : "dark"), p.setAttribute("show-url-input", "false"), p.setAttribute("show-theme-toggle", "false"), p.style.width = "100%", p.style.minHeight = "100%", p.style.height = "auto", p.style.display = "block", p.addEventListener("pointerdown", o), a.appendChild(p), () => p.removeEventListener("pointerdown", o);
     }
     if ((c = n.mod) != null && c.ProvenanceTimeline) {
-      const d = new n.mod.ProvenanceTimeline(a, {
+      const p = new n.mod.ProvenanceTimeline(a, {
         url: e.src || "",
         data: e.data || null,
         theme: i === "light" ? "light" : "dark",
@@ -2230,7 +2507,7 @@ function Rr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
       });
       return a.addEventListener("pointerdown", o), () => {
         var h;
-        a.removeEventListener("pointerdown", o), (h = d == null ? void 0 : d.destroy) == null || h.call(d);
+        a.removeEventListener("pointerdown", o), (h = p == null ? void 0 : p.destroy) == null || h.call(p);
       };
     }
   }, [n, e.src, e.data, i]), n.checked ? n.available ? /* @__PURE__ */ r(
@@ -2249,7 +2526,7 @@ function Rr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/provenance-timeline…" });
 }
-const Lr = {
+const Br = {
   type: "provenance",
   label: "Provenance",
   packageName: "@micropasts/provenance-timeline",
@@ -2258,7 +2535,7 @@ const Lr = {
     return Z.createElement(Rr, e);
   }
 };
-function st(e) {
+function lt(e) {
   if (typeof e == "number" && Number.isFinite(e)) {
     const l = /* @__PURE__ */ new Date(0);
     return l.setUTCFullYear(e, 0, 1), l.getTime();
@@ -2275,21 +2552,21 @@ function st(e) {
   }
   return Date.UTC(2025, 0, 1);
 }
-function jr(e) {
-  var p;
+function qr(e) {
+  var d;
   if (!e) return null;
-  const t = Ee(e), i = ((p = e.timeline) == null ? void 0 : p.events) || [], s = new Map(i.map((a) => [a.id, a])), l = /* @__PURE__ */ new Set(), n = [];
+  const t = Ce(e), i = ((d = e.timeline) == null ? void 0 : d.events) || [], s = new Map(i.map((a) => [a.id, a])), l = /* @__PURE__ */ new Set(), n = [];
   return t.forEach((a) => {
-    var m, w, g;
-    const o = a.timelineEventId ? s.get(a.timelineEventId) : null, c = a.date || (o == null ? void 0 : o.date) || "", d = Number.isFinite((m = a.location) == null ? void 0 : m.lat) ? a.location.lat : o == null ? void 0 : o.lat, h = Number.isFinite((w = a.location) == null ? void 0 : w.lng) ? a.location.lng : o == null ? void 0 : o.lng;
+    var m, f, g;
+    const o = a.timelineEventId ? s.get(a.timelineEventId) : null, c = a.date || (o == null ? void 0 : o.date) || "", p = Number.isFinite((m = a.location) == null ? void 0 : m.lat) ? a.location.lat : o == null ? void 0 : o.lat, h = Number.isFinite((f = a.location) == null ? void 0 : f.lng) ? a.location.lng : o == null ? void 0 : o.lng;
     let y = "map";
     a.viewer === "iiif" && a.src ? y = "iiif" : a.viewer === "glb" && a.src ? y = "3d" : a.viewer === "linked-art" && (a.src || a.data) && (y = "linked-art"), !(!c && y === "map") && (o != null && o.id && l.add(o.id), n.push({
       id: a.id,
-      title: R(a.title),
+      title: z(a.title),
       displayDate: c || "Undated",
-      start: st(a.date || ((o == null ? void 0 : o.year) ?? (o == null ? void 0 : o.date))),
-      summary: a.caption || R(a.narrative).slice(0, 220) || "",
-      location: Number.isFinite(d) && Number.isFinite(h) ? { lat: d, lng: h, zoom: 5 } : void 0,
+      start: lt(a.date || ((o == null ? void 0 : o.year) ?? (o == null ? void 0 : o.date))),
+      summary: a.caption || z(a.narrative).slice(0, 220) || "",
+      location: Number.isFinite(p) && Number.isFinite(h) ? { lat: p, lng: h, zoom: 5 } : void 0,
       media: {
         type: y,
         sourceUrl: a.src || ((g = a.data) == null ? void 0 : g.id) || ""
@@ -2301,7 +2578,7 @@ function jr(e) {
       id: a.id,
       title: a.title || a.id,
       displayDate: a.date,
-      start: st(a.year ?? a.date),
+      start: lt(a.year ?? a.date),
       summary: [a.actor, a.place].filter(Boolean).join(" · "),
       location: Number.isFinite(a.lat) && Number.isFinite(a.lng) ? { lat: a.lat, lng: a.lng, zoom: 5 } : void 0,
       media: {
@@ -2312,21 +2589,21 @@ function jr(e) {
     });
   }), n.length === 0 ? null : (n.sort((a, o) => a.start - o.start), {
     id: `${e.id || "story"}-chrono`,
-    title: R(e.title) || "Story ChronoManifest",
-    subtitle: R(e.subtitle) || "Synchronized spatio-temporal resources",
+    title: z(e.title) || "Story ChronoManifest",
+    subtitle: z(e.subtitle) || "Synchronized spatio-temporal resources",
     format: "mixed",
     items: n
   });
 }
-function vt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
-  const n = U(null), p = U(null), a = U(null), [o, c] = C({ checked: !1, available: !1, tag: null }), [d, h] = C(50), [y, m] = C(!1), [w, g] = C(!1), k = ue(() => jr(e), [e]), x = (f, S, D) => {
-    var M;
-    const _ = (f == null ? void 0 : f.shadowRoot) || f;
-    if (!_) return;
-    let E = (M = _.querySelector) == null ? void 0 : M.call(_, "#story-viewer-chrono-layout");
-    E || (E = document.createElement("style"), E.id = "story-viewer-chrono-layout", _.appendChild(E)), E.textContent = `
+function Nt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
+  const n = U(null), d = U(null), a = U(null), [o, c] = E({ checked: !1, available: !1, tag: null }), [p, h] = E(50), [y, m] = E(!1), [f, g] = E(!1), N = he(() => qr(e), [e]), v = (w, I, L) => {
+    var C;
+    const $ = (w == null ? void 0 : w.shadowRoot) || w;
+    if (!$) return;
+    let A = (C = $.querySelector) == null ? void 0 : C.call($, "#story-viewer-chrono-layout");
+    A || (A = document.createElement("style"), A.id = "story-viewer-chrono-layout", $.appendChild(A)), A.textContent = `
       @media (min-width: 1024px) {
-        .lg\\:grid-cols-12 { grid-template-columns: ${S}% ${100 - S}% !important; }
+        .lg\\:grid-cols-12 { grid-template-columns: ${I}% ${100 - I}% !important; }
         .lg\\:grid-cols-12 > .lg\\:col-span-5,
         .lg\\:grid-cols-12 > .lg\\:col-span-6,
         .lg\\:grid-cols-12 > .lg\\:col-span-7 { grid-column: auto !important; }
@@ -2334,55 +2611,55 @@ function vt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
       @media (max-width: 767px) {
         .maplibregl-map { min-height: 260px !important; }
       }
-      ${D ? '[data-chrono-timeline], .chrono-timeline, footer, [aria-label*="timeline" i], [aria-label*="Timeline" i] { display: none !important; }' : ""}
+      ${L ? '[data-chrono-timeline], .chrono-timeline, footer, [aria-label*="timeline" i], [aria-label*="Timeline" i] { display: none !important; }' : ""}
     `, window.dispatchEvent(new Event("resize"));
   };
-  q(() => {
-    a.current && x(a.current, d, w);
-  }, [d, w]);
-  const N = (f) => {
-    f.preventDefault(), m(!0);
-    const S = (_) => {
-      var F;
-      const E = (F = n.current) == null ? void 0 : F.getBoundingClientRect();
-      if (!E || E.width <= 0) return;
-      const $ = ((_.touches ? _.touches[0].clientX : _.clientX) - E.left) / E.width * 100;
-      h(Math.round(Math.max(35, Math.min(85, $))));
-    }, D = () => {
-      m(!1), window.removeEventListener("pointermove", S), window.removeEventListener("pointerup", D), window.dispatchEvent(new Event("resize"));
+  H(() => {
+    a.current && v(a.current, p, f);
+  }, [p, f]);
+  const x = (w) => {
+    w.preventDefault(), m(!0);
+    const I = ($) => {
+      var V;
+      const A = (V = n.current) == null ? void 0 : V.getBoundingClientRect();
+      if (!A || A.width <= 0) return;
+      const D = (($.touches ? $.touches[0].clientX : $.clientX) - A.left) / A.width * 100;
+      h(Math.round(Math.max(35, Math.min(85, D))));
+    }, L = () => {
+      m(!1), window.removeEventListener("pointermove", I), window.removeEventListener("pointerup", L), window.dispatchEvent(new Event("resize"));
     };
-    window.addEventListener("pointermove", S), window.addEventListener("pointerup", D);
+    window.addEventListener("pointermove", I), window.addEventListener("pointerup", L);
   };
-  return q(() => {
-    let f = !1;
-    return se("@micropasts/chrono-manifest/web-component", "chrono-manifest").then((S) => {
-      f || c({ checked: !0, ...S });
+  return H(() => {
+    let w = !1;
+    return se("@micropasts/chrono-manifest/web-component", "chrono-manifest").then((I) => {
+      w || c({ checked: !0, ...I });
     }), () => {
-      f = !0;
+      w = !0;
     };
-  }, []), q(() => {
-    if (!o.available || !o.tag || !p.current) return;
-    const f = document.createElement(o.tag);
-    t.src ? f.setAttribute("initial-url", t.src) : (t.data || k) && (f.initialData = t.data || k), f.setAttribute("theme", s === "light" ? "light" : "dark"), i.selectedEntityId && f.setAttribute("initial-item-id", i.selectedEntityId), f.setAttribute("show-ingest", "false"), f.setAttribute("show-theme-toggle", "false"), f.style.width = "100%", f.style.height = "100%", f.style.minHeight = "360px", f.style.display = "block";
-    const S = () => {
+  }, []), H(() => {
+    if (!o.available || !o.tag || !d.current) return;
+    const w = document.createElement(o.tag);
+    t.src ? w.setAttribute("initial-url", t.src) : (t.data || N) && (w.initialData = t.data || N), w.setAttribute("theme", s === "light" ? "light" : "dark"), i.selectedEntityId && w.setAttribute("initial-item-id", i.selectedEntityId), w.setAttribute("show-ingest", "false"), w.setAttribute("show-theme-toggle", "false"), w.style.width = "100%", w.style.height = "100%", w.style.minHeight = "360px", w.style.display = "block";
+    const I = () => {
       l == null || l({ selectedEntityId: i.selectedEntityId || t.id });
     };
-    f.addEventListener("pointerdown", S);
-    const D = p.current;
-    a.current = f, D.appendChild(f);
-    const _ = setTimeout(() => x(f, d, w), 120);
+    w.addEventListener("pointerdown", I);
+    const L = d.current;
+    a.current = w, L.appendChild(w);
+    const $ = setTimeout(() => v(w, p, f), 120);
     return () => {
-      clearTimeout(_), a.current = null, f.removeEventListener("pointerdown", S), queueMicrotask(() => {
-        f.parentNode === D && D.removeChild(f);
+      clearTimeout($), a.current = null, w.removeEventListener("pointerdown", I), queueMicrotask(() => {
+        w.parentNode === L && L.removeChild(w);
       });
     };
-  }, [o, t.src, t.data, k, s, i.selectedEntityId]), o.checked ? o.available && o.tag ? /* @__PURE__ */ u("div", { className: "w-full h-full flex flex-col bg-slate-50", children: [
+  }, [o, t.src, t.data, N, s, i.selectedEntityId]), o.checked ? o.available && o.tag ? /* @__PURE__ */ u("div", { className: "w-full h-full flex flex-col bg-slate-50", children: [
     /* @__PURE__ */ u("div", { className: "flex items-center justify-between gap-2 px-3 py-1.5 bg-white border-b border-slate-200 text-xs shrink-0", children: [
       /* @__PURE__ */ u("span", { className: "text-[11px] font-mono text-slate-600", children: [
         "ChronoMap · ",
         /* @__PURE__ */ u("span", { className: "hidden lg:inline", children: [
           "Drag center divider to resize (",
-          d,
+          p,
           "%)"
         ] })
       ] }),
@@ -2390,15 +2667,15 @@ function vt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
         "button",
         {
           type: "button",
-          onClick: () => g((f) => !f),
-          "aria-pressed": w,
+          onClick: () => g((w) => !w),
+          "aria-pressed": f,
           className: "px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
-          children: w ? "Show Map Timeline" : "Hide Map Timeline"
+          children: f ? "Show Map Timeline" : "Hide Map Timeline"
         }
       )
     ] }),
     /* @__PURE__ */ u("div", { ref: n, className: "relative flex-1 min-h-0 w-full isolate", children: [
-      /* @__PURE__ */ r("div", { ref: p, className: "relative z-0 w-full h-full" }),
+      /* @__PURE__ */ r("div", { ref: d, className: "relative z-0 w-full h-full" }),
       /* @__PURE__ */ r(
         "div",
         {
@@ -2407,13 +2684,13 @@ function vt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
           "aria-label": "Resize ChronoMap window",
           "aria-valuemin": 35,
           "aria-valuemax": 85,
-          "aria-valuenow": d,
+          "aria-valuenow": p,
           tabIndex: 0,
-          onPointerDown: N,
-          onKeyDown: (f) => {
-            f.key === "ArrowLeft" ? (f.preventDefault(), h((S) => Math.max(35, S - 5))) : f.key === "ArrowRight" && (f.preventDefault(), h((S) => Math.min(85, S + 5)));
+          onPointerDown: x,
+          onKeyDown: (w) => {
+            w.key === "ArrowLeft" ? (w.preventDefault(), h((I) => Math.max(35, I - 5))) : w.key === "ArrowRight" && (w.preventDefault(), h((I) => Math.min(85, I + 5)));
           },
-          style: { left: `${d}%` },
+          style: { left: `${p}%` },
           title: "Drag to resize map window (or use Left/Right arrows)",
           className: `hidden lg:flex items-center justify-center absolute top-0 bottom-0 -translate-x-1/2 w-3 z-30 cursor-col-resize group focus-visible:outline-none ${y ? "bg-teal-500/20" : "hover:bg-teal-500/15"}`,
           children: /* @__PURE__ */ r(
@@ -2435,31 +2712,31 @@ function vt({ story: e, beat: t, viewState: i, theme: s, onInteraction: l }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/chrono-manifest…" });
 }
-const Br = {
+const Fr = {
   type: "chrono",
   label: "Chrono Map",
   packageName: "@micropasts/chrono-manifest",
   optional: !0,
   render(e) {
-    return Z.createElement(vt, e);
+    return Z.createElement(Nt, e);
   }
 };
-function qr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = U(null), [n, p] = C({ checked: !1, available: !1, tag: null });
-  return q(() => {
+function Hr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
+  const l = U(null), [n, d] = E({ checked: !1, available: !1, tag: null });
+  return H(() => {
     let a = !1;
     return se("@micropasts/dicom-viewer", "micropasts-dicom-viewer").then((o) => {
-      a || p({ checked: !0, ...o });
+      a || d({ checked: !0, ...o });
     }), () => {
       a = !0;
     };
-  }, []), q(() => {
+  }, []), H(() => {
     if (!n.available || !n.tag || !l.current) return;
     const a = document.createElement(n.tag);
     a.setAttribute("src", e.src || "synthetic://amphora"), a.setAttribute("theme", i === "light" ? "light" : "dark"), t.preset && a.setAttribute("preset", t.preset), t.mprLayout && a.setAttribute("layout", t.mprLayout), a.style.width = "100%", a.style.height = "100%", a.style.display = "block";
-    const o = (d) => {
+    const o = (p) => {
       var h;
-      return s == null ? void 0 : s({ sliceIndex: ((h = d.detail) == null ? void 0 : h.axial) ?? t.sliceIndex });
+      return s == null ? void 0 : s({ sliceIndex: ((h = p.detail) == null ? void 0 : h.axial) ?? t.sliceIndex });
     };
     a.addEventListener("slice-change", o);
     const c = l.current;
@@ -2478,25 +2755,25 @@ function qr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/dicom-viewer…" });
 }
-const Fr = {
+const Vr = {
   type: "dicom",
   label: "DICOM CT",
   packageName: "@micropasts/dicom-viewer",
   optional: !0,
   render(e) {
-    return Z.createElement(qr, e);
+    return Z.createElement(Hr, e);
   }
 };
-function Hr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = U(null), [n, p] = C({ checked: !1, available: !1, tag: null });
-  return q(() => {
+function Kr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
+  const l = U(null), [n, d] = E({ checked: !1, available: !1, tag: null });
+  return H(() => {
     let a = !1;
     return se("@micropasts/rti-viewer", "micropasts-rti-viewer").then((o) => {
-      a || p({ checked: !0, ...o });
+      a || d({ checked: !0, ...o });
     }), () => {
       a = !0;
     };
-  }, []), q(() => {
+  }, []), H(() => {
     if (!n.available || !n.tag || !l.current) return;
     const a = document.createElement(n.tag);
     a.setAttribute("src", e.src || ""), a.setAttribute("theme", i === "light" ? "light" : "dark"), t.shaderMode && a.setAttribute("mode", t.shaderMode), t.lightAzimuth !== void 0 && a.setAttribute("light-azimuth", String(t.lightAzimuth)), t.lightElevation !== void 0 && a.setAttribute("light-elevation", String(t.lightElevation)), a.style.width = "100%", a.style.height = "100%", a.style.display = "block";
@@ -2524,17 +2801,17 @@ function Hr({ beat: e, viewState: t, theme: i, onInteraction: s }) {
     }
   ) : /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500", children: "Loading @micropasts/rti-viewer…" });
 }
-const Vr = {
+const Or = {
   type: "rti",
   label: "RTI",
   packageName: "@micropasts/rti-viewer",
   optional: !0,
   render(e) {
-    return Z.createElement(Hr, e);
+    return Z.createElement(Kr, e);
   }
 };
-function Kr({ term: e, definition: t }) {
-  const [i, s] = C(!1);
+function Ur({ term: e, definition: t }) {
+  const [i, s] = E(!1);
   return /* @__PURE__ */ u("span", { className: "relative inline-block", children: [
     /* @__PURE__ */ r(
       "button",
@@ -2568,7 +2845,7 @@ function ce(e) {
     if (s.startsWith("[[") && s.endsWith("]]")) {
       const n = s.match(/^\[\[([^|\]]+)\|([^\]]+)\]\]$/);
       if (n)
-        return /* @__PURE__ */ r(Kr, { term: n[1].trim(), definition: n[2].trim() }, l);
+        return /* @__PURE__ */ r(Ur, { term: n[1].trim(), definition: n[2].trim() }, l);
     }
     if (s.startsWith("![")) {
       const n = s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
@@ -2595,7 +2872,7 @@ function ce(e) {
             href: n[2],
             target: "_blank",
             rel: "noopener noreferrer",
-            onClick: (p) => p.stopPropagation(),
+            onClick: (d) => d.stopPropagation(),
             className: "text-amber-700 dark:text-amber-400 underline decoration-amber-500/50 hover:text-amber-600",
             children: n[1]
           },
@@ -2612,31 +2889,31 @@ function ce(e) {
     ) : s;
   });
 }
-function kt(e) {
+function At(e) {
   if (!e) return null;
   const t = String(e).split(/\r?\n/), i = [];
   let s = [];
   const l = (n) => {
     s.length > 0 && (i.push(
-      /* @__PURE__ */ r("ul", { className: "list-disc pl-5 space-y-1 my-2", children: s.map((p, a) => /* @__PURE__ */ r("li", { children: ce(p) }, a)) }, `${n}-ul`)
+      /* @__PURE__ */ r("ul", { className: "list-disc pl-5 space-y-1 my-2", children: s.map((d, a) => /* @__PURE__ */ r("li", { children: ce(d) }, a)) }, `${n}-ul`)
     ), s = []);
   };
-  return t.forEach((n, p) => {
+  return t.forEach((n, d) => {
     const a = n.trim();
     if (!a) {
-      l(p);
+      l(d);
       return;
     }
     if (a.startsWith("- ") || a.startsWith("* ")) {
       s.push(a.slice(2));
       return;
     }
-    l(p), a.startsWith("### ") ? i.push(
-      /* @__PURE__ */ r("h4", { className: "text-sm font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(4)) }, p)
+    l(d), a.startsWith("### ") ? i.push(
+      /* @__PURE__ */ r("h4", { className: "text-sm font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(4)) }, d)
     ) : a.startsWith("## ") ? i.push(
-      /* @__PURE__ */ r("h3", { className: "text-base font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(3)) }, p)
+      /* @__PURE__ */ r("h3", { className: "text-base font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(3)) }, d)
     ) : a.startsWith("# ") ? i.push(
-      /* @__PURE__ */ r("h2", { className: "text-lg font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(2)) }, p)
+      /* @__PURE__ */ r("h2", { className: "text-lg font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1", children: ce(a.slice(2)) }, d)
     ) : a.startsWith("> ") ? i.push(
       /* @__PURE__ */ r(
         "blockquote",
@@ -2644,14 +2921,14 @@ function kt(e) {
           className: "my-2 pl-3 border-l-2 border-amber-500/70 italic text-slate-600 dark:text-slate-300",
           children: ce(a.slice(2))
         },
-        p
+        d
       )
     ) : i.push(
-      /* @__PURE__ */ r("p", { className: "my-1.5", children: ce(a) }, p)
+      /* @__PURE__ */ r("p", { className: "my-1.5", children: ce(a) }, d)
     );
   }), l("end"), i;
 }
-function Ur(e) {
+function Gr(e) {
   if (!e || typeof e != "string") return null;
   const t = e.trim(), i = t.match(
     /(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/i
@@ -2661,10 +2938,10 @@ function Ur(e) {
   const s = t.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
   return s ? `https://player.vimeo.com/video/${s[1]}` : null;
 }
-function Nt({ item: e, fallbackAlt: t = "Story media", compact: i = !1 }) {
+function Et({ item: e, fallbackAlt: t = "Story media", compact: i = !1 }) {
   if (!(e != null && e.src)) return null;
   if (e.type === "video") {
-    const s = Ur(e.src);
+    const s = Gr(e.src);
     return s ? /* @__PURE__ */ r("div", { className: "relative w-full aspect-video rounded overflow-hidden bg-slate-900", children: /* @__PURE__ */ r(
       "iframe",
       {
@@ -2695,8 +2972,8 @@ function Nt({ item: e, fallbackAlt: t = "Story media", compact: i = !1 }) {
     }
   );
 }
-function Or({ beat: e }) {
-  const t = Array.isArray(e.media) ? e.media : [], i = R(e.chapterTitle) || "Editorial Narrative Panel", s = R(e.title), l = R(e.narrative);
+function Wr({ beat: e }) {
+  const t = Array.isArray(e.media) ? e.media : [], i = z(e.chapterTitle) || "Editorial Narrative Panel", s = z(e.title), l = z(e.narrative);
   return /* @__PURE__ */ u("div", { className: "w-full h-full overflow-y-auto overscroll-contain story-scroll bg-slate-50 relative flex justify-center", children: [
     e.coverImage && /* @__PURE__ */ u("div", { className: "absolute inset-0 pointer-events-none", children: [
       /* @__PURE__ */ r(
@@ -2715,35 +2992,35 @@ function Or({ beat: e }) {
         /* @__PURE__ */ r("span", { className: "text-[11px] font-mono uppercase tracking-wider text-teal-800 font-semibold", children: i }),
         /* @__PURE__ */ r("h2", { className: "text-2xl sm:text-3xl font-bold text-slate-900", children: s })
       ] }),
-      l && /* @__PURE__ */ r("div", { className: "text-base leading-relaxed text-slate-700", children: kt(l) }),
-      t.length > 0 && /* @__PURE__ */ r("div", { className: "space-y-4", children: t.map((n, p) => /* @__PURE__ */ u(
+      l && /* @__PURE__ */ r("div", { className: "text-base leading-relaxed text-slate-700", children: At(l) }),
+      t.length > 0 && /* @__PURE__ */ r("div", { className: "space-y-4", children: t.map((n, d) => /* @__PURE__ */ u(
         "figure",
         {
           className: "rounded-lg border border-slate-200 bg-white p-3 shadow-sm",
           children: [
-            /* @__PURE__ */ r(Nt, { item: n, fallbackAlt: e.title }),
+            /* @__PURE__ */ r(Et, { item: n, fallbackAlt: e.title }),
             n.caption && /* @__PURE__ */ r("figcaption", { className: "mt-2 text-xs text-slate-600", children: n.caption })
           ]
         },
-        p
+        d
       )) })
     ] })
   ] });
 }
-const Gr = {
+const Yr = {
   type: "narrative",
   label: "Narrative",
   packageName: "",
   optional: !1,
   render(e) {
-    return Z.createElement(Or, e);
+    return Z.createElement(Wr, e);
   }
 };
-function Wr({ beat: e, onInteraction: t }) {
-  var c, d, h, y;
-  const [i, s] = C(50), l = ((c = e.compare) == null ? void 0 : c.leftSrc) || e.src || "", n = ((d = e.compare) == null ? void 0 : d.rightSrc) || "", p = ((h = e.compare) == null ? void 0 : h.leftLabel) || "Before", a = ((y = e.compare) == null ? void 0 : y.rightLabel) || "After", o = (m) => {
-    const w = Math.max(0, Math.min(100, Number(m)));
-    s(w), t == null || t({ compareSplit: w });
+function Jr({ beat: e, onInteraction: t }) {
+  var c, p, h, y;
+  const [i, s] = E(50), l = ((c = e.compare) == null ? void 0 : c.leftSrc) || e.src || "", n = ((p = e.compare) == null ? void 0 : p.rightSrc) || "", d = ((h = e.compare) == null ? void 0 : h.leftLabel) || "Before", a = ((y = e.compare) == null ? void 0 : y.rightLabel) || "After", o = (m) => {
+    const f = Math.max(0, Math.min(100, Number(m)));
+    s(f), t == null || t({ compareSplit: f });
   };
   return /* @__PURE__ */ u("div", { className: "w-full h-full flex flex-col justify-between p-4 bg-slate-100 select-none overflow-hidden", children: [
     /* @__PURE__ */ u("div", { className: "flex-1 min-h-0 rounded-lg border border-slate-300 bg-slate-900 relative overflow-hidden flex items-center justify-center", children: [
@@ -2764,7 +3041,7 @@ function Wr({ beat: e, onInteraction: t }) {
             "img",
             {
               src: l,
-              alt: p,
+              alt: d,
               className: "w-full h-full object-contain"
             }
           )
@@ -2777,7 +3054,7 @@ function Wr({ beat: e, onInteraction: t }) {
           style: { left: `${i}%` }
         }
       ),
-      /* @__PURE__ */ r("span", { className: "absolute top-3 left-3 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[11px] font-mono", children: p }),
+      /* @__PURE__ */ r("span", { className: "absolute top-3 left-3 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[11px] font-mono", children: d }),
       /* @__PURE__ */ r("span", { className: "absolute top-3 right-3 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[11px] font-mono", children: a }),
       /* @__PURE__ */ r(
         "input",
@@ -2786,7 +3063,7 @@ function Wr({ beat: e, onInteraction: t }) {
           min: 0,
           max: 100,
           value: i,
-          "aria-label": `Compare ${p} and ${a}`,
+          "aria-label": `Compare ${d} and ${a}`,
           onChange: (m) => o(m.target.value),
           className: "absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
         }
@@ -2794,7 +3071,7 @@ function Wr({ beat: e, onInteraction: t }) {
     ] }),
     /* @__PURE__ */ u("div", { className: "mt-2.5 flex items-center justify-between gap-3 text-xs text-slate-700", children: [
       /* @__PURE__ */ u("span", { className: "font-medium", children: [
-        p,
+        d,
         " vs. ",
         a
       ] }),
@@ -2819,24 +3096,101 @@ function Wr({ beat: e, onInteraction: t }) {
     ] })
   ] });
 }
-const Yr = {
+const Xr = {
   type: "compare",
   label: "Compare",
   packageName: "",
   optional: !1,
   render(e) {
-    return Z.createElement(Wr, e);
+    return Z.createElement(Jr, e);
   }
-}, Ce = /* @__PURE__ */ new Map(), At = /* @__PURE__ */ new Map();
-function ma(e, t) {
-  e && typeof t == "function" && At.set(e, t);
+}, ct = {
+  "bottom-right": "bottom-4 right-4 sm:bottom-6 sm:right-6 text-left",
+  "bottom-left": "bottom-4 left-4 sm:bottom-6 sm:left-6 text-left",
+  "bottom-center": "bottom-4 left-1/2 -translate-x-1/2 sm:bottom-6 text-center",
+  "top-left": "top-4 left-4 sm:top-6 sm:left-6 text-left",
+  center: "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center"
+};
+function Qr({ beat: e, viewState: t = {} }) {
+  var h, y;
+  const i = e.src || e.coverImage || ((y = (h = e.media) == null ? void 0 : h[0]) == null ? void 0 : y.src) || "", s = z(t.alt) || z(e.caption) || z(e.title) || "Exhibition image", l = z(t.overlayTitle) || "", n = z(e.caption) || z(t.overlayCaption) || "", d = z(t.overlayCredit) || "", a = t.imageFit === "contain" ? "object-contain" : "object-cover", o = ct[t.captionPosition] ? t.captionPosition : "bottom-right", c = t.captionTheme === "light", p = !!(l || n || d);
+  return i ? /* @__PURE__ */ u("figure", { className: "relative w-full h-full overflow-hidden bg-slate-950 select-none", children: [
+    /* @__PURE__ */ r(
+      "img",
+      {
+        src: i,
+        alt: s,
+        className: `w-full h-full ${a} block`
+      }
+    ),
+    p && !c && /* @__PURE__ */ r(
+      "div",
+      {
+        "aria-hidden": "true",
+        className: "pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent"
+      }
+    ),
+    p && /* @__PURE__ */ u(
+      "figcaption",
+      {
+        className: `absolute z-10 max-w-md w-[calc(100%-2rem)] sm:w-auto rounded-xl px-4 py-3.5 shadow-2xl transition-all ${ct[o]} ${c ? "bg-white border-2 border-slate-300 text-slate-900" : "bg-slate-950/88 border border-white/20 text-white backdrop-blur-md"}`,
+        children: [
+          l && /* @__PURE__ */ r(
+            "h3",
+            {
+              className: `text-sm sm:text-base font-bold tracking-tight leading-snug mb-1 ${c ? "text-slate-950" : "text-white"}`,
+              children: l
+            }
+          ),
+          n && /* @__PURE__ */ r(
+            "p",
+            {
+              className: `text-xs sm:text-sm leading-relaxed ${c ? "text-slate-800" : "text-slate-100"}`,
+              children: n
+            }
+          ),
+          d && /* @__PURE__ */ r(
+            "p",
+            {
+              className: `mt-1.5 text-[11px] font-mono ${c ? "text-slate-600" : "text-teal-300"}`,
+              children: d
+            }
+          )
+        ]
+      }
+    )
+  ] }) : /* @__PURE__ */ r("div", { className: "w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-900 text-slate-300", children: /* @__PURE__ */ u("div", { className: "max-w-sm rounded-xl border border-slate-700 bg-slate-950/90 p-6 space-y-2.5 shadow-lg", children: [
+    /* @__PURE__ */ r("div", { className: "w-10 h-10 rounded-lg bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center mx-auto", children: /* @__PURE__ */ r(rr, { className: "w-5 h-5", "aria-hidden": "true" }) }),
+    /* @__PURE__ */ r("h3", { className: "text-sm font-semibold text-white", children: "Image Section" }),
+    /* @__PURE__ */ u("p", { className: "text-xs text-slate-400 leading-relaxed", children: [
+      "Add an image URL (",
+      /* @__PURE__ */ r("code", { className: "font-mono", children: ".jpg" }),
+      ", ",
+      /* @__PURE__ */ r("code", { className: "font-mono", children: ".png" }),
+      ", ",
+      /* @__PURE__ */ r("code", { className: "font-mono", children: ".webp" }),
+      ") and an overlaid caption in Story Builder."
+    ] })
+  ] }) });
 }
-function te(e, t) {
+const Zr = {
+  type: "image",
+  label: "Image",
+  packageName: "",
+  optional: !1,
+  render(e) {
+    return Z.createElement(Qr, e);
+  }
+}, Me = /* @__PURE__ */ new Map(), Ct = /* @__PURE__ */ new Map();
+function wa(e, t) {
+  e && typeof t == "function" && Ct.set(e, t);
+}
+function ee(e, t) {
   if (!e || typeof e != "string")
     throw new Error("registerAdapter: type must be a non-empty string.");
   if (!t || typeof t.render != "function")
     throw new Error(`registerAdapter("${e}"): adapter must define a render() function.`);
-  Ce.set(e.toLowerCase(), {
+  Me.set(e.toLowerCase(), {
     type: e.toLowerCase(),
     label: t.label || e.toUpperCase(),
     packageName: t.packageName || "",
@@ -2844,19 +3198,19 @@ function te(e, t) {
     ...t
   });
 }
-function Et(e) {
-  return e && Ce.get(String(e).toLowerCase()) || null;
+function Mt(e) {
+  return e && Me.get(String(e).toLowerCase()) || null;
 }
-function ga(e) {
-  return e ? Ce.has(String(e).toLowerCase()) : !1;
+function ya(e) {
+  return e ? Me.has(String(e).toLowerCase()) : !1;
 }
-function ba() {
-  return Array.from(Ce.values());
+function xa() {
+  return Array.from(Me.values());
 }
 async function se(e, t) {
   if (typeof customElements < "u" && t && customElements.get(t))
     return { available: !0, via: "custom-element", tag: t, mod: null };
-  const i = At.get(e);
+  const i = Ct.get(e);
   if (i)
     try {
       const s = await i();
@@ -2873,20 +3227,21 @@ async function se(e, t) {
     return { available: !1, via: null, tag: t || null, mod: null };
   }
 }
-te("iiif", Pr);
-te("glb", _r);
-te("linked-art", Dr);
-te("provenance", Lr);
-te("chrono", Br);
-te("dicom", Fr);
-te("rti", Vr);
-te("narrative", Gr);
-te("compare", Yr);
-function Jr(e) {
-  const t = U(null), [i, s] = C(!1), l = J(() => {
+ee("iiif", zr);
+ee("glb", Dr);
+ee("linked-art", jr);
+ee("provenance", Br);
+ee("chrono", Fr);
+ee("dicom", Vr);
+ee("rti", Or);
+ee("narrative", Yr);
+ee("compare", Xr);
+ee("image", Zr);
+function ea(e) {
+  const t = U(null), [i, s] = E(!1), l = J(() => {
     t.current && (t.current.pause(), t.current.currentTime = 0), s(!1);
   }, []);
-  q(() => {
+  H(() => {
     l();
   }, [e == null ? void 0 : e.src, e == null ? void 0 : e.label, l]);
   const n = J(() => {
@@ -2907,9 +3262,9 @@ function Jr(e) {
         return;
       }
       try {
-        const p = window.AudioContext || window.webkitAudioContext;
-        if (!p) return;
-        const a = new p(), o = a.createOscillator(), c = a.createGain();
+        const d = window.AudioContext || window.webkitAudioContext;
+        if (!d) return;
+        const a = new d(), o = a.createOscillator(), c = a.createGain();
         o.type = "sine", o.frequency.setValueAtTime(528, a.currentTime), c.gain.setValueAtTime(1e-3, a.currentTime), c.gain.exponentialRampToValueAtTime(0.08, a.currentTime + 0.05), c.gain.exponentialRampToValueAtTime(1e-3, a.currentTime + 0.65), o.connect(c), c.connect(a.destination), o.start(), o.stop(a.currentTime + 0.7), s(!0), setTimeout(() => {
           s(!1), a.close().catch(() => {
           });
@@ -2919,9 +3274,9 @@ function Jr(e) {
       }
     }
   }, [e, i, l]);
-  return q(() => () => l(), [l]), { isPlayingAudio: i, toggleAudio: n, stopAudio: l };
+  return H(() => () => l(), [l]), { isPlayingAudio: i, toggleAudio: n, stopAudio: l };
 }
-const Xr = {
+const ta = {
   iiif: "text-teal-900 bg-teal-50 border border-teal-300",
   glb: "text-emerald-900 bg-emerald-50 border border-emerald-300",
   "linked-art": "text-violet-900 bg-violet-50 border border-violet-300",
@@ -2929,26 +3284,27 @@ const Xr = {
   chrono: "text-cyan-900 bg-cyan-50 border border-cyan-300",
   dicom: "text-indigo-900 bg-indigo-50 border border-indigo-300",
   rti: "text-amber-900 bg-amber-50 border border-amber-300",
-  narrative: "text-rose-900 bg-rose-50 border border-rose-300"
+  narrative: "text-rose-900 bg-rose-50 border border-rose-300",
+  image: "text-sky-900 bg-sky-50 border border-sky-300"
 };
-function Qr(e, t = 145) {
+function ra(e, t = 145) {
   const i = String(e || "").replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, "$1").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^>\s*/gm, "").replace(/^[-*+]\s+/gm, "").replace(/[*_`~]/g, "").replace(/\s+/g, " ").trim();
   return i.length <= t ? i : `${i.slice(0, t).trim()}…`;
 }
-function lt({
+function dt({
   beat: e,
   isActive: t,
   registerRef: i,
   onSelect: s,
   isFolio: l,
   activeLang: n = "en",
-  onFocusHotspot: p,
+  onFocusHotspot: d,
   activeHotspotId: a = null,
   onClearHotspot: o,
   manifestHotspots: c = []
 }) {
-  var M, $, F, K, V;
-  const [d, h] = C(!1), [y, m] = C(!1), { isPlayingAudio: w, toggleAudio: g } = Jr(e.audioCue), k = Et(e.viewer), x = Xr[e.viewer] || "text-slate-900 bg-slate-100 border border-slate-300", N = R(e.title, n), f = R(e.narrative, n), S = e.viewer === "narrative", D = S ? Qr(f, 145) : "", _ = !S && f.length > 300, E = _ && !d ? `${f.slice(0, 300).trim()}…` : f;
+  var C, D, V, O, K, R;
+  const [p, h] = E(!1), [y, m] = E(!1), { isPlayingAudio: f, toggleAudio: g } = ea(e.audioCue), N = Mt(e.viewer), v = ta[e.viewer] || "text-slate-900 bg-slate-100 border border-slate-300", x = z(e.title, n), w = z(e.narrative, n), I = e.viewer === "narrative", L = I ? ra(w, 145) : "", $ = !I && w.length > 300, A = $ && !p ? `${w.slice(0, 300).trim()}…` : w;
   return /* @__PURE__ */ u(
     "article",
     {
@@ -2956,8 +3312,8 @@ function lt({
       "data-beat-id": e.id,
       onClick: s,
       tabIndex: 0,
-      onKeyDown: (A) => {
-        (A.key === "Enter" || A.key === " ") && (A.preventDefault(), s());
+      onKeyDown: (_) => {
+        (_.key === "Enter" || _.key === " ") && (_.preventDefault(), s());
       },
       "aria-current": t ? "step" : void 0,
       className: l ? `pointer-events-auto max-w-lg rounded-lg border p-4 sm:p-5 transition-all cursor-pointer shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${t ? "border-teal-700 bg-white ring-2 ring-teal-700/25 shadow-xl" : "border-slate-300 bg-white/95 hover:bg-white hover:border-slate-400"}` : `pl-4 pr-3 py-3.5 border-l-4 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${t ? "border-l-teal-700 bg-white shadow-sm rounded-r-md" : "border-l-slate-300 hover:border-l-slate-500 bg-white/95 hover:bg-white"}`,
@@ -2966,54 +3322,54 @@ function lt({
           /* @__PURE__ */ r(
             "span",
             {
-              className: `inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase tracking-wider ${x}`,
-              children: (k == null ? void 0 : k.label) || e.viewer
+              className: `inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase tracking-wider ${v}`,
+              children: (N == null ? void 0 : N.label) || e.viewer
             }
           ),
           /* @__PURE__ */ r("span", { className: "text-[11px] font-mono text-slate-700 font-medium", children: String(e.globalIndex + 1).padStart(2, "0") })
         ] }),
-        /* @__PURE__ */ r("h3", { className: "text-base sm:text-lg font-semibold text-slate-950 leading-snug", children: N }),
-        f && /* @__PURE__ */ r("div", { className: "mt-2 text-sm leading-relaxed text-slate-800", children: S ? /* @__PURE__ */ r("p", { className: "text-slate-700", children: D }) : /* @__PURE__ */ u(Ae, { children: [
-          /* @__PURE__ */ r("div", { children: kt(E) }),
-          _ && /* @__PURE__ */ r(
+        /* @__PURE__ */ r("h3", { className: "text-base sm:text-lg font-semibold text-slate-950 leading-snug", children: x }),
+        w && /* @__PURE__ */ r("div", { className: "mt-2 text-sm leading-relaxed text-slate-800", children: I ? /* @__PURE__ */ r("p", { className: "text-slate-700", children: L }) : /* @__PURE__ */ u(Ee, { children: [
+          /* @__PURE__ */ r("div", { children: At(A) }),
+          $ && /* @__PURE__ */ r(
             "button",
             {
               type: "button",
-              onClick: (A) => {
-                A.stopPropagation(), h((O) => !O);
+              onClick: (_) => {
+                _.stopPropagation(), h((P) => !P);
               },
               className: "mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded",
-              children: d ? /* @__PURE__ */ u(Ae, { children: [
+              children: p ? /* @__PURE__ */ u(Ee, { children: [
                 "Show less ",
-                /* @__PURE__ */ r(Le, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
-              ] }) : /* @__PURE__ */ u(Ae, { children: [
-                "Read full note ",
                 /* @__PURE__ */ r(Re, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
+              ] }) : /* @__PURE__ */ u(Ee, { children: [
+                "Read full note ",
+                /* @__PURE__ */ r(je, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
               ] })
             }
           )
         ] }) }),
-        !S && ((M = e.media) == null ? void 0 : M.length) > 0 && /* @__PURE__ */ r("div", { className: "mt-3 space-y-2.5", onClick: (A) => A.stopPropagation(), children: e.media.map((A, O) => /* @__PURE__ */ u(
+        !I && ((C = e.media) == null ? void 0 : C.length) > 0 && /* @__PURE__ */ r("div", { className: "mt-3 space-y-2.5", onClick: (_) => _.stopPropagation(), children: e.media.map((_, P) => /* @__PURE__ */ u(
           "figure",
           {
             className: "rounded-md border border-slate-200 bg-slate-50 p-2",
             children: [
-              /* @__PURE__ */ r(Nt, { item: A, fallbackAlt: e.title, compact: !0 }),
-              A.caption && /* @__PURE__ */ r("figcaption", { className: "mt-1.5 text-xs text-slate-600", children: A.caption })
+              /* @__PURE__ */ r(Et, { item: _, fallbackAlt: e.title, compact: !0 }),
+              _.caption && /* @__PURE__ */ r("figcaption", { className: "mt-1.5 text-xs text-slate-600", children: _.caption })
             ]
           },
-          O
+          P
         )) }),
-        e.audioCue && /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (A) => A.stopPropagation(), children: [
+        !!((D = e.audioCue) != null && D.src && String(e.audioCue.src).trim()) && /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (_) => _.stopPropagation(), children: [
           /* @__PURE__ */ u(
             "button",
             {
               type: "button",
               onClick: () => g(),
-              "aria-pressed": w,
-              className: `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${w ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`,
+              "aria-pressed": f,
+              className: `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${f ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`,
               children: [
-                w ? /* @__PURE__ */ r(fr, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(br, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+                f ? /* @__PURE__ */ r(yr, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(wr, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
                 /* @__PURE__ */ r("span", { children: e.audioCue.label || "Audio cue" })
               ]
             }
@@ -3023,52 +3379,52 @@ function lt({
             /* @__PURE__ */ r("p", { className: "mt-1.5 text-slate-700 leading-relaxed whitespace-pre-line", children: e.audioCue.transcript })
           ] })
         ] }),
-        ((($ = e.hotspots) == null ? void 0 : $.length) > 0 || c.length > 0) && (() => {
-          const A = [...e.hotspots || [], ...c], O = t ? A.find((z, H) => (z.id || `${e.id}-hs-${H}`) === a) : null;
-          return /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (z) => z.stopPropagation(), children: [
+        (((V = e.hotspots) == null ? void 0 : V.length) > 0 || c.length > 0) && (() => {
+          const _ = [...e.hotspots || [], ...c], P = t ? _.find((j, S) => (j.id || `${e.id}-hs-${S}`) === a) : null;
+          return /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (j) => j.stopPropagation(), children: [
             /* @__PURE__ */ u("span", { className: "font-mono uppercase tracking-wider text-[10px] font-semibold text-teal-800 block", children: [
               c.length > 0 ? "Annotations" : "Hotspots",
               " (",
-              A.length,
+              _.length,
               ")"
             ] }),
-            /* @__PURE__ */ r("div", { className: "flex flex-wrap gap-1.5", children: A.map((z, H) => {
-              const P = z.id || `${e.id}-hs-${H}`, L = R(z.label, n), W = z.fullText || L, j = t && a === P;
+            /* @__PURE__ */ r("div", { className: "flex flex-wrap gap-1.5", children: _.map((j, S) => {
+              const B = j.id || `${e.id}-hs-${S}`, W = z(j.label, n), q = j.fullText || W, pe = t && a === B;
               return /* @__PURE__ */ u(
                 "button",
                 {
                   type: "button",
-                  "aria-pressed": j,
-                  title: W,
+                  "aria-pressed": pe,
+                  title: q,
                   onClick: () => {
-                    t || s(), p == null || p(z.viewState, e.id, {
+                    t || s(), d == null || d(j.viewState, e.id, {
                       highlight: !0,
-                      id: P,
-                      label: L,
-                      fullText: W
+                      id: B,
+                      label: W,
+                      fullText: q
                     });
                   },
-                  className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${j ? "bg-teal-700 border-teal-700 text-white" : "bg-teal-50 hover:bg-teal-100 border-teal-300 text-teal-900"}`,
+                  className: `inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${pe ? "bg-teal-700 border-teal-700 text-white" : "bg-teal-50 hover:bg-teal-100 border-teal-300 text-teal-900"}`,
                   children: [
                     /* @__PURE__ */ r(
-                      tt,
+                      rt,
                       {
-                        className: `w-3 h-3 shrink-0 ${j ? "text-teal-100" : "text-teal-700"}`,
+                        className: `w-3 h-3 shrink-0 ${pe ? "text-teal-100" : "text-teal-700"}`,
                         "aria-hidden": "true"
                       }
                     ),
                     /* @__PURE__ */ u("span", { className: "truncate max-w-[240px]", children: [
-                      H + 1,
+                      S + 1,
                       ". ",
-                      L
+                      W
                     ] })
                   ]
                 },
-                P
+                B
               );
             }) }),
-            O && /* @__PURE__ */ u("div", { className: "rounded-md border border-teal-300 bg-teal-50/80 p-2.5 text-xs text-slate-800 flex items-start justify-between gap-2", children: [
-              /* @__PURE__ */ r("p", { className: "leading-relaxed", children: O.fullText || R(O.label, n) }),
+            P && /* @__PURE__ */ u("div", { className: "rounded-md border border-teal-300 bg-teal-50/80 p-2.5 text-xs text-slate-800 flex items-start justify-between gap-2", children: [
+              /* @__PURE__ */ r("p", { className: "leading-relaxed", children: P.fullText || z(P.label, n) }),
               /* @__PURE__ */ r(
                 "button",
                 {
@@ -3077,23 +3433,23 @@ function lt({
                   "aria-label": "Hide annotation highlight",
                   title: "Hide annotation",
                   className: "p-0.5 rounded text-teal-800 hover:bg-teal-100 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
-                  children: /* @__PURE__ */ r(he, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
+                  children: /* @__PURE__ */ r(me, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
                 }
               )
             ] })
           ] });
         })(),
-        (((F = e.prompt) == null ? void 0 : F.question) || ((K = e.prompt) == null ? void 0 : K.focusViewState)) && /* @__PURE__ */ u(
+        (((O = e.prompt) == null ? void 0 : O.question) || ((K = e.prompt) == null ? void 0 : K.focusViewState)) && /* @__PURE__ */ u(
           "div",
           {
             className: "mt-3 rounded-lg border border-amber-300 bg-amber-50/70 p-3 space-y-2",
-            onClick: (A) => A.stopPropagation(),
+            onClick: (_) => _.stopPropagation(),
             children: [
               /* @__PURE__ */ u("div", { className: "flex items-start gap-2", children: [
-                /* @__PURE__ */ r(Jt, { className: "w-4 h-4 text-amber-700 shrink-0 mt-0.5", "aria-hidden": "true" }),
+                /* @__PURE__ */ r(Xt, { className: "w-4 h-4 text-amber-700 shrink-0 mt-0.5", "aria-hidden": "true" }),
                 /* @__PURE__ */ u("div", { className: "text-xs text-slate-800", children: [
                   /* @__PURE__ */ r("span", { className: "font-semibold text-amber-900 uppercase tracking-wider text-[10px] font-mono block mb-0.5", children: "Look Closer" }),
-                  e.prompt.question && /* @__PURE__ */ r("p", { className: "font-medium", children: R(e.prompt.question, n) })
+                  e.prompt.question && /* @__PURE__ */ r("p", { className: "font-medium", children: z(e.prompt.question, n) })
                 ] })
               ] }),
               /* @__PURE__ */ u("div", { className: "flex flex-wrap items-center gap-2", children: [
@@ -3101,7 +3457,7 @@ function lt({
                   "button",
                   {
                     type: "button",
-                    onClick: () => m((A) => !A),
+                    onClick: () => m((_) => !_),
                     className: "px-2.5 py-1 rounded bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
                     children: y ? "Hide Curator Note" : "Reveal Answer"
                   }
@@ -3111,54 +3467,54 @@ function lt({
                   {
                     type: "button",
                     onClick: () => {
-                      t || s(), p == null || p(e.prompt.focusViewState, e.id, { highlight: !0 });
+                      t || s(), d == null || d(e.prompt.focusViewState, e.id, { highlight: !0 });
                     },
                     className: "inline-flex items-center gap-1 px-2.5 py-1 rounded bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
                     children: [
-                      /* @__PURE__ */ r(tt, { className: "w-3 h-3", "aria-hidden": "true" }),
+                      /* @__PURE__ */ r(rt, { className: "w-3 h-3", "aria-hidden": "true" }),
                       /* @__PURE__ */ r("span", { children: "Show on Stage" })
                     ]
                   }
                 )
               ] }),
-              y && e.prompt.answer && /* @__PURE__ */ r("p", { className: "text-xs text-slate-700 leading-relaxed pt-1 border-t border-amber-200", children: R(e.prompt.answer, n) })
+              y && e.prompt.answer && /* @__PURE__ */ r("p", { className: "text-xs text-slate-700 leading-relaxed pt-1 border-t border-amber-200", children: z(e.prompt.answer, n) })
             ]
           }
         ),
-        ((V = e.citations) == null ? void 0 : V.length) > 0 && /* @__PURE__ */ r("ul", { className: "mt-3 pt-2 border-t border-slate-200 flex flex-wrap gap-2.5", children: e.citations.map((A, O) => /* @__PURE__ */ r("li", { children: /* @__PURE__ */ u(
+        ((R = e.citations) == null ? void 0 : R.length) > 0 && /* @__PURE__ */ r("ul", { className: "mt-3 pt-2 border-t border-slate-200 flex flex-wrap gap-2.5", children: e.citations.map((_, P) => /* @__PURE__ */ r("li", { children: /* @__PURE__ */ u(
           "a",
           {
-            href: A.url || "#",
+            href: _.url || "#",
             target: "_blank",
             rel: "noopener noreferrer",
-            onClick: (z) => z.stopPropagation(),
+            onClick: (j) => j.stopPropagation(),
             className: "inline-flex items-center gap-1 text-xs font-medium text-teal-800 hover:text-teal-950 underline decoration-teal-600/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded",
             children: [
-              /* @__PURE__ */ r("span", { children: A.label || A.url }),
-              /* @__PURE__ */ r(qe, { className: "w-3 h-3", "aria-hidden": "true" })
+              /* @__PURE__ */ r("span", { children: _.label || _.url }),
+              /* @__PURE__ */ r(Fe, { className: "w-3 h-3", "aria-hidden": "true" })
             ]
           }
-        ) }, O)) })
+        ) }, P)) })
       ]
     }
   );
 }
-function ke({
+function Ne({
   story: e,
   beats: t,
   activeBeatId: i,
   activeBeatIndex: s,
   railRef: l,
   registerCardRef: n,
-  onSelectBeat: p,
+  onSelectBeat: d,
   layout: a,
   activeLang: o = "en",
   onFocusHotspot: c,
-  activeHotspotId: d = null,
+  activeHotspotId: p = null,
   onClearHotspot: h,
   manifestHotspotsByBeat: y = {}
 }) {
-  var g, k;
+  var g, N;
   const m = t.length > 0 ? Math.round((s + 1) / t.length * 100) : 0;
   return a === "folio" ? /* @__PURE__ */ r(
     "nav",
@@ -3169,35 +3525,35 @@ function ke({
       children: /* @__PURE__ */ u("div", { className: "space-y-4 lg:space-y-[26vh] pb-12 lg:pb-[36vh]", children: [
         /* @__PURE__ */ u("header", { className: "pointer-events-auto rounded-lg border border-slate-300 bg-white p-4 sm:p-6 shadow-xl space-y-2.5", children: [
           /* @__PURE__ */ r("p", { className: "text-[11px] font-mono uppercase tracking-wider text-teal-800 font-semibold", children: (e == null ? void 0 : e.institution) || "Digital Exhibition" }),
-          /* @__PURE__ */ r("h2", { className: "text-xl sm:text-2xl font-bold tracking-tight text-slate-950 leading-tight", children: R(e == null ? void 0 : e.title, o) }),
-          (e == null ? void 0 : e.subtitle) && /* @__PURE__ */ r("p", { className: "text-xs sm:text-sm leading-relaxed text-slate-800", children: R(e.subtitle, o) }),
+          /* @__PURE__ */ r("h2", { className: "text-xl sm:text-2xl font-bold tracking-tight text-slate-950 leading-tight", children: z(e == null ? void 0 : e.title, o) }),
+          (e == null ? void 0 : e.subtitle) && /* @__PURE__ */ r("p", { className: "text-xs sm:text-sm leading-relaxed text-slate-800", children: z(e.subtitle, o) }),
           /* @__PURE__ */ u("div", { className: "pt-2 flex items-center justify-between text-xs font-mono text-slate-700 border-t border-slate-200", children: [
             /* @__PURE__ */ r("span", { children: (e == null ? void 0 : e.author) || "Curatorial Team" }),
             /* @__PURE__ */ r("span", { children: "Scroll narrative ↓" })
           ] })
         ] }),
-        (g = e == null ? void 0 : e.chapters) == null ? void 0 : g.map((x) => /* @__PURE__ */ u("section", { className: "space-y-3 lg:space-y-[28vh]", children: [
-          /* @__PURE__ */ r("div", { className: "pointer-events-auto inline-block px-3.5 py-1.5 rounded-md border border-slate-300 bg-white shadow-md", children: /* @__PURE__ */ r("h2", { className: "text-xs font-mono font-bold uppercase tracking-wider text-teal-900", children: R(x.title, o) }) }),
-          x.beats.map((N) => {
-            const f = t.find((S) => S.id === N.id) || N;
+        (g = e == null ? void 0 : e.chapters) == null ? void 0 : g.map((v) => /* @__PURE__ */ u("section", { className: "space-y-3 lg:space-y-[28vh]", children: [
+          /* @__PURE__ */ r("div", { className: "pointer-events-auto inline-block px-3.5 py-1.5 rounded-md border border-slate-300 bg-white shadow-md", children: /* @__PURE__ */ r("h2", { className: "text-xs font-mono font-bold uppercase tracking-wider text-teal-900", children: z(v.title, o) }) }),
+          v.beats.map((x) => {
+            const w = t.find((I) => I.id === x.id) || x;
             return /* @__PURE__ */ r(
-              lt,
+              dt,
               {
-                beat: f,
-                isActive: N.id === i,
-                registerRef: n(N.id),
-                onSelect: () => p(N.id),
+                beat: w,
+                isActive: x.id === i,
+                registerRef: n(x.id),
+                onSelect: () => d(x.id),
                 activeLang: o,
                 onFocusHotspot: c,
-                activeHotspotId: d,
+                activeHotspotId: p,
                 onClearHotspot: h,
-                manifestHotspots: y[N.id] || [],
+                manifestHotspots: y[x.id] || [],
                 isFolio: !0
               },
-              N.id
+              x.id
             );
           })
-        ] }, x.id))
+        ] }, v.id))
       ] })
     }
   ) : /* @__PURE__ */ u(
@@ -3208,7 +3564,7 @@ function ke({
       className: `h-full overflow-y-auto overscroll-contain story-scroll p-4 sm:p-5 space-y-5 ${a === "overlay" ? "bg-white" : "bg-slate-50"}`,
       children: [
         /* @__PURE__ */ u("div", { className: "space-y-2.5 pb-3 border-b border-slate-200", children: [
-          (e == null ? void 0 : e.subtitle) && /* @__PURE__ */ r("p", { className: "text-xs leading-relaxed text-slate-700", children: R(e.subtitle, o) }),
+          (e == null ? void 0 : e.subtitle) && /* @__PURE__ */ r("p", { className: "text-xs leading-relaxed text-slate-700", children: z(e.subtitle, o) }),
           /* @__PURE__ */ r(
             "div",
             {
@@ -3228,35 +3584,35 @@ function ke({
             }
           )
         ] }),
-        (k = e == null ? void 0 : e.chapters) == null ? void 0 : k.map((x) => /* @__PURE__ */ u("section", { className: "space-y-3", children: [
-          /* @__PURE__ */ r("div", { className: "sticky top-0 z-10 py-1.5 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200", children: /* @__PURE__ */ r("h2", { className: "text-[11px] font-mono font-bold uppercase tracking-wider text-teal-800", children: R(x.title, o) }) }),
-          /* @__PURE__ */ r("div", { className: "space-y-2.5", children: x.beats.map((N) => {
-            const f = t.find((S) => S.id === N.id) || N;
+        (N = e == null ? void 0 : e.chapters) == null ? void 0 : N.map((v) => /* @__PURE__ */ u("section", { className: "space-y-3", children: [
+          /* @__PURE__ */ r("div", { className: "sticky top-0 z-10 py-1.5 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200", children: /* @__PURE__ */ r("h2", { className: "text-[11px] font-mono font-bold uppercase tracking-wider text-teal-800", children: z(v.title, o) }) }),
+          /* @__PURE__ */ r("div", { className: "space-y-2.5", children: v.beats.map((x) => {
+            const w = t.find((I) => I.id === x.id) || x;
             return /* @__PURE__ */ r(
-              lt,
+              dt,
               {
-                beat: f,
-                isActive: N.id === i,
-                registerRef: n(N.id),
-                onSelect: () => p(N.id),
+                beat: w,
+                isActive: x.id === i,
+                registerRef: n(x.id),
+                onSelect: () => d(x.id),
                 activeLang: o,
                 onFocusHotspot: c,
-                activeHotspotId: d,
+                activeHotspotId: p,
                 onClearHotspot: h,
-                manifestHotspots: y[N.id] || []
+                manifestHotspots: y[x.id] || []
               },
-              N.id
+              x.id
             );
           }) })
-        ] }, x.id))
+        ] }, v.id))
       ]
     }
   );
 }
-const Zr = /* @__PURE__ */ new Set(["iiif", "glb", "chrono"]);
-function ea({ beat: e }) {
+const aa = /* @__PURE__ */ new Set(["iiif", "glb", "chrono", "image"]);
+function oa({ beat: e }) {
   return /* @__PURE__ */ r("div", { className: "w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-100 dark:bg-slate-900", children: /* @__PURE__ */ u("div", { className: "max-w-md rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-6 space-y-3 shadow-sm", children: [
-    /* @__PURE__ */ r("div", { className: "w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto", children: /* @__PURE__ */ r(Yt, { className: "w-5 h-5" }) }),
+    /* @__PURE__ */ r("div", { className: "w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto", children: /* @__PURE__ */ r(Jt, { className: "w-5 h-5" }) }),
     /* @__PURE__ */ u("h3", { className: "text-sm font-semibold text-slate-900 dark:text-slate-100", children: [
       "Viewer adapter “",
       e.viewer,
@@ -3272,25 +3628,25 @@ function ea({ beat: e }) {
         className: "inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline",
         children: [
           "Open source resource ",
-          /* @__PURE__ */ r(qe, { className: "w-3.5 h-3.5" })
+          /* @__PURE__ */ r(Fe, { className: "w-3.5 h-3.5" })
         ]
       }
     )
   ] }) });
 }
-function ta({
+function ia({
   story: e,
   beat: t,
   viewState: i,
   theme: s,
   mode: l,
   layout: n,
-  onInteraction: p,
+  onInteraction: d,
   onManifestHotspots: a
 }) {
   if (!t)
     return /* @__PURE__ */ r("div", { className: "w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-slate-500 text-sm", children: "No story beat selected." });
-  const o = Et(t.viewer), c = n === "folio" && !Zr.has(t.viewer);
+  const o = Mt(t.viewer), c = n === "folio" && !aa.has(t.viewer);
   return /* @__PURE__ */ r(
     "div",
     {
@@ -3302,14 +3658,14 @@ function ta({
         viewState: i,
         theme: s,
         mode: l,
-        onInteraction: p,
+        onInteraction: d,
         onManifestHotspots: a
-      }) : /* @__PURE__ */ r(ea, { beat: t })
+      }) : /* @__PURE__ */ r(oa, { beat: t })
     },
     t.viewer
   );
 }
-function fa({ mode: e, onReturnToNarrative: t }) {
+function va({ mode: e, onReturnToNarrative: t }) {
   return e !== "freeform" ? null : /* @__PURE__ */ u(
     "div",
     {
@@ -3318,7 +3674,7 @@ function fa({ mode: e, onReturnToNarrative: t }) {
       className: "w-full px-4 py-1.5 border-b border-teal-200 bg-teal-50/95 text-slate-800 flex items-center justify-between gap-3 shrink-0 z-20",
       children: [
         /* @__PURE__ */ u("span", { className: "flex items-center gap-1.5 text-xs font-medium text-teal-800", children: [
-          /* @__PURE__ */ r(ht, { className: "w-3.5 h-3.5 text-teal-700 shrink-0" }),
+          /* @__PURE__ */ r(gt, { className: "w-3.5 h-3.5 text-teal-700 shrink-0" }),
           /* @__PURE__ */ r("span", { children: "Freeform Explore — stage unlocked from narrative" })
         ] }),
         /* @__PURE__ */ u(
@@ -3328,7 +3684,7 @@ function fa({ mode: e, onReturnToNarrative: t }) {
             onClick: t,
             className: "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-teal-500",
             children: [
-              /* @__PURE__ */ r(pr, { className: "w-3 h-3" }),
+              /* @__PURE__ */ r(hr, { className: "w-3 h-3" }),
               "Return to narrative"
             ]
           }
@@ -3337,18 +3693,18 @@ function fa({ mode: e, onReturnToNarrative: t }) {
     }
   );
 }
-function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
+function na({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
   var y;
-  const [l, n] = C(!1), [p, a] = C(!1), o = e == null ? void 0 : e.events;
+  const [l, n] = E(!1), [d, a] = E(!1), o = e == null ? void 0 : e.events;
   if (!Array.isArray(o) || o.length === 0) return null;
-  const c = (i == null ? void 0 : i.timelineEventId) || ((y = i == null ? void 0 : i.viewState) == null ? void 0 : y.selectedEntityId), d = o.find((m) => m.id === c) || o[0], h = (m) => {
-    const w = t.find(
+  const c = (i == null ? void 0 : i.timelineEventId) || ((y = i == null ? void 0 : i.viewState) == null ? void 0 : y.selectedEntityId), p = o.find((m) => m.id === c) || o[0], h = (m) => {
+    const f = t.find(
       (g) => {
-        var k;
-        return g.timelineEventId === m || ((k = g.viewState) == null ? void 0 : k.selectedEntityId) === m;
+        var N;
+        return g.timelineEventId === m || ((N = g.viewState) == null ? void 0 : N.selectedEntityId) === m;
       }
     );
-    w && (s == null || s(w.id), n(!1));
+    f && (s == null || s(f.id), n(!1));
   };
   return /* @__PURE__ */ u(
     "section",
@@ -3366,22 +3722,22 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
               className: "w-full px-3 py-2 flex items-center justify-between gap-2 text-xs text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700",
               children: [
                 /* @__PURE__ */ u("span", { className: "flex items-center gap-1.5 min-w-0", children: [
-                  /* @__PURE__ */ r(et, { className: "w-3.5 h-3.5 text-teal-700 shrink-0", "aria-hidden": "true" }),
-                  /* @__PURE__ */ r("span", { className: "font-mono text-[11px] font-semibold text-teal-800 shrink-0", children: d == null ? void 0 : d.date }),
-                  /* @__PURE__ */ r("span", { className: "truncate font-medium", children: d == null ? void 0 : d.title })
+                  /* @__PURE__ */ r(tt, { className: "w-3.5 h-3.5 text-teal-700 shrink-0", "aria-hidden": "true" }),
+                  /* @__PURE__ */ r("span", { className: "font-mono text-[11px] font-semibold text-teal-800 shrink-0", children: p == null ? void 0 : p.date }),
+                  /* @__PURE__ */ r("span", { className: "truncate font-medium", children: p == null ? void 0 : p.title })
                 ] }),
                 /* @__PURE__ */ u("span", { className: "flex items-center gap-1 text-[11px] font-mono text-slate-600 shrink-0", children: [
                   /* @__PURE__ */ r("span", { children: o.length }),
-                  l ? /* @__PURE__ */ r(Re, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(Le, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
+                  l ? /* @__PURE__ */ r(je, { className: "w-3.5 h-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ r(Re, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
                 ] })
               ]
             }
           ),
           l && /* @__PURE__ */ r("div", { className: "max-h-48 overflow-y-auto overscroll-contain story-scroll border-t border-slate-200 px-3 py-2 space-y-1.5 bg-slate-50", children: o.map((m) => {
-            const w = m.id === c, g = t.some(
-              (k) => {
-                var x;
-                return k.timelineEventId === m.id || ((x = k.viewState) == null ? void 0 : x.selectedEntityId) === m.id;
+            const f = m.id === c, g = t.some(
+              (N) => {
+                var v;
+                return N.timelineEventId === m.id || ((v = N.viewState) == null ? void 0 : v.selectedEntityId) === m.id;
               }
             );
             return /* @__PURE__ */ u(
@@ -3390,7 +3746,7 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
                 type: "button",
                 disabled: !g,
                 onClick: () => h(m.id),
-                className: `w-full px-2.5 py-1.5 rounded-md border text-left flex items-center justify-between gap-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${w ? "border-teal-700 bg-teal-50 text-teal-950 font-semibold" : g ? "border-slate-300 bg-white text-slate-800 hover:border-teal-600" : "border-transparent text-slate-500 cursor-default"}`,
+                className: `w-full px-2.5 py-1.5 rounded-md border text-left flex items-center justify-between gap-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${f ? "border-teal-700 bg-teal-50 text-teal-950 font-semibold" : g ? "border-slate-300 bg-white text-slate-800 hover:border-teal-600" : "border-transparent text-slate-500 cursor-default"}`,
                 children: [
                   /* @__PURE__ */ r("span", { className: "truncate font-medium", children: m.title }),
                   /* @__PURE__ */ r("span", { className: "text-[11px] font-mono font-semibold text-teal-800 shrink-0", children: m.date })
@@ -3403,7 +3759,7 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
         /* @__PURE__ */ u("div", { className: "hidden md:flex px-4 py-1.5 items-center justify-between gap-3", children: [
           /* @__PURE__ */ u("div", { className: "flex items-center gap-3 min-w-0 flex-1 overflow-x-auto story-scroll", children: [
             /* @__PURE__ */ u("div", { className: "flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 shrink-0", children: [
-              /* @__PURE__ */ r(et, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }),
+              /* @__PURE__ */ r(tt, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }),
               /* @__PURE__ */ u("span", { children: [
                 e.title || "Provenance",
                 " (",
@@ -3411,11 +3767,11 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
                 ")"
               ] })
             ] }),
-            !p && /* @__PURE__ */ r("div", { className: "flex items-center gap-1.5", children: o.map((m) => {
-              const w = m.id === c, g = t.some(
-                (k) => {
-                  var x;
-                  return k.timelineEventId === m.id || ((x = k.viewState) == null ? void 0 : x.selectedEntityId) === m.id;
+            !d && /* @__PURE__ */ r("div", { className: "flex items-center gap-1.5", children: o.map((m) => {
+              const f = m.id === c, g = t.some(
+                (N) => {
+                  var v;
+                  return N.timelineEventId === m.id || ((v = N.viewState) == null ? void 0 : v.selectedEntityId) === m.id;
                 }
               );
               return /* @__PURE__ */ u(
@@ -3425,7 +3781,7 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
                   disabled: !g,
                   onClick: () => h(m.id),
                   title: g ? `${m.date} — ${m.title} (${m.place || m.actor || ""}) — Click to jump` : `${m.date} — ${m.title} (${m.place || m.actor || ""})`,
-                  className: `shrink-0 px-2.5 py-1 rounded-md border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${w ? "border-teal-700 bg-teal-50 text-teal-950 font-semibold" : g ? "border-slate-300 bg-white text-slate-800 hover:border-teal-600" : "border-slate-200 bg-slate-50 text-slate-500 cursor-default"}`,
+                  className: `shrink-0 px-2.5 py-1 rounded-md border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${f ? "border-teal-700 bg-teal-50 text-teal-950 font-semibold" : g ? "border-slate-300 bg-white text-slate-800 hover:border-teal-600" : "border-slate-200 bg-slate-50 text-slate-500 cursor-default"}`,
                   children: [
                     /* @__PURE__ */ r("span", { className: "text-[11px] font-mono font-semibold mr-1.5 text-teal-800", children: m.date }),
                     /* @__PURE__ */ r("span", { className: "text-xs font-medium", children: m.title })
@@ -3440,12 +3796,12 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
             {
               type: "button",
               onClick: () => a((m) => !m),
-              "aria-expanded": !p,
-              "aria-label": p ? "Expand timeline" : "Collapse timeline",
+              "aria-expanded": !d,
+              "aria-label": d ? "Expand timeline" : "Collapse timeline",
               className: "inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
               children: [
-                /* @__PURE__ */ r("span", { children: p ? "Show timeline" : "Collapse" }),
-                p ? /* @__PURE__ */ r(Le, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }) : /* @__PURE__ */ r(Re, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" })
+                /* @__PURE__ */ r("span", { children: d ? "Show timeline" : "Collapse" }),
+                d ? /* @__PURE__ */ r(Re, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" }) : /* @__PURE__ */ r(je, { className: "w-3.5 h-3.5 text-teal-700", "aria-hidden": "true" })
               ]
             }
           )
@@ -3454,7 +3810,7 @@ function ra({ timeline: e, beats: t, activeBeat: i, onSelectBeat: s }) {
     }
   );
 }
-function aa({
+function sa({
   isOpen: e,
   story: t,
   activeBeat: i,
@@ -3462,7 +3818,7 @@ function aa({
   onCaptureViewState: l,
   onClose: n
 }) {
-  const [p, a] = C(!1);
+  const [d, a] = E(!1);
   if (!e || !i) return null;
   const o = t ? {
     ...t,
@@ -3472,7 +3828,7 @@ function aa({
         (m) => m.id === i.id ? { ...m, viewState: s } : m
       )
     }))
-  } : null, c = JSON.stringify(s || {}, null, 2), d = async () => {
+  } : null, c = JSON.stringify(s || {}, null, 2), p = async () => {
     try {
       await navigator.clipboard.writeText(c), a(!0), setTimeout(() => a(!1), 1800);
     } catch {
@@ -3481,8 +3837,8 @@ function aa({
     if (!o) return;
     const y = new Blob([JSON.stringify(o, null, 2)], {
       type: "application/json"
-    }), m = URL.createObjectURL(y), w = document.createElement("a");
-    w.href = m, w.download = `${o.id || "story"}.json`, w.click(), URL.revokeObjectURL(m);
+    }), m = URL.createObjectURL(y), f = document.createElement("a");
+    f.href = m, f.download = `${o.id || "story"}.json`, f.click(), URL.revokeObjectURL(m);
   };
   return /* @__PURE__ */ u(
     "aside",
@@ -3508,7 +3864,7 @@ function aa({
               onClick: n,
               "aria-label": "Close authoring drawer",
               className: "p-1.5 rounded-md text-stone-500 hover:bg-stone-200 dark:hover:bg-neutral-800",
-              children: /* @__PURE__ */ r(he, { className: "w-4 h-4" })
+              children: /* @__PURE__ */ r(me, { className: "w-4 h-4" })
             }
           )
         ] }),
@@ -3521,7 +3877,7 @@ function aa({
               onClick: () => l == null ? void 0 : l({ beatId: i.id, viewState: s }),
               className: "flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400",
               children: [
-                /* @__PURE__ */ r(Ot, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ r(Gt, { className: "w-3.5 h-3.5" }),
                 "Capture Current View"
               ]
             }
@@ -3530,11 +3886,11 @@ function aa({
             "button",
             {
               type: "button",
-              onClick: d,
+              onClick: p,
               className: "flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-neutral-700 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-neutral-800 text-xs font-medium transition-colors",
               children: [
-                p ? /* @__PURE__ */ r(Be, { className: "w-3.5 h-3.5 text-emerald-500" }) : /* @__PURE__ */ r(mt, { className: "w-3.5 h-3.5" }),
-                p ? "Copied" : "Copy ViewState"
+                d ? /* @__PURE__ */ r(qe, { className: "w-3.5 h-3.5 text-emerald-500" }) : /* @__PURE__ */ r(bt, { className: "w-3.5 h-3.5" }),
+                d ? "Copied" : "Copy ViewState"
               ]
             }
           ),
@@ -3545,7 +3901,7 @@ function aa({
               onClick: h,
               className: "flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-neutral-700 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-neutral-800 text-xs font-medium transition-colors",
               children: [
-                /* @__PURE__ */ r(Xt, { className: "w-3.5 h-3.5" }),
+                /* @__PURE__ */ r(Qt, { className: "w-3.5 h-3.5" }),
                 "Export story.json"
               ]
             }
@@ -3555,31 +3911,31 @@ function aa({
     }
   );
 }
-function ct(e) {
+function pt(e) {
   if (!Number.isFinite(e) || e < 0) return "0:00";
   const t = Math.floor(e / 60), i = Math.floor(e % 60);
   return `${t}:${i < 10 ? "0" : ""}${i}`;
 }
-function oa({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
-  var k, x, N;
-  const s = U(null), [l, n] = C(!1), [p, a] = C(0), [o, c] = C(0), [d, h] = C(!1), y = ((k = t == null ? void 0 : t.audioCue) == null ? void 0 : k.src) || (e == null ? void 0 : e.src) || "", m = ((x = t == null ? void 0 : t.audioCue) == null ? void 0 : x.label) || (e == null ? void 0 : e.label) || "Exhibition Audio Guide";
-  if (q(() => {
+function la({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
+  var N, v;
+  const s = U(null), [l, n] = E(!1), [d, a] = E(0), [o, c] = E(0), [p, h] = E(!1), y = String(((N = t == null ? void 0 : t.audioCue) == null ? void 0 : N.src) || (e == null ? void 0 : e.src) || "").trim(), m = ((v = t == null ? void 0 : t.audioCue) == null ? void 0 : v.label) || (e == null ? void 0 : e.label) || (e == null ? void 0 : e.title) || "Exhibition Audio Guide";
+  if (H(() => {
     n(!1), a(0), c(0), s.current && (s.current.pause(), s.current.load());
-  }, [y]), !e && !((N = t == null ? void 0 : t.audioCue) != null && N.src)) return null;
-  const w = async () => {
-    const f = s.current;
-    if (!(!f || !y))
+  }, [y]), !y) return null;
+  const f = async () => {
+    const x = s.current;
+    if (!(!x || !y))
       if (l)
-        f.pause(), n(!1);
+        x.pause(), n(!1);
       else
         try {
-          await f.play(), n(!0);
+          await x.play(), n(!0);
         } catch {
           n(!1);
         }
-  }, g = (f) => {
-    const S = Number(f.target.value);
-    s.current && Number.isFinite(S) && (s.current.currentTime = S, a(S));
+  }, g = (x) => {
+    const w = Number(x.target.value);
+    s.current && Number.isFinite(w) && (s.current.currentTime = w, a(w));
   };
   return /* @__PURE__ */ u(
     "div",
@@ -3593,10 +3949,10 @@ function oa({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
           {
             ref: s,
             src: y || void 0,
-            onTimeUpdate: (f) => a(f.currentTarget.currentTime),
-            onLoadedMetadata: (f) => c(f.currentTarget.duration || 0),
+            onTimeUpdate: (x) => a(x.currentTarget.currentTime),
+            onLoadedMetadata: (x) => c(x.currentTarget.duration || 0),
             onEnded: () => {
-              n(!1), d && i && i();
+              n(!1), p && i && i();
             }
           }
         ),
@@ -3604,19 +3960,19 @@ function oa({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
           "button",
           {
             type: "button",
-            onClick: w,
+            onClick: f,
             disabled: !y,
             "aria-label": l ? "Pause audio guide" : "Play audio guide",
             className: "w-8 h-8 rounded-full bg-teal-700 hover:bg-teal-800 disabled:bg-slate-200 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
-            children: l ? /* @__PURE__ */ r(bt, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ r(ft, { className: "w-3.5 h-3.5 ml-0.5" })
+            children: l ? /* @__PURE__ */ r(wt, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ r(yt, { className: "w-3.5 h-3.5 ml-0.5" })
           }
         ),
         /* @__PURE__ */ u("div", { className: "flex items-center gap-2 min-w-0 shrink-0 max-w-[180px] sm:max-w-[240px]", children: [
-          /* @__PURE__ */ r(er, { className: "w-3.5 h-3.5 text-teal-700 shrink-0", "aria-hidden": "true" }),
+          /* @__PURE__ */ r(tr, { className: "w-3.5 h-3.5 text-teal-700 shrink-0", "aria-hidden": "true" }),
           /* @__PURE__ */ r("span", { className: "text-xs font-semibold truncate", title: m, children: m })
         ] }),
         /* @__PURE__ */ u("div", { className: "flex-1 flex items-center gap-2 min-w-[100px]", children: [
-          /* @__PURE__ */ r("span", { className: "text-[11px] font-mono text-slate-500 w-9 text-right", children: ct(p) }),
+          /* @__PURE__ */ r("span", { className: "text-[11px] font-mono text-slate-500 w-9 text-right", children: pt(d) }),
           /* @__PURE__ */ r(
             "input",
             {
@@ -3624,25 +3980,25 @@ function oa({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
               min: 0,
               max: o || 100,
               step: 0.5,
-              value: p,
+              value: d,
               disabled: !y || !o,
               onChange: g,
               "aria-label": "Audio guide progress",
               className: "flex-1 accent-teal-700 h-1.5 cursor-pointer disabled:cursor-not-allowed"
             }
           ),
-          /* @__PURE__ */ r("span", { className: "text-[11px] font-mono text-slate-500 w-9", children: ct(o) })
+          /* @__PURE__ */ r("span", { className: "text-[11px] font-mono text-slate-500 w-9", children: pt(o) })
         ] }),
         /* @__PURE__ */ u(
           "button",
           {
             type: "button",
-            onClick: () => h((f) => !f),
-            "aria-pressed": d,
+            onClick: () => h((x) => !x),
+            "aria-pressed": p,
             title: "Automatically advance to the next plate when audio finishes",
-            className: `hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${d ? "bg-teal-50 border-teal-600 text-teal-800" : "border-slate-200 text-slate-600 hover:bg-slate-100"}`,
+            className: `hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${p ? "bg-teal-50 border-teal-600 text-teal-800" : "border-slate-200 text-slate-600 hover:bg-slate-100"}`,
             children: [
-              /* @__PURE__ */ r(Qt, { className: "w-3 h-3", "aria-hidden": "true" }),
+              /* @__PURE__ */ r(Zt, { className: "w-3 h-3", "aria-hidden": "true" }),
               /* @__PURE__ */ r("span", { children: "Auto-advance" })
             ]
           }
@@ -3651,22 +4007,22 @@ function oa({ audioGuide: e, activeBeat: t, onAutoAdvance: i }) {
     }
   );
 }
-function ia({ isOpen: e, story: t, activeBeat: i, activeLang: s = "en", onClose: l }) {
-  const [n, p] = C("apa"), [a, o] = C(!1);
+function ca({ isOpen: e, story: t, activeBeat: i, activeLang: s = "en", onClose: l }) {
+  const [n, d] = E("apa"), [a, o] = E(!1);
   if (!e || !t) return null;
-  const c = R(t.title, s) || "Untitled Exhibition", d = i ? R(i.title, s) : "", h = t.author || t.institution || "MicroPasts Contributors", y = t.institution || "Digital Heritage Archive", m = (/* @__PURE__ */ new Date()).getFullYear(), w = typeof window < "u" ? `${window.location.origin}${window.location.pathname}` : "https://micropasts.org", g = i ? `${w}#beat=${encodeURIComponent(i.id)}` : w, k = {
-    apa: `${h}. (${m}). ${d ? `${d}. In ` : ""}${c}. ${y}. ${g}`,
-    chicago: `${h}. "${d || c}." In ${c}. ${y}, ${m}. ${g}.`,
+  const c = z(t.title, s) || "Untitled Exhibition", p = i ? z(i.title, s) : "", h = t.author || t.institution || "MicroPasts Contributors", y = t.institution || "Digital Heritage Archive", m = (/* @__PURE__ */ new Date()).getFullYear(), f = typeof window < "u" ? `${window.location.origin}${window.location.pathname}` : "https://micropasts.org", g = i ? `${f}#beat=${encodeURIComponent(i.id)}` : f, N = {
+    apa: `${h}. (${m}). ${p ? `${p}. In ` : ""}${c}. ${y}. ${g}`,
+    chicago: `${h}. "${p || c}." In ${c}. ${y}, ${m}. ${g}.`,
     bibtex: `@misc{${(t.id || "exhibition").replace(/[^a-zA-Z0-9_-]/g, "_")}_${m},
   author = {${h}},
-  title = {${d ? `${d} — ${c}` : c}},
+  title = {${p ? `${p} — ${c}` : c}},
   howpublished = {${y}},
   year = {${m}},
   url = {${g}}
 }`
-  }, x = k[n] || k.apa, N = async () => {
+  }, v = N[n] || N.apa, x = async () => {
     try {
-      await navigator.clipboard.writeText(x), o(!0), setTimeout(() => o(!1), 1800);
+      await navigator.clipboard.writeText(v), o(!0), setTimeout(() => o(!1), 1800);
     } catch {
     }
   };
@@ -3687,7 +4043,7 @@ function ia({ isOpen: e, story: t, activeBeat: i, activeLang: s = "en", onClose:
               onClick: l,
               "aria-label": "Close citation dialog",
               className: "p-1 rounded text-slate-600 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
-              children: /* @__PURE__ */ r(he, { className: "w-4 h-4", "aria-hidden": "true" })
+              children: /* @__PURE__ */ r(me, { className: "w-4 h-4", "aria-hidden": "true" })
             }
           )
         ] }),
@@ -3696,32 +4052,32 @@ function ia({ isOpen: e, story: t, activeBeat: i, activeLang: s = "en", onClose:
             { id: "apa", label: "APA" },
             { id: "chicago", label: "Chicago" },
             { id: "bibtex", label: "BibTeX" }
-          ].map((f) => /* @__PURE__ */ r(
+          ].map((w) => /* @__PURE__ */ r(
             "button",
             {
               type: "button",
               role: "tab",
-              "aria-selected": n === f.id,
-              onClick: () => p(f.id),
-              className: `px-3 py-1 rounded-md text-xs font-semibold border transition-colors ${n === f.id ? "bg-teal-700 border-teal-700 text-white" : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"}`,
-              children: f.label
+              "aria-selected": n === w.id,
+              onClick: () => d(w.id),
+              className: `px-3 py-1 rounded-md text-xs font-semibold border transition-colors ${n === w.id ? "bg-teal-700 border-teal-700 text-white" : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"}`,
+              children: w.label
             },
-            f.id
+            w.id
           )) }),
-          /* @__PURE__ */ r("pre", { className: "p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap break-words select-all", children: x }),
+          /* @__PURE__ */ r("pre", { className: "p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap break-words select-all", children: v }),
           /* @__PURE__ */ u("div", { className: "flex items-center justify-between gap-2 pt-1", children: [
             /* @__PURE__ */ u("span", { className: "inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 truncate", children: [
-              /* @__PURE__ */ r(tr, { className: "w-3.5 h-3.5 shrink-0", "aria-hidden": "true" }),
+              /* @__PURE__ */ r(ar, { className: "w-3.5 h-3.5 shrink-0", "aria-hidden": "true" }),
               /* @__PURE__ */ r("span", { className: "truncate", children: g })
             ] }),
             /* @__PURE__ */ u(
               "button",
               {
                 type: "button",
-                onClick: N,
+                onClick: x,
                 className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
                 children: [
-                  a ? /* @__PURE__ */ r(Be, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ r(mt, { className: "w-3.5 h-3.5" }),
+                  a ? /* @__PURE__ */ r(qe, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ r(bt, { className: "w-3.5 h-3.5" }),
                   /* @__PURE__ */ r("span", { children: a ? "Copied" : "Copy Citation" })
                 ]
               }
@@ -3732,152 +4088,152 @@ function ia({ isOpen: e, story: t, activeBeat: i, activeLang: s = "en", onClose:
     }
   );
 }
-function na({
+function da({
   src: e = "",
   storyData: t = null,
   theme: i = "light",
   layout: s = "split-left",
   mode: l = "guided",
   initialBeat: n = "",
-  syncHash: p = !0,
+  syncHash: d = !0,
   enableAuthoring: a = !1,
   className: o = "",
   onStoryLoaded: c,
-  onBeatChange: d,
+  onBeatChange: p,
   onModeChange: h,
   onViewStateCaptured: y,
   onStoryError: m
 }) {
-  var Ze;
-  const w = U(null), g = U(null), [k, x] = C(i || "auto"), [N, f] = C(
+  var et;
+  const f = U(null), g = U(null), [N, v] = E(i || "auto"), [x, w] = E(
     () => typeof window < "u" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : !0
-  ), [S, D] = C(!1), [_, E] = C(!1), [M, $] = C(!1), [F, K] = C(!1), [V, A] = C(!1), [O, z] = C(!!n), [H, P] = C(!1), [L, W] = C(!1), [j, Ct] = C("en"), [He, Ve] = C(!1), [Me, Mt] = C(100), [Ke, St] = C(!1), [Ue, Tt] = C(!1), [Pt, Oe] = C(!1), [Q, me] = C(null), [ge, It] = C({}), Ge = J((b, B) => {
-    !b || !Array.isArray(B) || It((G) => ({ ...G, [b]: B }));
+  ), [I, L] = E(!1), [$, A] = E(!1), [C, D] = E(!1), [V, O] = E(!1), [K, R] = E(!1), [_, P] = E(!!n), [j, S] = E(!1), [B, W] = E(!1), [q, pe] = E("en"), [Ve, Ke] = E(!1), [Se, St] = E(100), [Oe, Tt] = E(!1), [Ue, It] = E(!1), [Pt, Ge] = E(!1), [Q, ge] = E(null), [be, zt] = E({}), We = J((b, F) => {
+    !b || !Array.isArray(F) || zt((G) => ({ ...G, [b]: F }));
   }, []);
-  q(() => {
-    x(i || "auto");
-  }, [i]), q(() => {
+  H(() => {
+    v(i || "auto");
+  }, [i]), H(() => {
     var G;
     if (typeof window > "u" || !window.matchMedia) return;
-    const b = window.matchMedia("(prefers-color-scheme: dark)"), B = (ee) => f(ee.matches);
-    return (G = b.addEventListener) == null || G.call(b, "change", B), () => {
-      var ee;
-      return (ee = b.removeEventListener) == null ? void 0 : ee.call(b, "change", B);
+    const b = window.matchMedia("(prefers-color-scheme: dark)"), F = (te) => w(te.matches);
+    return (G = b.addEventListener) == null || G.call(b, "change", F), () => {
+      var te;
+      return (te = b.removeEventListener) == null ? void 0 : te.call(b, "change", F);
     };
   }, []);
-  const We = ue(() => t ? { storyData: t, src: "" } : e ? { storyData: null, src: e } : { storyData: Ar, src: "" }, [e, t]), {
-    story: v,
+  const Ye = he(() => t ? { storyData: t, src: "" } : e ? { storyData: null, src: e } : { storyData: Cr, src: "" }, [e, t]), {
+    story: k,
     beats: Y,
-    activeBeat: T,
+    activeBeat: M,
     activeBeatIndex: re,
-    loading: zt,
-    error: Ye,
+    loading: _t,
+    error: Je,
     mode: le,
-    isPlaying: _t,
-    liveViewState: be,
-    setIsPlaying: Se,
-    setMode: Te,
+    isPlaying: $t,
+    liveViewState: fe,
+    setIsPlaying: Te,
+    setMode: Ie,
     goToBeat: Pe,
-    nextBeat: fe,
-    prevBeat: Ie,
-    returnToNarrative: Je,
-    handleStageInteraction: Xe
-  } = kr({
-    src: We.src,
-    storyData: We.storyData,
+    nextBeat: we,
+    prevBeat: ze,
+    returnToNarrative: Xe,
+    handleStageInteraction: Qe
+  } = Ar({
+    src: Ye.src,
+    storyData: Ye.storyData,
     initialBeat: n,
     initialMode: l,
-    syncHash: p,
+    syncHash: d,
     onStoryLoaded: c,
-    onBeatChange: d,
+    onBeatChange: p,
     onModeChange: h,
     onStoryError: m
-  }), ze = "light", we = J(
-    (b, B, { highlight: G = !1, id: ee = null, label: ie = "", fullText: Bt = "" } = {}) => {
-      !b || typeof b != "object" || me(($e) => ({
-        beatId: B || (T == null ? void 0 : T.id) || null,
+  }), _e = "light", ye = J(
+    (b, F, { highlight: G = !1, id: te = null, label: ie = "", fullText: qt = "" } = {}) => {
+      !b || typeof b != "object" || ge((De) => ({
+        beatId: F || (M == null ? void 0 : M.id) || null,
         viewState: b,
         highlight: !!G,
-        id: ee,
+        id: te,
         label: ie,
-        fullText: Bt,
-        nonce: (($e == null ? void 0 : $e.nonce) || 0) + 1
+        fullText: qt,
+        nonce: ((De == null ? void 0 : De.nonce) || 0) + 1
       }));
     },
-    [T == null ? void 0 : T.id]
-  ), ye = J(() => {
-    me(null);
-  }, []), xe = Q && Q.beatId === (T == null ? void 0 : T.id) ? Q.id : null, $t = ue(() => Q && Q.beatId === (T == null ? void 0 : T.id) ? {
-    ...be || {},
+    [M == null ? void 0 : M.id]
+  ), xe = J(() => {
+    ge(null);
+  }, []), ve = Q && Q.beatId === (M == null ? void 0 : M.id) ? Q.id : null, Dt = he(() => Q && Q.beatId === (M == null ? void 0 : M.id) ? {
+    ...fe || {},
     ...Q.viewState,
     _highlightRegion: Q.highlight,
     _activeAnnotationText: Q.fullText || "",
     _activeAnnotationLabel: Q.label || "",
     _focusNonce: Q.nonce
-  } : be, [be, Q, T == null ? void 0 : T.id]), Dt = J(async () => {
-    if (typeof window > "u" || !T) return;
-    const b = `${window.location.origin}${window.location.pathname}#beat=${encodeURIComponent(T.id)}`;
+  } : fe, [fe, Q, M == null ? void 0 : M.id]), Lt = J(async () => {
+    if (typeof window > "u" || !M) return;
+    const b = `${window.location.origin}${window.location.pathname}#beat=${encodeURIComponent(M.id)}`;
     try {
       await navigator.clipboard.writeText(b), W(!0), setTimeout(() => W(!1), 1800);
     } catch {
     }
-  }, [T]), X = s || (v == null ? void 0 : v.layout) || "split-left", Rt = ue(() => Y.map((b) => b.id), [Y]), { registerCardRef: ve, scrollToBeat: Qe } = Nr({
+  }, [M]), X = s || (k == null ? void 0 : k.layout) || "split-left", jt = he(() => Y.map((b) => b.id), [Y]), { registerCardRef: ke, scrollToBeat: Ze } = Er({
     containerRef: g,
-    beatIds: Rt,
-    activeBeatId: T == null ? void 0 : T.id,
+    beatIds: jt,
+    activeBeatId: M == null ? void 0 : M.id,
     enabled: le === "guided" && X !== "minimal",
     onSelectBeat: (b) => Pe(b)
   }), oe = J(
     (b) => {
-      me(null), Pe(b, { snapToGuided: !0 });
-      const B = typeof b == "number" ? Y[b] : Y.find((G) => G.id === b);
-      B && Qe(B.id);
+      ge(null), Pe(b, { snapToGuided: !0 });
+      const F = typeof b == "number" ? Y[b] : Y.find((G) => G.id === b);
+      F && Ze(F.id);
     },
-    [Pe, Y, Qe]
-  ), _e = J(() => {
-    me(null), Je();
-  }, [Je]), Lt = J(
+    [Pe, Y, Ze]
+  ), $e = J(() => {
+    ge(null), Xe();
+  }, [Xe]), Rt = J(
     (b) => {
-      var G, ee;
-      const B = (ee = (G = b.target) == null ? void 0 : G.tagName) == null ? void 0 : ee.toLowerCase();
-      B === "input" || B === "textarea" || B === "select" || (b.key === "ArrowDown" || b.key === "j" || b.key === "J" ? (b.preventDefault(), fe()) : b.key === "ArrowUp" || b.key === "k" || b.key === "K" ? (b.preventDefault(), Ie()) : b.key === " " ? (b.preventDefault(), Se((ie) => !ie)) : b.key === "m" || b.key === "M" ? (b.preventDefault(), D((ie) => !ie)) : b.key === "e" || b.key === "E" ? (b.preventDefault(), Te(le === "guided" ? "freeform" : "guided", "keyboard")) : b.key === "r" || b.key === "R" ? (b.preventDefault(), _e()) : b.key === "p" || b.key === "P" ? (b.preventDefault(), A((ie) => !ie)) : b.key === "Escape" && (D(!1), E(!1), A(!1)));
+      var G, te;
+      const F = (te = (G = b.target) == null ? void 0 : G.tagName) == null ? void 0 : te.toLowerCase();
+      F === "input" || F === "textarea" || F === "select" || (b.key === "ArrowDown" || b.key === "j" || b.key === "J" ? (b.preventDefault(), we()) : b.key === "ArrowUp" || b.key === "k" || b.key === "K" ? (b.preventDefault(), ze()) : b.key === " " ? (b.preventDefault(), Te((ie) => !ie)) : b.key === "m" || b.key === "M" ? (b.preventDefault(), L((ie) => !ie)) : b.key === "e" || b.key === "E" ? (b.preventDefault(), Ie(le === "guided" ? "freeform" : "guided", "keyboard")) : b.key === "r" || b.key === "R" ? (b.preventDefault(), $e()) : b.key === "p" || b.key === "P" ? (b.preventDefault(), R((ie) => !ie)) : b.key === "Escape" && (L(!1), A(!1), R(!1)));
     },
-    [fe, Ie, Se, Te, le, _e]
-  ), jt = J(() => {
-    var B, G;
-    const b = w.current;
-    b && (document.fullscreenElement ? (G = document.exitFullscreen) == null || G.call(document).then(() => P(!1)).catch(() => {
-    }) : (B = b.requestFullscreen) == null || B.call(b).then(() => P(!0)).catch(() => {
+    [we, ze, Te, Ie, le, $e]
+  ), Bt = J(() => {
+    var F, G;
+    const b = f.current;
+    b && (document.fullscreenElement ? (G = document.exitFullscreen) == null || G.call(document).then(() => S(!1)).catch(() => {
+    }) : (F = b.requestFullscreen) == null || F.call(b).then(() => S(!0)).catch(() => {
     }));
   }, []);
   return J(() => {
-    x("dark");
-  }, [ze]), /* @__PURE__ */ r(
+    v("dark");
+  }, [_e]), /* @__PURE__ */ r(
     "div",
     {
-      ref: w,
+      ref: f,
       tabIndex: 0,
-      onKeyDown: Lt,
+      onKeyDown: Rt,
       role: "region",
-      "aria-label": R(v == null ? void 0 : v.title, j) || "MicroPasts Story Viewer",
+      "aria-label": z(k == null ? void 0 : k.title, q) || "MicroPasts Story Viewer",
       className: ` w-full h-full flex flex-col focus:outline-none overscroll-contain ${o}`,
       children: /* @__PURE__ */ u(
         "div",
         {
-          className: `w-full h-full flex flex-col bg-slate-50 text-slate-900 border border-slate-200 rounded-lg overflow-hidden shadow-sm relative overscroll-contain ${Ue ? "contrast-125" : ""} ${Ke ? "leading-loose tracking-wide" : ""} ${Me === 115 ? "story-scale-115" : Me === 130 ? "story-scale-130" : ""} ${v != null && v.accent && v.accent !== "teal" ? `story-accent-${v.accent}` : ""} ${v != null && v.font ? `story-font-${v.font}` : "story-font-inter"}`,
+          className: `w-full h-full flex flex-col bg-slate-50 text-slate-900 border border-slate-200 rounded-lg overflow-hidden shadow-sm relative overscroll-contain ${Ue ? "contrast-125" : ""} ${Oe ? "leading-loose tracking-wide" : ""} ${Se === 115 ? "story-scale-115" : Se === 130 ? "story-scale-130" : ""} ${k != null && k.accent && k.accent !== "teal" ? `story-accent-${k.accent}` : ""} ${k != null && k.font ? `story-font-${k.font}` : "story-font-inter"}`,
           children: [
-            /* @__PURE__ */ r("div", { className: "sr-only", "aria-live": "polite", "aria-atomic": "true", children: T ? `Beat ${re + 1} of ${Y.length}: ${R(T.title, j)}` : "" }),
-            (v == null ? void 0 : v.hero) && !O && /* @__PURE__ */ u(
+            /* @__PURE__ */ r("div", { className: "sr-only", "aria-live": "polite", "aria-atomic": "true", children: M ? `Beat ${re + 1} of ${Y.length}: ${z(M.title, q)}` : "" }),
+            (k == null ? void 0 : k.hero) && !_ && /* @__PURE__ */ u(
               "div",
               {
                 role: "dialog",
-                "aria-label": R(v.title, j),
+                "aria-label": z(k.title, q),
                 className: "absolute inset-0 z-50 flex items-center justify-center bg-slate-900 text-white overflow-hidden",
                 children: [
-                  v.hero.image && /* @__PURE__ */ r(
+                  k.hero.image && /* @__PURE__ */ r(
                     "img",
                     {
-                      src: v.hero.image,
+                      src: k.hero.image,
                       alt: "",
                       "aria-hidden": "true",
                       className: "absolute inset-0 w-full h-full object-cover scale-105"
@@ -3888,39 +4244,39 @@ function na({
                     {
                       className: "absolute inset-0 bg-slate-950 transition-opacity",
                       style: {
-                        opacity: v.hero.overlayOpacity !== void 0 ? Math.max(0, Math.min(95, Number(v.hero.overlayOpacity))) / 100 : 0.7
+                        opacity: k.hero.overlayOpacity !== void 0 ? Math.max(0, Math.min(95, Number(k.hero.overlayOpacity))) / 100 : 0.7
                       }
                     }
                   ),
                   /* @__PURE__ */ u("div", { className: "relative z-10 max-w-2xl mx-auto px-6 text-center space-y-5", children: [
-                    ((Ze = v.logos) == null ? void 0 : Ze.length) > 0 && /* @__PURE__ */ r("div", { className: "flex flex-wrap items-center justify-center gap-4 pb-1", children: v.logos.map((b, B) => /* @__PURE__ */ r(
+                    ((et = k.logos) == null ? void 0 : et.length) > 0 && /* @__PURE__ */ r("div", { className: "flex flex-wrap items-center justify-center gap-4 pb-1", children: k.logos.map((b, F) => /* @__PURE__ */ r(
                       "img",
                       {
                         src: b.url,
                         alt: b.alt || "Institutional logo",
                         className: "max-w-full h-auto rounded bg-white/90 px-2 py-1 shadow-sm"
                       },
-                      B
+                      F
                     )) }),
-                    /* @__PURE__ */ r("span", { className: "inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-mono uppercase tracking-widest", children: v.hero.badge || v.institution || "Digital Exhibition" }),
-                    /* @__PURE__ */ r("h1", { className: "text-3xl sm:text-5xl font-bold tracking-tight leading-tight", children: R(v.title, j) }),
-                    v.subtitle && /* @__PURE__ */ r("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mx-auto", children: R(v.subtitle, j) }),
+                    /* @__PURE__ */ r("span", { className: "inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-mono uppercase tracking-widest", children: k.hero.badge || k.institution || "Digital Exhibition" }),
+                    /* @__PURE__ */ r("h1", { className: "text-3xl sm:text-5xl font-bold tracking-tight leading-tight", children: z(k.title, q) }),
+                    k.subtitle && /* @__PURE__ */ r("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl mx-auto", children: z(k.subtitle, q) }),
                     /* @__PURE__ */ u("div", { className: "text-xs font-mono text-slate-300", children: [
                       Y.length,
                       " Plates · ~",
                       Math.max(2, Math.ceil(Y.length * 0.8)),
                       " min read",
-                      v.author ? ` · ${v.author}` : ""
+                      k.author ? ` · ${k.author}` : ""
                     ] }),
                     /* @__PURE__ */ r("div", { className: "pt-2", children: /* @__PURE__ */ u(
                       "button",
                       {
                         type: "button",
-                        onClick: () => z(!0),
+                        onClick: () => P(!0),
                         className: "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
                         children: [
-                          /* @__PURE__ */ r("span", { children: v.hero.ctaLabel || "Begin Exhibition" }),
-                          /* @__PURE__ */ r(Kt, { className: "w-4 h-4", "aria-hidden": "true" })
+                          /* @__PURE__ */ r("span", { children: k.hero.ctaLabel || "Begin Exhibition" }),
+                          /* @__PURE__ */ r(Ot, { className: "w-4 h-4", "aria-hidden": "true" })
                         ]
                       }
                     ) })
@@ -3928,52 +4284,52 @@ function na({
                 ]
               }
             ),
-            V && /* @__PURE__ */ u(
+            K && /* @__PURE__ */ u(
               "button",
               {
                 type: "button",
-                onClick: () => A(!1),
+                onClick: () => R(!1),
                 className: "absolute top-3 right-3 z-50 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white text-xs font-semibold shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400",
                 children: [
-                  /* @__PURE__ */ r(gt, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+                  /* @__PURE__ */ r(ft, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
                   /* @__PURE__ */ r("span", { children: "Exit Presentation (Esc)" })
                 ]
               }
             ),
-            !V && /* @__PURE__ */ r(
-              Er,
+            !K && /* @__PURE__ */ r(
+              Mr,
               {
-                storyTitle: R(v == null ? void 0 : v.title, j),
-                logos: (v == null ? void 0 : v.logos) || [],
+                storyTitle: z(k == null ? void 0 : k.title, q),
+                logos: (k == null ? void 0 : k.logos) || [],
                 activeBeatIndex: re,
                 totalBeats: Y.length,
                 mode: le,
-                isPlaying: _t,
-                showToc: S,
-                showAuthorDrawer: _,
+                isPlaying: $t,
+                showToc: I,
+                showAuthorDrawer: $,
                 enableAuthoring: a,
-                showChronoView: M,
-                isFullscreen: H,
-                linkCopied: L,
-                languages: (v == null ? void 0 : v.languages) || ["en"],
-                activeLang: j,
-                showReadingSettings: He,
-                onChangeLang: Ct,
-                onToggleReadingSettings: () => Ve((b) => !b),
-                onOpenCite: () => Oe(!0),
-                onPrev: Ie,
-                onNext: fe,
-                onTogglePlay: () => Se((b) => !b),
-                onToggleMode: () => le === "freeform" ? _e() : Te("freeform", "toolbar"),
-                onToggleToc: () => D((b) => !b),
-                onToggleAuthorDrawer: () => E((b) => !b),
-                onToggleChronoView: () => $((b) => !b),
-                onShareBeat: Dt,
-                onTogglePresentation: () => A(!0),
-                onToggleFullscreen: jt
+                showChronoView: C,
+                isFullscreen: j,
+                linkCopied: B,
+                languages: (k == null ? void 0 : k.languages) || ["en"],
+                activeLang: q,
+                showReadingSettings: Ve,
+                onChangeLang: pe,
+                onToggleReadingSettings: () => Ke((b) => !b),
+                onOpenCite: () => Ge(!0),
+                onPrev: ze,
+                onNext: we,
+                onTogglePlay: () => Te((b) => !b),
+                onToggleMode: () => le === "freeform" ? $e() : Ie("freeform", "toolbar"),
+                onToggleToc: () => L((b) => !b),
+                onToggleAuthorDrawer: () => A((b) => !b),
+                onToggleChronoView: () => D((b) => !b),
+                onShareBeat: Lt,
+                onTogglePresentation: () => R(!0),
+                onToggleFullscreen: Bt
               }
             ),
-            He && /* @__PURE__ */ u(
+            Ve && /* @__PURE__ */ u(
               "div",
               {
                 role: "dialog",
@@ -3986,10 +4342,10 @@ function na({
                       "button",
                       {
                         type: "button",
-                        onClick: () => Ve(!1),
+                        onClick: () => Ke(!1),
                         "aria-label": "Close reading settings",
                         className: "p-0.5 rounded text-slate-500 hover:bg-slate-100",
-                        children: /* @__PURE__ */ r(he, { className: "w-3.5 h-3.5" })
+                        children: /* @__PURE__ */ r(me, { className: "w-3.5 h-3.5" })
                       }
                     )
                   ] }),
@@ -3999,8 +4355,8 @@ function na({
                       "button",
                       {
                         type: "button",
-                        onClick: () => Mt(b),
-                        className: `py-1 rounded border font-semibold ${Me === b ? "bg-teal-700 border-teal-700 text-white" : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"}`,
+                        onClick: () => St(b),
+                        className: `py-1 rounded border font-semibold ${Se === b ? "bg-teal-700 border-teal-700 text-white" : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"}`,
                         children: [
                           b,
                           "%"
@@ -4015,8 +4371,8 @@ function na({
                       "input",
                       {
                         type: "checkbox",
-                        checked: Ke,
-                        onChange: (b) => St(b.target.checked),
+                        checked: Oe,
+                        onChange: (b) => Tt(b.target.checked),
                         className: "accent-teal-700"
                       }
                     )
@@ -4028,7 +4384,7 @@ function na({
                       {
                         type: "checkbox",
                         checked: Ue,
-                        onChange: (b) => Tt(b.target.checked),
+                        onChange: (b) => It(b.target.checked),
                         className: "accent-teal-700"
                       }
                     )
@@ -4037,16 +4393,16 @@ function na({
               }
             ),
             /* @__PURE__ */ r(
-              ia,
+              ca,
               {
                 isOpen: Pt,
-                story: v,
-                activeBeat: T,
-                activeLang: j,
-                onClose: () => Oe(!1)
+                story: k,
+                activeBeat: M,
+                activeLang: q,
+                onClose: () => Ge(!1)
               }
             ),
-            S && v && /* @__PURE__ */ u(
+            I && k && /* @__PURE__ */ u(
               "div",
               {
                 id: "story-toc-dialog",
@@ -4060,91 +4416,91 @@ function na({
                       "button",
                       {
                         type: "button",
-                        onClick: () => D(!1),
+                        onClick: () => L(!1),
                         "aria-label": "Close table of contents",
                         className: "p-1 rounded text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700",
-                        children: /* @__PURE__ */ r(he, { className: "w-4 h-4", "aria-hidden": "true" })
+                        children: /* @__PURE__ */ r(me, { className: "w-4 h-4", "aria-hidden": "true" })
                       }
                     )
                   ] }),
-                  v.chapters.map((b) => /* @__PURE__ */ u("div", { className: "space-y-1", children: [
-                    /* @__PURE__ */ r("p", { className: "text-sm font-semibold text-slate-900", children: R(b.title, j) }),
-                    /* @__PURE__ */ r("ul", { className: "space-y-1 pl-2 border-l-2 border-slate-200", children: b.beats.map((B) => {
-                      const G = B.id === (T == null ? void 0 : T.id);
+                  k.chapters.map((b) => /* @__PURE__ */ u("div", { className: "space-y-1", children: [
+                    /* @__PURE__ */ r("p", { className: "text-sm font-semibold text-slate-900", children: z(b.title, q) }),
+                    /* @__PURE__ */ r("ul", { className: "space-y-1 pl-2 border-l-2 border-slate-200", children: b.beats.map((F) => {
+                      const G = F.id === (M == null ? void 0 : M.id);
                       return /* @__PURE__ */ r("li", { children: /* @__PURE__ */ r(
                         "button",
                         {
                           type: "button",
                           onClick: () => {
-                            oe(B.id), D(!1);
+                            oe(F.id), L(!1);
                           },
                           className: `w-full text-left px-2 py-1.5 rounded text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${G ? "bg-teal-50 text-teal-900 font-semibold" : "text-slate-700 hover:bg-slate-100"}`,
-                          children: R(B.title, j)
+                          children: z(F.title, q)
                         }
-                      ) }, B.id);
+                      ) }, F.id);
                     }) })
                   ] }, b.id))
                 ]
               }
             ),
             /* @__PURE__ */ u("main", { className: "flex-1 min-h-0 overflow-hidden relative flex flex-col lg:flex-row", children: [
-              M && v ? /* @__PURE__ */ r("div", { className: "w-full h-full relative z-0 isolate", children: /* @__PURE__ */ r(
-                vt,
+              C && k ? /* @__PURE__ */ r("div", { className: "w-full h-full relative z-0 isolate", children: /* @__PURE__ */ r(
+                Nt,
                 {
-                  story: v,
-                  beat: { id: "story-chrono", title: v.title, viewer: "chrono", src: "", data: null },
+                  story: k,
+                  beat: { id: "story-chrono", title: k.title, viewer: "chrono", src: "", data: null },
                   viewState: {},
-                  theme: ze,
-                  onInteraction: Xe,
-                  onManifestHotspots: Ge
+                  theme: _e,
+                  onInteraction: Qe,
+                  onManifestHotspots: We
                 }
-              ) }) : /* @__PURE__ */ u(Ae, { children: [
-                zt && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-[#faf8f5]/85 dark:bg-[#111113]/85 backdrop-blur-sm text-sm font-medium", children: "Loading story manifest…" }),
-                Ye && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center p-6 bg-[#faf8f5]/95 dark:bg-[#111113]/95", children: /* @__PURE__ */ u("div", { className: "max-w-md rounded border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-5 text-rose-800 dark:text-rose-200 text-sm", children: [
+              ) }) : /* @__PURE__ */ u(Ee, { children: [
+                _t && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-[#faf8f5]/85 dark:bg-[#111113]/85 backdrop-blur-sm text-sm font-medium", children: "Loading story manifest…" }),
+                Je && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center p-6 bg-[#faf8f5]/95 dark:bg-[#111113]/95", children: /* @__PURE__ */ u("div", { className: "max-w-md rounded border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-5 text-rose-800 dark:text-rose-200 text-sm", children: [
                   /* @__PURE__ */ r("p", { className: "font-semibold", children: "Unable to load story" }),
-                  /* @__PURE__ */ r("p", { className: "mt-1 text-xs opacity-90", children: Ye })
+                  /* @__PURE__ */ r("p", { className: "mt-1 text-xs opacity-90", children: Je })
                 ] }) }),
                 X === "split-left" && /* @__PURE__ */ r("div", { className: "w-full lg:w-[390px] xl:w-[430px] h-[42%] lg:h-full min-h-0 overflow-hidden border-t lg:border-t-0 lg:border-r border-slate-200 dark:border-slate-800 shrink-0 order-2 lg:order-1", children: /* @__PURE__ */ r(
-                  ke,
+                  Ne,
                   {
-                    story: v,
+                    story: k,
                     beats: Y,
-                    activeBeatId: T == null ? void 0 : T.id,
+                    activeBeatId: M == null ? void 0 : M.id,
                     activeBeatIndex: re,
                     railRef: g,
-                    registerCardRef: ve,
+                    registerCardRef: ke,
                     onSelectBeat: oe,
                     layout: X,
-                    activeLang: j,
-                    onFocusHotspot: we,
-                    activeHotspotId: xe,
-                    onClearHotspot: ye,
-                    manifestHotspotsByBeat: ge
+                    activeLang: q,
+                    onFocusHotspot: ye,
+                    activeHotspotId: ve,
+                    onClearHotspot: xe,
+                    manifestHotspotsByBeat: be
                   }
                 ) }),
                 /* @__PURE__ */ u("div", { className: "flex-1 min-h-0 overflow-hidden relative order-1 lg:order-2 flex flex-col lg:block overscroll-contain", children: [
                   /* @__PURE__ */ r("div", { className: "relative z-0 flex-1 min-h-0 lg:w-full lg:h-full isolate", children: /* @__PURE__ */ r(
-                    ta,
+                    ia,
                     {
-                      story: v,
-                      beat: T,
-                      viewState: $t,
-                      theme: ze,
+                      story: k,
+                      beat: M,
+                      viewState: Dt,
+                      theme: _e,
                       mode: le,
-                      layout: X === "folio" && F ? "minimal" : X,
-                      onInteraction: Xe,
-                      onManifestHotspots: Ge
+                      layout: X === "folio" && V ? "minimal" : X,
+                      onInteraction: Qe,
+                      onManifestHotspots: We
                     }
                   ) }),
-                  X === "folio" && F && /* @__PURE__ */ u(
+                  X === "folio" && V && /* @__PURE__ */ u(
                     "button",
                     {
                       type: "button",
-                      onClick: () => K(!1),
+                      onClick: () => O(!1),
                       "aria-label": "Show story narrative panel",
                       className: "absolute top-3 left-3 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border-2 border-teal-700 bg-white hover:bg-teal-50 text-slate-950 text-xs font-semibold shadow-xl transition-all focus:outline-none focus:ring-2 focus:ring-teal-500",
                       children: [
-                        /* @__PURE__ */ r(lr, { className: "w-4 h-4 text-teal-800" }),
+                        /* @__PURE__ */ r(dr, { className: "w-4 h-4 text-teal-800" }),
                         /* @__PURE__ */ r("span", { children: "Show story" }),
                         /* @__PURE__ */ u("span", { className: "font-mono text-[10px] text-teal-800 font-bold", children: [
                           String(re + 1).padStart(2, "0"),
@@ -4154,92 +4510,92 @@ function na({
                       ]
                     }
                   ),
-                  X === "folio" && !F && /* @__PURE__ */ u("div", { className: "relative w-full h-[42%] shrink-0 lg:h-full lg:absolute lg:inset-y-0 lg:left-0 lg:w-[440px] xl:w-[480px] z-30 pointer-events-auto border-t lg:border-t-0 border-slate-300 bg-slate-50 lg:bg-transparent lg:bg-gradient-to-r lg:from-slate-900/20 lg:via-slate-900/10 lg:to-transparent overflow-hidden", children: [
+                  X === "folio" && !V && /* @__PURE__ */ u("div", { className: "relative w-full h-[42%] shrink-0 lg:h-full lg:absolute lg:inset-y-0 lg:left-0 lg:w-[440px] xl:w-[480px] z-30 pointer-events-auto border-t lg:border-t-0 border-slate-300 bg-slate-50 lg:bg-transparent lg:bg-gradient-to-r lg:from-slate-900/20 lg:via-slate-900/10 lg:to-transparent overflow-hidden", children: [
                     /* @__PURE__ */ u(
                       "button",
                       {
                         type: "button",
-                        onClick: () => K(!0),
+                        onClick: () => O(!0),
                         "aria-label": "Collapse story narrative panel",
                         title: "Collapse story panel",
                         className: "absolute top-2.5 right-3 z-40 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-300 bg-white hover:border-teal-700 text-slate-900 text-[11px] font-semibold shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500",
                         children: [
-                          /* @__PURE__ */ r(sr, { className: "w-3.5 h-3.5 text-teal-800" }),
+                          /* @__PURE__ */ r(cr, { className: "w-3.5 h-3.5 text-teal-800" }),
                           /* @__PURE__ */ r("span", { children: "Hide" })
                         ]
                       }
                     ),
                     /* @__PURE__ */ r(
-                      ke,
+                      Ne,
                       {
-                        story: v,
+                        story: k,
                         beats: Y,
-                        activeBeatId: T == null ? void 0 : T.id,
+                        activeBeatId: M == null ? void 0 : M.id,
                         activeBeatIndex: re,
                         railRef: g,
-                        registerCardRef: ve,
+                        registerCardRef: ke,
                         onSelectBeat: oe,
                         layout: X,
-                        activeLang: j,
-                        onFocusHotspot: we,
-                        activeHotspotId: xe,
-                        onClearHotspot: ye,
-                        manifestHotspotsByBeat: ge
+                        activeLang: q,
+                        onFocusHotspot: ye,
+                        activeHotspotId: ve,
+                        onClearHotspot: xe,
+                        manifestHotspotsByBeat: be
                       }
                     )
                   ] }),
                   X === "overlay" && /* @__PURE__ */ r("div", { className: "w-full h-[42%] shrink-0 lg:h-[52%] lg:absolute lg:bottom-4 lg:left-4 lg:right-auto lg:w-[390px] lg:rounded-lg border-t lg:border-2 border-slate-300 bg-white shadow-2xl overflow-hidden z-30", children: /* @__PURE__ */ r(
-                    ke,
+                    Ne,
                     {
-                      story: v,
+                      story: k,
                       beats: Y,
-                      activeBeatId: T == null ? void 0 : T.id,
+                      activeBeatId: M == null ? void 0 : M.id,
                       activeBeatIndex: re,
                       railRef: g,
-                      registerCardRef: ve,
+                      registerCardRef: ke,
                       onSelectBeat: oe,
                       layout: X,
-                      activeLang: j,
-                      onFocusHotspot: we,
-                      activeHotspotId: xe,
-                      onClearHotspot: ye,
-                      manifestHotspotsByBeat: ge
+                      activeLang: q,
+                      onFocusHotspot: ye,
+                      activeHotspotId: ve,
+                      onClearHotspot: xe,
+                      manifestHotspotsByBeat: be
                     }
                   ) })
                 ] }),
                 X === "split-right" && /* @__PURE__ */ r("div", { className: "w-full lg:w-[390px] xl:w-[430px] h-[42%] lg:h-full min-h-0 overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 shrink-0 order-3", children: /* @__PURE__ */ r(
-                  ke,
+                  Ne,
                   {
-                    story: v,
+                    story: k,
                     beats: Y,
-                    activeBeatId: T == null ? void 0 : T.id,
+                    activeBeatId: M == null ? void 0 : M.id,
                     activeBeatIndex: re,
                     railRef: g,
-                    registerCardRef: ve,
+                    registerCardRef: ke,
                     onSelectBeat: oe,
                     layout: X,
-                    activeLang: j,
-                    onFocusHotspot: we,
-                    activeHotspotId: xe,
-                    onClearHotspot: ye,
-                    manifestHotspotsByBeat: ge
+                    activeLang: q,
+                    onFocusHotspot: ye,
+                    activeHotspotId: ve,
+                    onClearHotspot: xe,
+                    manifestHotspotsByBeat: be
                   }
                 ) })
               ] }),
-              !M && Y.length > 1 && /* @__PURE__ */ r(
+              !C && Y.length > 1 && /* @__PURE__ */ r(
                 "nav",
                 {
                   "aria-label": "Beat progress",
                   className: "hidden xl:flex flex-col gap-2 absolute right-3 top-1/2 -translate-y-1/2 z-30 p-1.5 rounded-full bg-white border border-slate-300 shadow-lg",
-                  children: Y.map((b, B) => {
-                    const G = B === re;
+                  children: Y.map((b, F) => {
+                    const G = F === re;
                     return /* @__PURE__ */ r(
                       "button",
                       {
                         type: "button",
                         onClick: () => oe(b.id),
-                        title: `${B + 1}. ${R(b.title, j)}`,
-                        "aria-label": `Jump to beat ${B + 1}: ${R(b.title, j)}`,
+                        title: `${F + 1}. ${z(b.title, q)}`,
+                        "aria-label": `Jump to beat ${F + 1}: ${z(b.title, q)}`,
                         "aria-current": G ? "step" : void 0,
                         className: `w-2.5 h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${G ? "bg-teal-700 scale-125" : "bg-slate-300 hover:bg-teal-500"}`
                       },
@@ -4249,32 +4605,32 @@ function na({
                 }
               )
             ] }),
-            !V && /* @__PURE__ */ r(
-              oa,
+            !K && /* @__PURE__ */ r(
+              la,
               {
-                audioGuide: v == null ? void 0 : v.audioGuide,
-                activeBeat: T,
-                onAutoAdvance: fe
+                audioGuide: k == null ? void 0 : k.audioGuide,
+                activeBeat: M,
+                onAutoAdvance: we
               }
             ),
-            !V && /* @__PURE__ */ r(
-              ra,
+            !K && /* @__PURE__ */ r(
+              na,
               {
-                timeline: v == null ? void 0 : v.timeline,
+                timeline: k == null ? void 0 : k.timeline,
                 beats: Y,
-                activeBeat: T,
+                activeBeat: M,
                 onSelectBeat: oe
               }
             ),
             /* @__PURE__ */ r(
-              aa,
+              sa,
               {
-                isOpen: _,
-                story: v,
-                activeBeat: T,
-                liveViewState: be,
+                isOpen: $,
+                story: k,
+                activeBeat: M,
+                liveViewState: fe,
                 onCaptureViewState: y,
-                onClose: () => E(!1)
+                onClose: () => A(!1)
               }
             )
           ]
@@ -4283,7 +4639,7 @@ function na({
     }
   );
 }
-function wa({ resolvedTheme: e, onToggle: t }) {
+function ka({ resolvedTheme: e, onToggle: t }) {
   const i = e === "dark";
   return /* @__PURE__ */ r(
     "button",
@@ -4293,21 +4649,21 @@ function wa({ resolvedTheme: e, onToggle: t }) {
       "aria-label": i ? "Switch to light theme" : "Switch to dark theme",
       title: i ? "Switch to light theme" : "Switch to dark theme",
       className: "p-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500",
-      children: i ? /* @__PURE__ */ r(mr, { className: "w-4 h-4 text-amber-400" }) : /* @__PURE__ */ r(ir, { className: "w-4 h-4 text-slate-700" })
+      children: i ? /* @__PURE__ */ r(br, { className: "w-4 h-4 text-amber-400" }) : /* @__PURE__ */ r(sr, { className: "w-4 h-4 text-slate-700" })
     }
   );
 }
-const dt = '*,:before,:after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content: ""}html,:host{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.static{position:static}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{top:0;right:0;bottom:0;left:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.bottom-3{bottom:.75rem}.bottom-full{bottom:100%}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\\/2{top:50%}.top-14{top:3.5rem}.top-2\\.5{top:.625rem}.top-3{top:.75rem}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.order-1{order:1}.order-2{order:2}.order-3{order:3}.col-span-7{grid-column:span 7 / span 7}.mx-auto{margin-left:auto;margin-right:auto}.my-1\\.5{margin-top:.375rem;margin-bottom:.375rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-0\\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\\.5{margin-bottom:.375rem}.ml-0\\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mr-1\\.5{margin-right:.375rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-1\\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\\.5{height:.625rem}.h-3{height:.75rem}.h-3\\.5{height:.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\\[42\\%\\]{height:42%}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.max-h-36{max-height:9rem}.max-h-48{max-height:12rem}.max-h-64{max-height:16rem}.max-h-80{max-height:20rem}.max-h-96{max-height:24rem}.max-h-\\[70\\%\\]{max-height:70%}.max-h-full{max-height:100%}.min-h-0{min-height:0px}.min-h-screen{min-height:100vh}.w-0\\.5{width:.125rem}.w-1{width:.25rem}.w-10{width:2.5rem}.w-2\\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-3\\.5{width:.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-60{width:15rem}.w-64{width:16rem}.w-8{width:2rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0px}.min-w-\\[100px\\]{min-width:100px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\\[1600px\\]{max-width:1600px}.max-w-\\[180px\\]{max-width:180px}.max-w-\\[240px\\]{max-width:240px}.max-w-\\[88px\\]{max-width:88px}.max-w-\\[calc\\(100\\%-2rem\\)\\]{max-width:calc(100% - 2rem)}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\\/2{--tw-translate-x: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\\/2{--tw-translate-y: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x: 1.05;--tw-scale-y: 1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-125{--tw-scale-x: 1.25;--tw-scale-y: 1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-col-resize{cursor:col-resize}.cursor-crosshair{cursor:crosshair}.cursor-default{cursor:default}.cursor-ew-resize{cursor:ew-resize}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize{resize:both}.scroll-mt-20{scroll-margin-top:5rem}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem * var(--tw-space-y-reverse))}.space-y-1\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem * var(--tw-space-y-reverse))}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem * var(--tw-space-y-reverse))}.space-y-2\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem * var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem * var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse: 0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.justify-self-end{justify-self:end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-r-md{border-top-right-radius:.375rem;border-bottom-right-radius:.375rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity: 1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity: 1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity: 1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-amber-500\\/70{border-color:#f59e0bb3}.border-cyan-200{--tw-border-opacity: 1;border-color:rgb(165 243 252 / var(--tw-border-opacity, 1))}.border-cyan-300{--tw-border-opacity: 1;border-color:rgb(103 232 249 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity: 1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity: 1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-500\\/30{border-color:#10b9814d}.border-indigo-200{--tw-border-opacity: 1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity: 1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity: 1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity: 1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity: 1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-rose-500\\/30{border-color:#f43f5e4d}.border-sky-200{--tw-border-opacity: 1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity: 1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity: 1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity: 1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity: 1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-900{--tw-border-opacity: 1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity: 1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity: 1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity: 1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-teal-200\\/80{border-color:#99f6e4cc}.border-teal-300{--tw-border-opacity: 1;border-color:rgb(94 234 212 / var(--tw-border-opacity, 1))}.border-teal-400{--tw-border-opacity: 1;border-color:rgb(45 212 191 / var(--tw-border-opacity, 1))}.border-teal-400\\/40{border-color:#2dd4bf66}.border-teal-600{--tw-border-opacity: 1;border-color:rgb(13 148 136 / var(--tw-border-opacity, 1))}.border-teal-700{--tw-border-opacity: 1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-violet-200{--tw-border-opacity: 1;border-color:rgb(221 214 254 / var(--tw-border-opacity, 1))}.border-violet-300{--tw-border-opacity: 1;border-color:rgb(196 181 253 / var(--tw-border-opacity, 1))}.border-l-slate-300{--tw-border-opacity: 1;border-left-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-l-teal-700{--tw-border-opacity: 1;border-left-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.bg-\\[\\#faf8f5\\]\\/85{background-color:#faf8f5d9}.bg-\\[\\#faf8f5\\]\\/95{background-color:#faf8f5f2}.bg-amber-100{--tw-bg-opacity: 1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity: 1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity: 1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\\/70{background-color:#fffbebb3}.bg-amber-500{--tw-bg-opacity: 1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\\/15{background-color:#f59e0b26}.bg-amber-600{--tw-bg-opacity: 1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-700{--tw-bg-opacity: 1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity: 1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-cyan-50{--tw-bg-opacity: 1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity: 1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity: 1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500\\/15{background-color:#10b98126}.bg-emerald-600{--tw-bg-opacity: 1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity: 1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity: 1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\\/70{background-color:#eef2ffb3}.bg-indigo-800{--tw-bg-opacity: 1;background-color:rgb(55 48 163 / var(--tw-bg-opacity, 1))}.bg-neutral-900{--tw-bg-opacity: 1;background-color:rgb(23 23 23 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity: 1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity: 1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity: 1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500\\/15{background-color:#f43f5e26}.bg-rose-700{--tw-bg-opacity: 1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity: 1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity: 1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\\/80{background-color:#e2e8f0cc}.bg-slate-300{--tw-bg-opacity: 1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-400\\/80{background-color:#94a3b8cc}.bg-slate-50{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\\/70{background-color:#f8fafcb3}.bg-slate-50\\/95{background-color:#f8fafcf2}.bg-slate-800{--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity: 1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\\/50{background-color:#0f172a80}.bg-slate-900\\/70{background-color:#0f172ab3}.bg-slate-900\\/80{background-color:#0f172acc}.bg-slate-900\\/90{background-color:#0f172ae6}.bg-slate-950{--tw-bg-opacity: 1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\\/60{background-color:#02061799}.bg-stone-50{--tw-bg-opacity: 1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity: 1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-teal-50\\/60{background-color:#f0fdfa99}.bg-teal-50\\/80{background-color:#f0fdfacc}.bg-teal-50\\/95{background-color:#f0fdfaf2}.bg-teal-500{--tw-bg-opacity: 1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.bg-teal-500\\/20{background-color:#14b8a633}.bg-teal-500\\/25{background-color:#14b8a640}.bg-teal-600{--tw-bg-opacity: 1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-teal-700{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-violet-50{--tw-bg-opacity: 1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\\/90{background-color:#ffffffe6}.bg-white\\/95{background-color:#fffffff2}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-slate-50{--tw-gradient-from: #f8fafc var(--tw-gradient-from-position);--tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from: #0f172a var(--tw-gradient-from-position);--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-50\\/85{--tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), rgb(248 250 252 / .85) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-slate-50\\/60{--tw-gradient-to: rgb(248 250 252 / .6) var(--tw-gradient-to-position)}.to-teal-950{--tw-gradient-to: #042f2e var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-0\\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-12{padding-bottom:3rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\\[10px\\]{font-size:10px}.text-\\[11px\\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.12\\]{line-height:1.12}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity: 1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity: 1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity: 1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity: 1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity: 1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity: 1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity: 1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-cyan-800{--tw-text-opacity: 1;color:rgb(21 94 117 / var(--tw-text-opacity, 1))}.text-cyan-900{--tw-text-opacity: 1;color:rgb(22 78 99 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity: 1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity: 1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity: 1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity: 1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity: 1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity: 1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity: 1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity: 1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity: 1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity: 1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity: 1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity: 1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity: 1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity: 1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity: 1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity: 1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity: 1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity: 1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity: 1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity: 1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity: 1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity: 1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity: 1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity: 1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity: 1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity: 1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity: 1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-teal-100{--tw-text-opacity: 1;color:rgb(204 251 241 / var(--tw-text-opacity, 1))}.text-teal-200{--tw-text-opacity: 1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity: 1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity: 1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity: 1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-teal-900{--tw-text-opacity: 1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.text-teal-950{--tw-text-opacity: 1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.text-violet-800{--tw-text-opacity: 1;color:rgb(91 33 182 / var(--tw-text-opacity, 1))}.text-violet-900{--tw-text-opacity: 1;color:rgb(76 29 149 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity: 1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{text-decoration-line:underline}.decoration-amber-500\\/50{text-decoration-color:#f59e0b80}.decoration-teal-600{text-decoration-color:#0d9488}.decoration-teal-600\\/50{text-decoration-color:#0d948880}.decoration-dotted{text-decoration-style:dotted}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-teal-700{accent-color:#0f766e}.opacity-0{opacity:0}.opacity-20{opacity:.2}.opacity-50{opacity:.5}.opacity-90{opacity:.9}.opacity-\\[0\\.35\\]{opacity:.35}.shadow{--tw-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);--tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / .25);--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-\\[0_0_8px_rgba\\(0\\,0\\,0\\,0\\.6\\)\\]{--tw-shadow: 0 0 8px rgba(0,0,0,.6);--tw-shadow-colored: 0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);--tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / .05);--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.ring-2{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.ring-teal-700\\/20{--tw-ring-color: rgb(15 118 110 / .2)}.ring-teal-700\\/25{--tw-ring-color: rgb(15 118 110 / .25)}.ring-white\\/40{--tw-ring-color: rgb(255 255 255 / .4)}.blur{--tw-blur: blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.contrast-125{--tw-contrast: contrast(1.25);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur: blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur: blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}:host{display:block;width:100%;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:light dark;overscroll-behavior:contain}.story-scroll{overscroll-behavior:contain}.story-scroll::-webkit-scrollbar{width:5px;height:5px}.story-scroll::-webkit-scrollbar-track{background:transparent}.story-scroll::-webkit-scrollbar-thumb{background:#a8a29e59;border-radius:9999px}.story-scroll::-webkit-scrollbar-thumb:hover{background:#d9770699}.story-scale-115 .text-xs{font-size:.8625rem!important;line-height:1.35!important}.story-scale-115 .text-sm{font-size:1.00625rem!important;line-height:1.55!important}.story-scale-115 .text-base{font-size:1.15rem!important;line-height:1.6!important}.story-scale-115 .text-lg{font-size:1.29375rem!important;line-height:1.45!important}.story-scale-115 .text-xl{font-size:1.4375rem!important}.story-scale-115 .text-2xl{font-size:1.725rem!important}.story-scale-130 .text-xs{font-size:.975rem!important;line-height:1.4!important}.story-scale-130 .text-sm{font-size:1.1375rem!important;line-height:1.6!important}.story-scale-130 .text-base{font-size:1.3rem!important;line-height:1.65!important}.story-scale-130 .text-lg{font-size:1.4625rem!important;line-height:1.5!important}.story-scale-130 .text-xl{font-size:1.625rem!important}.story-scale-130 .text-2xl{font-size:1.95rem!important}.story-accent-indigo .bg-teal-700,.story-accent-indigo .bg-teal-600{background-color:#3730a3!important}.story-accent-indigo .text-teal-700,.story-accent-indigo .text-teal-800,.story-accent-indigo .text-teal-900{color:#312e81!important}.story-accent-indigo .border-teal-700,.story-accent-indigo .border-teal-600,.story-accent-indigo .border-l-teal-700{border-color:#3730a3!important}.story-accent-indigo .bg-teal-50{background-color:#eef2ff!important}.story-accent-amber .bg-teal-700,.story-accent-amber .bg-teal-600{background-color:#b45309!important}.story-accent-amber .text-teal-700,.story-accent-amber .text-teal-800,.story-accent-amber .text-teal-900{color:#92400e!important}.story-accent-amber .border-teal-700,.story-accent-amber .border-teal-600,.story-accent-amber .border-l-teal-700{border-color:#b45309!important}.story-accent-amber .bg-teal-50{background-color:#fffbeb!important}.story-accent-emerald .bg-teal-700,.story-accent-emerald .bg-teal-600{background-color:#047857!important}.story-accent-emerald .text-teal-700,.story-accent-emerald .text-teal-800,.story-accent-emerald .text-teal-900{color:#065f46!important}.story-accent-emerald .border-teal-700,.story-accent-emerald .border-teal-600,.story-accent-emerald .border-l-teal-700{border-color:#047857!important}.story-accent-emerald .bg-teal-50{background-color:#ecfdf5!important}.story-accent-rose .bg-teal-700,.story-accent-rose .bg-teal-600{background-color:#be123c!important}.story-accent-rose .text-teal-700,.story-accent-rose .text-teal-800,.story-accent-rose .text-teal-900{color:#9f1239!important}.story-accent-rose .border-teal-700,.story-accent-rose .border-teal-600,.story-accent-rose .border-l-teal-700{border-color:#be123c!important}.story-accent-rose .bg-teal-50{background-color:#fff1f2!important}.story-font-inter{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}.story-font-editorial{font-family:Plus Jakarta Sans,Avenir Next,ui-sans-serif,system-ui,sans-serif}.story-font-humanist{font-family:"Source Sans 3",Gill Sans,Trebuchet MS,ui-sans-serif,sans-serif}.story-font-geometric{font-family:DM Sans,Avenir,Century Gothic,ui-sans-serif,sans-serif}.story-font-accessible{font-family:Atkinson Hyperlegible,Verdana,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}.hover\\:border-slate-400:hover{--tw-border-opacity: 1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\\:border-teal-300:hover{--tw-border-opacity: 1;border-color:rgb(94 234 212 / var(--tw-border-opacity, 1))}.hover\\:border-teal-600:hover{--tw-border-opacity: 1;border-color:rgb(13 148 136 / var(--tw-border-opacity, 1))}.hover\\:border-teal-700:hover{--tw-border-opacity: 1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.hover\\:border-l-slate-500:hover{--tw-border-opacity: 1;border-left-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\\:bg-amber-100:hover{--tw-bg-opacity: 1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-400:hover{--tw-bg-opacity: 1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-500:hover{--tw-bg-opacity: 1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-500\\/15:hover{background-color:#f59e0b26}.hover\\:bg-emerald-700:hover{--tw-bg-opacity: 1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\\:bg-indigo-100\\/70:hover{background-color:#e0e7ffb3}.hover\\:bg-slate-100:hover{--tw-bg-opacity: 1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-200:hover{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-50:hover{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-700:hover{--tw-bg-opacity: 1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-800:hover{--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\\:bg-stone-200:hover{--tw-bg-opacity: 1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-100:hover{--tw-bg-opacity: 1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-400:hover{--tw-bg-opacity: 1;background-color:rgb(45 212 191 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-50:hover{--tw-bg-opacity: 1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-50\\/40:hover{background-color:#f0fdfa66}.hover\\:bg-teal-500:hover{--tw-bg-opacity: 1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-500\\/15:hover{background-color:#14b8a626}.hover\\:bg-teal-700:hover{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-800:hover{--tw-bg-opacity: 1;background-color:rgb(17 94 89 / var(--tw-bg-opacity, 1))}.hover\\:bg-white:hover{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\\:text-amber-600:hover{--tw-text-opacity: 1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.hover\\:text-rose-500:hover{--tw-text-opacity: 1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.hover\\:text-rose-600:hover{--tw-text-opacity: 1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\\:text-rose-700:hover{--tw-text-opacity: 1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.hover\\:text-slate-950:hover{--tw-text-opacity: 1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.hover\\:text-teal-800:hover{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.hover\\:text-teal-900:hover{--tw-text-opacity: 1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.hover\\:text-teal-950:hover{--tw-text-opacity: 1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.hover\\:underline:hover{text-decoration-line:underline}.focus\\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\\:ring-2:focus{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.focus\\:ring-amber-400:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(251 191 36 / var(--tw-ring-opacity, 1))}.focus\\:ring-amber-500:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(245 158 11 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-500:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(20 184 166 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-600:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(13 148 136 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-700:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(15 118 110 / var(--tw-ring-opacity, 1))}.focus-visible\\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\\:ring-2:focus-visible{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.focus-visible\\:ring-inset:focus-visible{--tw-ring-inset: inset}.focus-visible\\:ring-teal-300:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(94 234 212 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-400:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(45 212 191 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-600:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(13 148 136 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-700:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(15 118 110 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-offset-1:focus-visible{--tw-ring-offset-width: 1px}.active\\:cursor-grabbing:active{cursor:grabbing}.disabled\\:pointer-events-none:disabled{pointer-events:none}.disabled\\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\\:bg-slate-200:disabled{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.disabled\\:text-slate-400:disabled{--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.disabled\\:opacity-30:disabled{opacity:.3}.disabled\\:opacity-40:disabled{opacity:.4}.disabled\\:opacity-50:disabled{opacity:.5}.group:hover .group-hover\\:bg-teal-700{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\\:text-teal-800{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.dark\\:divide-slate-800:is(.dark *)>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.dark\\:border-neutral-700:is(.dark *){--tw-border-opacity: 1;border-color:rgb(64 64 64 / var(--tw-border-opacity, 1))}.dark\\:border-neutral-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(38 38 38 / var(--tw-border-opacity, 1))}.dark\\:border-rose-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(159 18 57 / var(--tw-border-opacity, 1))}.dark\\:border-slate-700:is(.dark *){--tw-border-opacity: 1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\\:border-slate-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\\:bg-\\[\\#111113\\]\\/85:is(.dark *){background-color:#111113d9}.dark\\:bg-\\[\\#111113\\]\\/95:is(.dark *){background-color:#111113f2}.dark\\:bg-amber-900\\/40:is(.dark *){background-color:#78350f66}.dark\\:bg-neutral-950:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\\:bg-rose-950\\/40:is(.dark *){background-color:#4c051966}.dark\\:bg-slate-800:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\\:bg-slate-900:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\\:bg-slate-950:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\\:text-amber-300:is(.dark *){--tw-text-opacity: 1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\\:text-amber-400:is(.dark *){--tw-text-opacity: 1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\\:text-rose-200:is(.dark *){--tw-text-opacity: 1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.dark\\:text-slate-100:is(.dark *){--tw-text-opacity: 1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\\:text-slate-200:is(.dark *){--tw-text-opacity: 1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\\:text-slate-300:is(.dark *){--tw-text-opacity: 1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\\:text-slate-400:is(.dark *){--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\\:text-stone-200:is(.dark *){--tw-text-opacity: 1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\\:text-stone-400:is(.dark *){--tw-text-opacity: 1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\\:hover\\:bg-neutral-800:hover:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(38 38 38 / var(--tw-bg-opacity, 1))}.dark\\:hover\\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}@media(min-width:640px){.sm\\:col-span-1{grid-column:span 1 / span 1}.sm\\:col-span-2{grid-column:span 2 / span 2}.sm\\:col-span-3{grid-column:span 3 / span 3}.sm\\:col-span-4{grid-column:span 4 / span 4}.sm\\:col-span-5{grid-column:span 5 / span 5}.sm\\:col-span-8{grid-column:span 8 / span 8}.sm\\:inline{display:inline}.sm\\:inline-flex{display:inline-flex}.sm\\:max-w-\\[240px\\]{max-width:240px}.sm\\:max-w-sm{max-width:24rem}.sm\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\\:flex-row{flex-direction:row}.sm\\:gap-1\\.5{gap:.375rem}.sm\\:gap-3{gap:.75rem}.sm\\:p-10{padding:2.5rem}.sm\\:p-2{padding:.5rem}.sm\\:p-4{padding:1rem}.sm\\:p-5{padding:1.25rem}.sm\\:p-6{padding:1.5rem}.sm\\:p-8{padding:2rem}.sm\\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\\:px-4{padding-left:1rem;padding-right:1rem}.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\\:text-5xl{font-size:3rem;line-height:1}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-sm{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:inline{display:inline}.md\\:flex{display:flex}.md\\:hidden{display:none}.md\\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.lg\\:absolute{position:absolute}.lg\\:sticky{position:sticky}.lg\\:inset-y-0{top:0;bottom:0}.lg\\:bottom-4{bottom:1rem}.lg\\:left-0{left:0}.lg\\:left-4{left:1rem}.lg\\:right-auto{right:auto}.lg\\:top-20{top:5rem}.lg\\:order-1{order:1}.lg\\:order-2{order:2}.lg\\:col-span-12{grid-column:span 12 / span 12}.lg\\:col-span-3{grid-column:span 3 / span 3}.lg\\:col-span-4{grid-column:span 4 / span 4}.lg\\:col-span-5{grid-column:span 5 / span 5}.lg\\:col-span-7{grid-column:span 7 / span 7}.lg\\:col-span-8{grid-column:span 8 / span 8}.lg\\:col-span-9{grid-column:span 9 / span 9}.lg\\:block{display:block}.lg\\:inline{display:inline}.lg\\:flex{display:flex}.lg\\:inline-flex{display:inline-flex}.lg\\:h-\\[52\\%\\]{height:52%}.lg\\:h-full{height:100%}.lg\\:w-\\[390px\\]{width:390px}.lg\\:w-\\[440px\\]{width:440px}.lg\\:w-full{width:100%}.lg\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}.lg\\:space-y-\\[26vh\\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(26vh * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(26vh * var(--tw-space-y-reverse))}.lg\\:space-y-\\[28vh\\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(28vh * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(28vh * var(--tw-space-y-reverse))}.lg\\:rounded-lg{border-radius:.5rem}.lg\\:border-2{border-width:2px}.lg\\:border-l{border-left-width:1px}.lg\\:border-r{border-right-width:1px}.lg\\:border-t-0{border-top-width:0px}.lg\\:bg-transparent{background-color:transparent}.lg\\:bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.lg\\:from-slate-900\\/20{--tw-gradient-from: rgb(15 23 42 / .2) var(--tw-gradient-from-position);--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.lg\\:via-slate-900\\/10{--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), rgb(15 23 42 / .1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.lg\\:to-transparent{--tw-gradient-to: transparent var(--tw-gradient-to-position)}.lg\\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.lg\\:py-8{padding-top:2rem;padding-bottom:2rem}.lg\\:pb-\\[36vh\\]{padding-bottom:36vh}.lg\\:pl-\\[440px\\]{padding-left:440px}}@media(min-width:1280px){.xl\\:flex{display:flex}.xl\\:w-\\[430px\\]{width:430px}.xl\\:w-\\[480px\\]{width:480px}.xl\\:pl-\\[480px\\]{padding-left:480px}}';
-let Ne = null;
-function sa(e) {
+const ut = '*,:before,:after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content: ""}html,:host{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.static{position:static}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{top:0;right:0;bottom:0;left:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-3{bottom:.75rem}.bottom-4{bottom:1rem}.bottom-full{bottom:100%}.left-0{left:0}.left-1\\/2{left:50%}.left-3{left:.75rem}.left-4{left:1rem}.right-2{right:.5rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1\\/2{top:50%}.top-14{top:3.5rem}.top-2\\.5{top:.625rem}.top-3{top:.75rem}.top-4{top:1rem}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.order-1{order:1}.order-2{order:2}.order-3{order:3}.col-span-7{grid-column:span 7 / span 7}.mx-auto{margin-left:auto;margin-right:auto}.my-1\\.5{margin-top:.375rem;margin-bottom:.375rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-0\\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\\.5{margin-bottom:.375rem}.ml-0\\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mr-1\\.5{margin-right:.375rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-1\\.5{height:.375rem}.h-1\\/2{height:50%}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\\.5{height:.625rem}.h-3{height:.75rem}.h-3\\.5{height:.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-40{height:10rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\\[42\\%\\]{height:42%}.h-auto{height:auto}.h-full{height:100%}.h-screen{height:100vh}.max-h-36{max-height:9rem}.max-h-48{max-height:12rem}.max-h-64{max-height:16rem}.max-h-80{max-height:20rem}.max-h-96{max-height:24rem}.max-h-\\[70\\%\\]{max-height:70%}.max-h-full{max-height:100%}.min-h-0{min-height:0px}.min-h-screen{min-height:100vh}.w-0\\.5{width:.125rem}.w-1{width:.25rem}.w-10{width:2.5rem}.w-2\\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-3\\.5{width:.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-60{width:15rem}.w-64{width:16rem}.w-8{width:2rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-\\[calc\\(100\\%-2rem\\)\\]{width:calc(100% - 2rem)}.w-auto{width:auto}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0px}.min-w-\\[100px\\]{min-width:100px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\\[1600px\\]{max-width:1600px}.max-w-\\[180px\\]{max-width:180px}.max-w-\\[240px\\]{max-width:240px}.max-w-\\[75\\%\\]{max-width:75%}.max-w-\\[88px\\]{max-width:88px}.max-w-\\[calc\\(100\\%-2rem\\)\\]{max-width:calc(100% - 2rem)}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\\/2{--tw-translate-x: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\\/2{--tw-translate-y: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x: 1.05;--tw-scale-y: 1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-125{--tw-scale-x: 1.25;--tw-scale-y: 1.25;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-col-resize{cursor:col-resize}.cursor-crosshair{cursor:crosshair}.cursor-default{cursor:default}.cursor-ew-resize{cursor:ew-resize}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize{resize:both}.scroll-mt-20{scroll-margin-top:5rem}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem * var(--tw-space-y-reverse))}.space-y-1\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem * var(--tw-space-y-reverse))}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem * var(--tw-space-y-reverse))}.space-y-2\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem * var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem * var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse: 0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.justify-self-end{justify-self:end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-r-md{border-top-right-radius:.375rem;border-bottom-right-radius:.375rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity: 1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity: 1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity: 1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-amber-500\\/70{border-color:#f59e0bb3}.border-cyan-200{--tw-border-opacity: 1;border-color:rgb(165 243 252 / var(--tw-border-opacity, 1))}.border-cyan-300{--tw-border-opacity: 1;border-color:rgb(103 232 249 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity: 1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity: 1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-500\\/30{border-color:#10b9814d}.border-indigo-200{--tw-border-opacity: 1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity: 1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-orange-200{--tw-border-opacity: 1;border-color:rgb(254 215 170 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity: 1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity: 1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-rose-500\\/30{border-color:#f43f5e4d}.border-sky-200{--tw-border-opacity: 1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\\/80{border-color:#bae6fdcc}.border-sky-300{--tw-border-opacity: 1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity: 1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity: 1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity: 1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity: 1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-900{--tw-border-opacity: 1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity: 1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity: 1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity: 1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-teal-200\\/80{border-color:#99f6e4cc}.border-teal-300{--tw-border-opacity: 1;border-color:rgb(94 234 212 / var(--tw-border-opacity, 1))}.border-teal-400{--tw-border-opacity: 1;border-color:rgb(45 212 191 / var(--tw-border-opacity, 1))}.border-teal-400\\/30{border-color:#2dd4bf4d}.border-teal-400\\/40{border-color:#2dd4bf66}.border-teal-600{--tw-border-opacity: 1;border-color:rgb(13 148 136 / var(--tw-border-opacity, 1))}.border-teal-700{--tw-border-opacity: 1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-violet-200{--tw-border-opacity: 1;border-color:rgb(221 214 254 / var(--tw-border-opacity, 1))}.border-violet-300{--tw-border-opacity: 1;border-color:rgb(196 181 253 / var(--tw-border-opacity, 1))}.border-white\\/20{border-color:#fff3}.border-l-slate-300{--tw-border-opacity: 1;border-left-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-l-teal-700{--tw-border-opacity: 1;border-left-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.bg-\\[\\#faf8f5\\]\\/85{background-color:#faf8f5d9}.bg-\\[\\#faf8f5\\]\\/95{background-color:#faf8f5f2}.bg-amber-100{--tw-bg-opacity: 1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity: 1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity: 1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\\/70{background-color:#fffbebb3}.bg-amber-500{--tw-bg-opacity: 1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\\/15{background-color:#f59e0b26}.bg-amber-600{--tw-bg-opacity: 1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-700{--tw-bg-opacity: 1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity: 1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-cyan-50{--tw-bg-opacity: 1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity: 1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity: 1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500\\/15{background-color:#10b98126}.bg-emerald-600{--tw-bg-opacity: 1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity: 1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity: 1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\\/70{background-color:#eef2ffb3}.bg-indigo-800{--tw-bg-opacity: 1;background-color:rgb(55 48 163 / var(--tw-bg-opacity, 1))}.bg-neutral-900{--tw-bg-opacity: 1;background-color:rgb(23 23 23 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity: 1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity: 1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity: 1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500\\/15{background-color:#f43f5e26}.bg-rose-700{--tw-bg-opacity: 1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity: 1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-50\\/50{background-color:#f0f9ff80}.bg-slate-100{--tw-bg-opacity: 1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\\/80{background-color:#e2e8f0cc}.bg-slate-300{--tw-bg-opacity: 1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-400\\/80{background-color:#94a3b8cc}.bg-slate-50{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\\/70{background-color:#f8fafcb3}.bg-slate-50\\/95{background-color:#f8fafcf2}.bg-slate-800{--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity: 1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\\/50{background-color:#0f172a80}.bg-slate-900\\/70{background-color:#0f172ab3}.bg-slate-900\\/80{background-color:#0f172acc}.bg-slate-900\\/90{background-color:#0f172ae6}.bg-slate-950{--tw-bg-opacity: 1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\\/60{background-color:#02061799}.bg-slate-950\\/90{background-color:#020617e6}.bg-stone-50{--tw-bg-opacity: 1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity: 1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-teal-50\\/60{background-color:#f0fdfa99}.bg-teal-50\\/80{background-color:#f0fdfacc}.bg-teal-50\\/95{background-color:#f0fdfaf2}.bg-teal-500{--tw-bg-opacity: 1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.bg-teal-500\\/15{background-color:#14b8a626}.bg-teal-500\\/20{background-color:#14b8a633}.bg-teal-500\\/25{background-color:#14b8a640}.bg-teal-600{--tw-bg-opacity: 1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-teal-700{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-violet-50{--tw-bg-opacity: 1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\\/90{background-color:#ffffffe6}.bg-white\\/95{background-color:#fffffff2}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-slate-50{--tw-gradient-from: #f8fafc var(--tw-gradient-from-position);--tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from: #0f172a var(--tw-gradient-from-position);--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-950\\/75{--tw-gradient-from: rgb(2 6 23 / .75) var(--tw-gradient-from-position);--tw-gradient-to: rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-50\\/85{--tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), rgb(248 250 252 / .85) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-950\\/25{--tw-gradient-to: rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), rgb(2 6 23 / .25) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-slate-50\\/60{--tw-gradient-to: rgb(248 250 252 / .6) var(--tw-gradient-to-position)}.to-teal-950{--tw-gradient-to: #042f2e var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to: transparent var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-0\\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-12{padding-bottom:3rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\\[10px\\]{font-size:10px}.text-\\[11px\\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\\[1\\.12\\]{line-height:1.12}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity: 1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity: 1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity: 1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity: 1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity: 1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity: 1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity: 1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-cyan-800{--tw-text-opacity: 1;color:rgb(21 94 117 / var(--tw-text-opacity, 1))}.text-cyan-900{--tw-text-opacity: 1;color:rgb(22 78 99 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity: 1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity: 1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity: 1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity: 1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity: 1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity: 1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity: 1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity: 1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity: 1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity: 1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity: 1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity: 1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity: 1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity: 1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity: 1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity: 1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity: 1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity: 1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity: 1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity: 1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity: 1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity: 1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity: 1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity: 1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity: 1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity: 1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity: 1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity: 1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-teal-100{--tw-text-opacity: 1;color:rgb(204 251 241 / var(--tw-text-opacity, 1))}.text-teal-200{--tw-text-opacity: 1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity: 1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity: 1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity: 1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-teal-900{--tw-text-opacity: 1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.text-teal-950{--tw-text-opacity: 1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.text-violet-800{--tw-text-opacity: 1;color:rgb(91 33 182 / var(--tw-text-opacity, 1))}.text-violet-900{--tw-text-opacity: 1;color:rgb(76 29 149 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity: 1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{text-decoration-line:underline}.decoration-amber-500\\/50{text-decoration-color:#f59e0b80}.decoration-teal-600{text-decoration-color:#0d9488}.decoration-teal-600\\/50{text-decoration-color:#0d948880}.decoration-dotted{text-decoration-style:dotted}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-teal-700{accent-color:#0f766e}.opacity-0{opacity:0}.opacity-20{opacity:.2}.opacity-50{opacity:.5}.opacity-75{opacity:.75}.opacity-90{opacity:.9}.opacity-\\[0\\.35\\]{opacity:.35}.shadow{--tw-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);--tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / .25);--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-\\[0_0_8px_rgba\\(0\\,0\\,0\\,0\\.6\\)\\]{--tw-shadow: 0 0 8px rgba(0,0,0,.6);--tw-shadow-colored: 0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);--tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / .05);--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.ring-2{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.ring-teal-700\\/20{--tw-ring-color: rgb(15 118 110 / .2)}.ring-teal-700\\/25{--tw-ring-color: rgb(15 118 110 / .25)}.ring-white\\/40{--tw-ring-color: rgb(255 255 255 / .4)}.blur{--tw-blur: blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.contrast-125{--tw-contrast: contrast(1.25);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur: blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur: blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}:host{display:block;width:100%;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:light dark;overscroll-behavior:contain}.story-scroll{overscroll-behavior:contain}.story-scroll::-webkit-scrollbar{width:5px;height:5px}.story-scroll::-webkit-scrollbar-track{background:transparent}.story-scroll::-webkit-scrollbar-thumb{background:#a8a29e59;border-radius:9999px}.story-scroll::-webkit-scrollbar-thumb:hover{background:#d9770699}.story-scale-115 .text-xs{font-size:.8625rem!important;line-height:1.35!important}.story-scale-115 .text-sm{font-size:1.00625rem!important;line-height:1.55!important}.story-scale-115 .text-base{font-size:1.15rem!important;line-height:1.6!important}.story-scale-115 .text-lg{font-size:1.29375rem!important;line-height:1.45!important}.story-scale-115 .text-xl{font-size:1.4375rem!important}.story-scale-115 .text-2xl{font-size:1.725rem!important}.story-scale-130 .text-xs{font-size:.975rem!important;line-height:1.4!important}.story-scale-130 .text-sm{font-size:1.1375rem!important;line-height:1.6!important}.story-scale-130 .text-base{font-size:1.3rem!important;line-height:1.65!important}.story-scale-130 .text-lg{font-size:1.4625rem!important;line-height:1.5!important}.story-scale-130 .text-xl{font-size:1.625rem!important}.story-scale-130 .text-2xl{font-size:1.95rem!important}.story-accent-indigo .bg-teal-700,.story-accent-indigo .bg-teal-600{background-color:#3730a3!important}.story-accent-indigo .text-teal-700,.story-accent-indigo .text-teal-800,.story-accent-indigo .text-teal-900{color:#312e81!important}.story-accent-indigo .border-teal-700,.story-accent-indigo .border-teal-600,.story-accent-indigo .border-l-teal-700{border-color:#3730a3!important}.story-accent-indigo .bg-teal-50{background-color:#eef2ff!important}.story-accent-amber .bg-teal-700,.story-accent-amber .bg-teal-600{background-color:#b45309!important}.story-accent-amber .text-teal-700,.story-accent-amber .text-teal-800,.story-accent-amber .text-teal-900{color:#92400e!important}.story-accent-amber .border-teal-700,.story-accent-amber .border-teal-600,.story-accent-amber .border-l-teal-700{border-color:#b45309!important}.story-accent-amber .bg-teal-50{background-color:#fffbeb!important}.story-accent-emerald .bg-teal-700,.story-accent-emerald .bg-teal-600{background-color:#047857!important}.story-accent-emerald .text-teal-700,.story-accent-emerald .text-teal-800,.story-accent-emerald .text-teal-900{color:#065f46!important}.story-accent-emerald .border-teal-700,.story-accent-emerald .border-teal-600,.story-accent-emerald .border-l-teal-700{border-color:#047857!important}.story-accent-emerald .bg-teal-50{background-color:#ecfdf5!important}.story-accent-rose .bg-teal-700,.story-accent-rose .bg-teal-600{background-color:#be123c!important}.story-accent-rose .text-teal-700,.story-accent-rose .text-teal-800,.story-accent-rose .text-teal-900{color:#9f1239!important}.story-accent-rose .border-teal-700,.story-accent-rose .border-teal-600,.story-accent-rose .border-l-teal-700{border-color:#be123c!important}.story-accent-rose .bg-teal-50{background-color:#fff1f2!important}.story-font-inter{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}.story-font-editorial{font-family:Plus Jakarta Sans,Avenir Next,ui-sans-serif,system-ui,sans-serif}.story-font-humanist{font-family:"Source Sans 3",Gill Sans,Trebuchet MS,ui-sans-serif,sans-serif}.story-font-geometric{font-family:DM Sans,Avenir,Century Gothic,ui-sans-serif,sans-serif}.story-font-accessible{font-family:Atkinson Hyperlegible,Verdana,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em}.hover\\:border-slate-400:hover{--tw-border-opacity: 1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\\:border-teal-300:hover{--tw-border-opacity: 1;border-color:rgb(94 234 212 / var(--tw-border-opacity, 1))}.hover\\:border-teal-600:hover{--tw-border-opacity: 1;border-color:rgb(13 148 136 / var(--tw-border-opacity, 1))}.hover\\:border-teal-700:hover{--tw-border-opacity: 1;border-color:rgb(15 118 110 / var(--tw-border-opacity, 1))}.hover\\:border-l-slate-500:hover{--tw-border-opacity: 1;border-left-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\\:bg-amber-100:hover{--tw-bg-opacity: 1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-400:hover{--tw-bg-opacity: 1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-500:hover{--tw-bg-opacity: 1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\\:bg-amber-500\\/15:hover{background-color:#f59e0b26}.hover\\:bg-emerald-700:hover{--tw-bg-opacity: 1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\\:bg-indigo-100\\/70:hover{background-color:#e0e7ffb3}.hover\\:bg-slate-100:hover{--tw-bg-opacity: 1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-200:hover{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-50:hover{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-700:hover{--tw-bg-opacity: 1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-800:hover{--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\\:bg-stone-200:hover{--tw-bg-opacity: 1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-100:hover{--tw-bg-opacity: 1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-400:hover{--tw-bg-opacity: 1;background-color:rgb(45 212 191 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-50:hover{--tw-bg-opacity: 1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-50\\/40:hover{background-color:#f0fdfa66}.hover\\:bg-teal-500:hover{--tw-bg-opacity: 1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-500\\/15:hover{background-color:#14b8a626}.hover\\:bg-teal-700:hover{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.hover\\:bg-teal-800:hover{--tw-bg-opacity: 1;background-color:rgb(17 94 89 / var(--tw-bg-opacity, 1))}.hover\\:bg-white:hover{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\\:text-amber-600:hover{--tw-text-opacity: 1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.hover\\:text-rose-500:hover{--tw-text-opacity: 1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.hover\\:text-rose-600:hover{--tw-text-opacity: 1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\\:text-rose-700:hover{--tw-text-opacity: 1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.hover\\:text-slate-950:hover{--tw-text-opacity: 1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.hover\\:text-teal-800:hover{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.hover\\:text-teal-900:hover{--tw-text-opacity: 1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.hover\\:text-teal-950:hover{--tw-text-opacity: 1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.hover\\:underline:hover{text-decoration-line:underline}.focus\\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\\:ring-2:focus{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.focus\\:ring-amber-400:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(251 191 36 / var(--tw-ring-opacity, 1))}.focus\\:ring-amber-500:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(245 158 11 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-500:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(20 184 166 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-600:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(13 148 136 / var(--tw-ring-opacity, 1))}.focus\\:ring-teal-700:focus{--tw-ring-opacity: 1;--tw-ring-color: rgb(15 118 110 / var(--tw-ring-opacity, 1))}.focus-visible\\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\\:ring-2:focus-visible{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000)}.focus-visible\\:ring-inset:focus-visible{--tw-ring-inset: inset}.focus-visible\\:ring-teal-300:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(94 234 212 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-400:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(45 212 191 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-600:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(13 148 136 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-teal-700:focus-visible{--tw-ring-opacity: 1;--tw-ring-color: rgb(15 118 110 / var(--tw-ring-opacity, 1))}.focus-visible\\:ring-offset-1:focus-visible{--tw-ring-offset-width: 1px}.active\\:cursor-grabbing:active{cursor:grabbing}.disabled\\:pointer-events-none:disabled{pointer-events:none}.disabled\\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\\:bg-slate-200:disabled{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.disabled\\:text-slate-400:disabled{--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.disabled\\:opacity-30:disabled{opacity:.3}.disabled\\:opacity-40:disabled{opacity:.4}.disabled\\:opacity-50:disabled{opacity:.5}.group:hover .group-hover\\:bg-teal-700{--tw-bg-opacity: 1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\\:text-teal-800{--tw-text-opacity: 1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.dark\\:divide-slate-800:is(.dark *)>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.dark\\:border-neutral-700:is(.dark *){--tw-border-opacity: 1;border-color:rgb(64 64 64 / var(--tw-border-opacity, 1))}.dark\\:border-neutral-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(38 38 38 / var(--tw-border-opacity, 1))}.dark\\:border-rose-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(159 18 57 / var(--tw-border-opacity, 1))}.dark\\:border-slate-700:is(.dark *){--tw-border-opacity: 1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\\:border-slate-800:is(.dark *){--tw-border-opacity: 1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\\:bg-\\[\\#111113\\]\\/85:is(.dark *){background-color:#111113d9}.dark\\:bg-\\[\\#111113\\]\\/95:is(.dark *){background-color:#111113f2}.dark\\:bg-amber-900\\/40:is(.dark *){background-color:#78350f66}.dark\\:bg-neutral-950:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.dark\\:bg-rose-950\\/40:is(.dark *){background-color:#4c051966}.dark\\:bg-slate-800:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\\:bg-slate-900:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\\:bg-slate-950:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\\:text-amber-300:is(.dark *){--tw-text-opacity: 1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\\:text-amber-400:is(.dark *){--tw-text-opacity: 1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\\:text-rose-200:is(.dark *){--tw-text-opacity: 1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.dark\\:text-slate-100:is(.dark *){--tw-text-opacity: 1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\\:text-slate-200:is(.dark *){--tw-text-opacity: 1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\\:text-slate-300:is(.dark *){--tw-text-opacity: 1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\\:text-slate-400:is(.dark *){--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\\:text-stone-200:is(.dark *){--tw-text-opacity: 1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.dark\\:text-stone-400:is(.dark *){--tw-text-opacity: 1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.dark\\:hover\\:bg-neutral-800:hover:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(38 38 38 / var(--tw-bg-opacity, 1))}.dark\\:hover\\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity: 1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}@media(min-width:640px){.sm\\:bottom-6{bottom:1.5rem}.sm\\:left-6{left:1.5rem}.sm\\:right-6{right:1.5rem}.sm\\:top-6{top:1.5rem}.sm\\:col-span-1{grid-column:span 1 / span 1}.sm\\:col-span-2{grid-column:span 2 / span 2}.sm\\:col-span-3{grid-column:span 3 / span 3}.sm\\:col-span-4{grid-column:span 4 / span 4}.sm\\:col-span-5{grid-column:span 5 / span 5}.sm\\:col-span-8{grid-column:span 8 / span 8}.sm\\:inline{display:inline}.sm\\:inline-flex{display:inline-flex}.sm\\:w-auto{width:auto}.sm\\:max-w-\\[240px\\]{max-width:240px}.sm\\:max-w-sm{max-width:24rem}.sm\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\\:flex-row{flex-direction:row}.sm\\:gap-1\\.5{gap:.375rem}.sm\\:gap-3{gap:.75rem}.sm\\:p-10{padding:2.5rem}.sm\\:p-2{padding:.5rem}.sm\\:p-4{padding:1rem}.sm\\:p-5{padding:1.25rem}.sm\\:p-6{padding:1.5rem}.sm\\:p-8{padding:2rem}.sm\\:px-2{padding-left:.5rem;padding-right:.5rem}.sm\\:px-4{padding-left:1rem;padding-right:1rem}.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\\:text-5xl{font-size:3rem;line-height:1}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-sm{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:inline{display:inline}.md\\:flex{display:flex}.md\\:hidden{display:none}.md\\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1024px){.lg\\:absolute{position:absolute}.lg\\:sticky{position:sticky}.lg\\:inset-y-0{top:0;bottom:0}.lg\\:bottom-4{bottom:1rem}.lg\\:left-0{left:0}.lg\\:left-4{left:1rem}.lg\\:right-auto{right:auto}.lg\\:top-20{top:5rem}.lg\\:order-1{order:1}.lg\\:order-2{order:2}.lg\\:col-span-12{grid-column:span 12 / span 12}.lg\\:col-span-3{grid-column:span 3 / span 3}.lg\\:col-span-4{grid-column:span 4 / span 4}.lg\\:col-span-5{grid-column:span 5 / span 5}.lg\\:col-span-7{grid-column:span 7 / span 7}.lg\\:col-span-8{grid-column:span 8 / span 8}.lg\\:col-span-9{grid-column:span 9 / span 9}.lg\\:block{display:block}.lg\\:inline{display:inline}.lg\\:flex{display:flex}.lg\\:inline-flex{display:inline-flex}.lg\\:h-\\[52\\%\\]{height:52%}.lg\\:h-full{height:100%}.lg\\:w-\\[390px\\]{width:390px}.lg\\:w-\\[440px\\]{width:440px}.lg\\:w-full{width:100%}.lg\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}.lg\\:space-y-\\[26vh\\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(26vh * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(26vh * var(--tw-space-y-reverse))}.lg\\:space-y-\\[28vh\\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(28vh * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(28vh * var(--tw-space-y-reverse))}.lg\\:rounded-lg{border-radius:.5rem}.lg\\:border-2{border-width:2px}.lg\\:border-l{border-left-width:1px}.lg\\:border-r{border-right-width:1px}.lg\\:border-t-0{border-top-width:0px}.lg\\:bg-transparent{background-color:transparent}.lg\\:bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.lg\\:from-slate-900\\/20{--tw-gradient-from: rgb(15 23 42 / .2) var(--tw-gradient-from-position);--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}.lg\\:via-slate-900\\/10{--tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops: var(--tw-gradient-from), rgb(15 23 42 / .1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.lg\\:to-transparent{--tw-gradient-to: transparent var(--tw-gradient-to-position)}.lg\\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.lg\\:py-8{padding-top:2rem;padding-bottom:2rem}.lg\\:pb-\\[36vh\\]{padding-bottom:36vh}.lg\\:pl-\\[440px\\]{padding-left:440px}}@media(min-width:1280px){.xl\\:flex{display:flex}.xl\\:w-\\[430px\\]{width:430px}.xl\\:w-\\[480px\\]{width:480px}.xl\\:pl-\\[480px\\]{padding-left:480px}}';
+let Ae = null;
+function pa(e) {
   if (typeof CSSStyleSheet < "u" && "adoptedStyleSheets" in e && typeof e.adoptedStyleSheets < "u")
-    Ne || (Ne = new CSSStyleSheet(), Ne.replaceSync(dt)), e.adoptedStyleSheets = [Ne];
+    Ae || (Ae = new CSSStyleSheet(), Ae.replaceSync(ut)), e.adoptedStyleSheets = [Ae];
   else {
     const t = document.createElement("style");
-    t.textContent = dt, e.appendChild(t);
+    t.textContent = ut, e.appendChild(t);
   }
 }
-class Fe extends HTMLElement {
+class He extends HTMLElement {
   static get observedAttributes() {
     return ["src", "theme", "layout", "mode", "initial-beat", "enable-authoring"];
   }
@@ -4323,7 +4679,7 @@ class Fe extends HTMLElement {
     };
   }
   connectedCallback() {
-    this._mountPoint || (sa(this._shadow), this._mountPoint = document.createElement("div"), this._mountPoint.style.width = "100%", this._mountPoint.style.height = "100%", this._mountPoint.style.display = "block", this._shadow.appendChild(this._mountPoint)), this._syncFromAttributes(), this._root || (this._root = qt(this._mountPoint)), this._render();
+    this._mountPoint || (pa(this._shadow), this._mountPoint = document.createElement("div"), this._mountPoint.style.width = "100%", this._mountPoint.style.height = "100%", this._mountPoint.style.display = "block", this._shadow.appendChild(this._mountPoint)), this._syncFromAttributes(), this._root || (this._root = Ft(this._mountPoint)), this._render();
   }
   disconnectedCallback() {
     queueMicrotask(() => {
@@ -4334,7 +4690,7 @@ class Fe extends HTMLElement {
     i !== s && (this._syncAttrToProp(t, s), this._render());
   }
   _syncFromAttributes() {
-    for (const t of Fe.observedAttributes)
+    for (const t of He.observedAttributes)
       this.hasAttribute(t) && this._syncAttrToProp(t, this.getAttribute(t));
   }
   _syncAttrToProp(t, i) {
@@ -4406,7 +4762,7 @@ class Fe extends HTMLElement {
   }
   _render() {
     this._root && this._root.render(
-      Z.createElement(na, {
+      Z.createElement(da, {
         src: this._props.src,
         storyData: this._props.storyData,
         theme: this._props.theme,
@@ -4423,49 +4779,50 @@ class Fe extends HTMLElement {
     );
   }
 }
-function la(e = "micropasts-story-viewer") {
-  typeof customElements < "u" && !customElements.get(e) && customElements.define(e, Fe);
+function ua(e = "micropasts-story-viewer") {
+  typeof customElements < "u" && !customElements.get(e) && customElements.define(e, He);
 }
-la();
+ua();
 export {
-  oa as AudioGuideBar,
-  aa as BeatAuthorDrawer,
-  ia as CitationModal,
-  Ar as DEMO_STORY,
-  wt as LAYOUT_MODES,
-  Fe as MicroPastsStoryViewerElement,
-  fa as ModeBanner,
-  ke as NarrativeRail,
-  ha as STORY_MODES,
-  ta as StageHost,
-  na as StoryViewer,
-  yt as THEME_MODES,
-  wa as ThemeToggle,
-  ra as TimelineStrip,
-  Er as Toolbar,
-  ua as VIEWER_TYPES,
-  Br as chronoAdapter,
-  Yr as compareAdapter,
-  Fr as dicomAdapter,
-  Ee as flattenBeats,
-  Et as getAdapter,
-  _r as glbAdapter,
-  ga as hasAdapter,
-  Pr as iiifAdapter,
-  Dr as linkedArtAdapter,
-  ba as listAdapters,
-  Gr as narrativeAdapter,
-  rt as normalizeStoryManifest,
+  la as AudioGuideBar,
+  sa as BeatAuthorDrawer,
+  ca as CitationModal,
+  Cr as DEMO_STORY,
+  xt as LAYOUT_MODES,
+  He as MicroPastsStoryViewerElement,
+  va as ModeBanner,
+  Ne as NarrativeRail,
+  fa as STORY_MODES,
+  ia as StageHost,
+  da as StoryViewer,
+  vt as THEME_MODES,
+  ka as ThemeToggle,
+  na as TimelineStrip,
+  Mr as Toolbar,
+  ba as VIEWER_TYPES,
+  Fr as chronoAdapter,
+  Xr as compareAdapter,
+  Vr as dicomAdapter,
+  Ce as flattenBeats,
+  Mt as getAdapter,
+  Dr as glbAdapter,
+  ya as hasAdapter,
+  zr as iiifAdapter,
+  Zr as imageAdapter,
+  jr as linkedArtAdapter,
+  xa as listAdapters,
+  Yr as narrativeAdapter,
+  at as normalizeStoryManifest,
   ae as normalizeViewState,
-  Lr as provenanceAdapter,
-  te as registerAdapter,
-  ma as registerPackageLoader,
-  la as registerStoryViewer,
-  Vr as rtiAdapter,
+  Br as provenanceAdapter,
+  ee as registerAdapter,
+  wa as registerPackageLoader,
+  ua as registerStoryViewer,
+  Or as rtiAdapter,
   se as tryLoadPackage,
-  Jr as useAudioCue,
-  Nr as useScrollSync,
-  kr as useStoryEngine,
-  xr as validateStoryManifest
+  ea as useAudioCue,
+  Er as useScrollSync,
+  Ar as useStoryEngine,
+  kr as validateStoryManifest
 };
 //# sourceMappingURL=story-viewer.js.map

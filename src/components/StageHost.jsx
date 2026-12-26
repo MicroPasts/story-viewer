@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, ExternalLink } from 'lucide-react';
 import { getAdapter } from '../adapters/adapterRegistry';
 
-const FULL_BLEED_VIEWERS = new Set(['iiif', 'glb', 'chrono']);
+const FULL_BLEED_VIEWERS = new Set(['iiif', 'glb', 'chrono', 'image']);
 
 function UnknownViewerFallback({ beat }) {
   return (

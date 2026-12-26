@@ -70,6 +70,7 @@ describe('adapterRegistry', () => {
     expect(hasAdapter('rti')).toBe(true);
     expect(hasAdapter('narrative')).toBe(true);
     expect(hasAdapter('compare')).toBe(true);
+    expect(hasAdapter('image')).toBe(true);
   });
 
   it('extracts Sketchfab UIDs for all 7 British Museum 3D models in DEMO_STORY', () => {

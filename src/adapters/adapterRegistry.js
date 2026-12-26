@@ -7,6 +7,7 @@ import { dicomAdapter } from './dicomAdapter';
 import { rtiAdapter } from './rtiAdapter';
 import { narrativeAdapter } from './narrativeAdapter';
 import { compareAdapter } from './compareAdapter';
+import { imageAdapter } from './imageAdapter';
 
 const registry = new Map();
 const packageLoaders = new Map();
@@ -84,3 +85,4 @@ registerAdapter('dicom', dicomAdapter);
 registerAdapter('rti', rtiAdapter);
 registerAdapter('narrative', narrativeAdapter);
 registerAdapter('compare', compareAdapter);
+registerAdapter('image', imageAdapter);

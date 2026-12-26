@@ -15,6 +15,7 @@ const BADGE_STYLES = {
   dicom: 'text-indigo-900 bg-indigo-50 border border-indigo-300',
   rti: 'text-amber-900 bg-amber-50 border border-amber-300',
   narrative: 'text-rose-900 bg-rose-50 border border-rose-300',
+  image: 'text-sky-900 bg-sky-50 border border-sky-300',
 };
 
 function toPlainSnippet(markdown, maxLen = 145) {
@@ -151,7 +152,7 @@ function BeatCard({
         </div>
       )}
 
-      {beat.audioCue && (
+      {Boolean(beat.audioCue?.src && String(beat.audioCue.src).trim()) && (
         <div className="mt-3 space-y-2" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"

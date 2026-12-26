@@ -17,6 +17,7 @@ import {
   Sparkles,
   HelpCircle,
   X,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { VIEWER_TYPES, LAYOUT_MODES, ACCENT_THEMES, validateStoryManifest, localize } from '../../src/schema/storyManifest';
 import { StoryViewer } from '../../src/components/StoryViewer';
@@ -164,17 +165,29 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
     setSelectedBeatIdx(0);
   };
 
-  const addBeat = () => {
+  const addBeat = (viewerType = 'iiif') => {
+    const isImage = viewerType === 'image';
     updateStory((draft) => {
       const ch = draft.chapters?.[selectedChapterIdx];
       if (!ch) return draft;
       ch.beats.push({
         id: `beat-${Date.now()}`,
-        title: `Beat ${ch.beats.length + 1}`,
-        viewer: 'iiif',
-        narrative: 'Describe this object or viewState…',
+        title: isImage ? `Image Section ${ch.beats.length + 1}` : `Beat ${ch.beats.length + 1}`,
+        viewer: viewerType,
+        narrative: isImage
+          ? 'Add curatorial context for this full-bleed image section…'
+          : 'Describe this object or viewState…',
         src: '',
-        viewState: {},
+        caption: isImage ? 'Add an overlaid caption displayed directly on the image.' : '',
+        viewState: isImage
+          ? {
+              imageFit: 'cover',
+              captionPosition: 'bottom-right',
+              captionTheme: 'dark',
+              overlayTitle: '',
+              overlayCredit: '',
+            }
+          : {},
         media: [],
         citations: [],
       });
@@ -574,13 +587,23 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
               Beats ({beats.length})
             </span>
-            <button
-              type="button"
-              onClick={addBeat}
-              className="text-[11px] font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1 hover:underline"
-            >
-              <Plus className="w-3 h-3" /> Add Beat
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => addBeat('image')}
+                className="text-[11px] font-medium text-sky-700 flex items-center gap-1 hover:underline"
+                title="Add a full-bleed image section with an overlaid caption"
+              >
+                <ImageIcon className="w-3 h-3" /> + Image
+              </button>
+              <button
+                type="button"
+                onClick={() => addBeat('iiif')}
+                className="text-[11px] font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1 hover:underline"
+              >
+                <Plus className="w-3 h-3" /> Add Beat
+              </button>
+            </div>
           </div>
           <ul className="space-y-1.5">
             {beats.map((b, idx) => (
@@ -843,7 +866,9 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
 
             <label className="block text-xs">
               <span className="text-[10px] font-mono uppercase text-slate-500">
-                Resource URL (Manifest / GLB / Chrono / PTM)
+                {activeBeat.viewer === 'image'
+                  ? 'Image URL (.jpg / .png / .webp / .svg)'
+                  : 'Resource URL (Manifest / GLB / Sketchfab / Chrono / PTM)'}
               </span>
               <input
                 type="url"
@@ -853,6 +878,166 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                 className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs"
               />
             </label>
+
+            {activeBeat.viewer === 'image' && (
+              <div className="rounded-lg border border-sky-200 bg-sky-50/50 p-3.5 space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-2 border-b border-sky-200/80 pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-sky-900">
+                    <ImageIcon className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
+                    Image &amp; Overlaid Caption
+                  </span>
+                  <span className="text-[10px] font-mono text-sky-700">Full-bleed stage</span>
+                </div>
+
+                {activeBeat.src && (
+                  <div className="relative h-40 rounded-md overflow-hidden border border-slate-300 bg-slate-950">
+                    <img
+                      src={activeBeat.src}
+                      alt={activeBeat.caption || localize(activeBeat.title)}
+                      className={`w-full h-full ${
+                        activeBeat.viewState?.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                      }`}
+                    />
+                    {(activeBeat.viewState?.overlayTitle ||
+                      activeBeat.caption ||
+                      activeBeat.viewState?.overlayCredit) && (
+                      <div
+                        className={`absolute bottom-2 right-2 max-w-[75%] rounded-md px-2.5 py-1.5 text-[11px] shadow-lg ${
+                          activeBeat.viewState?.captionTheme === 'light'
+                            ? 'bg-white text-slate-900 border border-slate-300'
+                            : 'bg-slate-950/88 text-white border border-white/20'
+                        }`}
+                      >
+                        {activeBeat.viewState?.overlayTitle && (
+                          <div className="font-semibold truncate">{activeBeat.viewState.overlayTitle}</div>
+                        )}
+                        {activeBeat.caption && (
+                          <div className="line-clamp-2 opacity-90">{activeBeat.caption}</div>
+                        )}
+                        {activeBeat.viewState?.overlayCredit && (
+                          <div className="text-[10px] font-mono opacity-75 mt-0.5 truncate">
+                            {activeBeat.viewState.overlayCredit}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Overlay Heading (optional)
+                    </span>
+                    <input
+                      type="text"
+                      value={activeBeat.viewState?.overlayTitle || ''}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: { ...(activeBeat.viewState || {}), overlayTitle: e.target.value },
+                        })
+                      }
+                      placeholder="e.g. Temple Courtyard at Dawn"
+                      className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Photo Credit / Attribution
+                    </span>
+                    <input
+                      type="text"
+                      value={activeBeat.viewState?.overlayCredit || ''}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: { ...(activeBeat.viewState || {}), overlayCredit: e.target.value },
+                        })
+                      }
+                      placeholder="e.g. © Trustees of the British Museum"
+                      className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    />
+                  </label>
+                </div>
+
+                <label className="block">
+                  <span className="text-[10px] font-mono uppercase text-slate-600">
+                    Overlaid Caption
+                  </span>
+                  <textarea
+                    rows={2}
+                    value={typeof activeBeat.caption === 'string' ? activeBeat.caption : localize(activeBeat.caption)}
+                    onChange={(e) => updateBeat({ caption: e.target.value })}
+                    placeholder="Caption overlaid on top of the image…"
+                    className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                  />
+                </label>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Caption Position
+                    </span>
+                    <select
+                      value={activeBeat.viewState?.captionPosition || 'bottom-right'}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            captionPosition: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full px-2 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    >
+                      <option value="bottom-right">Bottom Right</option>
+                      <option value="bottom-left">Bottom Left</option>
+                      <option value="bottom-center">Bottom Center</option>
+                      <option value="top-left">Top Left</option>
+                      <option value="center">Center</option>
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Image Fit
+                    </span>
+                    <select
+                      value={activeBeat.viewState?.imageFit || 'cover'}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: { ...(activeBeat.viewState || {}), imageFit: e.target.value },
+                        })
+                      }
+                      className="mt-1 w-full px-2 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    >
+                      <option value="cover">Cover (Full-Bleed)</option>
+                      <option value="contain">Contain (Whole Image)</option>
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Caption Style
+                    </span>
+                    <select
+                      value={activeBeat.viewState?.captionTheme || 'dark'}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            captionTheme: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full px-2 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    >
+                      <option value="dark">Dark Glass (High Contrast)</option>
+                      <option value="light">Solid Light Card</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            )}
 
             {/* Date & Geolocation with Nominatim Geocode Picker */}
             <div className="space-y-2 text-xs">

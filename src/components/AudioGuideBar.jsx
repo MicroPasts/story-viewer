@@ -15,8 +15,8 @@ export function AudioGuideBar({ audioGuide, activeBeat, onAutoAdvance }) {
   const [duration, setDuration] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(false);
 
-  const src = activeBeat?.audioCue?.src || audioGuide?.src || '';
-  const label = activeBeat?.audioCue?.label || audioGuide?.label || 'Exhibition Audio Guide';
+  const src = String(activeBeat?.audioCue?.src || audioGuide?.src || '').trim();
+  const label = activeBeat?.audioCue?.label || audioGuide?.label || audioGuide?.title || 'Exhibition Audio Guide';
 
   useEffect(() => {
     setPlaying(false);
@@ -28,7 +28,7 @@ export function AudioGuideBar({ audioGuide, activeBeat, onAutoAdvance }) {
     }
   }, [src]);
 
-  if (!audioGuide && !activeBeat?.audioCue?.src) return null;
+  if (!src) return null;
 
   const togglePlay = async () => {
     const el = audioRef.current;

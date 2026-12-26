@@ -8,6 +8,7 @@ export const VIEWER_TYPES = [
   'rti',
   'narrative',
   'compare',
+  'image',
 ];
 export const LAYOUT_MODES = ['folio', 'split-left', 'split-right', 'overlay', 'minimal'];
 export const THEME_MODES = ['light', 'dark', 'auto'];

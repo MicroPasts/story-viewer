@@ -65,7 +65,7 @@ const Kt = ht(
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const z = (e, t) => {
+const _ = (e, t) => {
   const i = ht(
     ({ className: s, ...l }, n) => je(Kt, {
       ref: n,
@@ -82,7 +82,7 @@ const z = (e, t) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ut = z("ArrowRight", [
+const Ut = _("ArrowRight", [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
 ]);
@@ -92,7 +92,7 @@ const Ut = z("ArrowRight", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ot = z("BookOpen", [
+const Ot = _("BookOpen", [
   ["path", { d: "M12 7v14", key: "1akyts" }],
   [
     "path",
@@ -108,7 +108,7 @@ const Ot = z("BookOpen", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Gt = z("Camera", [
+const Gt = _("Camera", [
   [
     "path",
     {
@@ -124,14 +124,14 @@ const Gt = z("Camera", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const qe = z("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
+const qe = _("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Re = z("ChevronDown", [
+const Re = _("ChevronDown", [
   ["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]
 ]);
 /**
@@ -140,7 +140,7 @@ const Re = z("ChevronDown", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Yt = z("ChevronLeft", [
+const Yt = _("ChevronLeft", [
   ["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]
 ]);
 /**
@@ -149,7 +149,7 @@ const Yt = z("ChevronLeft", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Wt = z("ChevronRight", [
+const Wt = _("ChevronRight", [
   ["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]
 ]);
 /**
@@ -158,14 +158,14 @@ const Wt = z("ChevronRight", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Le = z("ChevronUp", [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]);
+const Le = _("ChevronUp", [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]);
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Jt = z("CircleAlert", [
+const Jt = _("CircleAlert", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
   ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
@@ -176,7 +176,7 @@ const Jt = z("CircleAlert", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Xt = z("CircleHelp", [
+const Xt = _("CircleHelp", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
   ["path", { d: "M12 17h.01", key: "p32p05" }]
@@ -187,7 +187,7 @@ const Xt = z("CircleHelp", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const tt = z("Clock", [
+const tt = _("Clock", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
 ]);
@@ -197,7 +197,7 @@ const tt = z("Clock", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const gt = z("Compass", [
+const gt = _("Compass", [
   [
     "path",
     {
@@ -213,7 +213,7 @@ const gt = z("Compass", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const bt = z("Copy", [
+const bt = _("Copy", [
   ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
   ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
 ]);
@@ -223,7 +223,7 @@ const bt = z("Copy", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const rt = z("Crosshair", [
+const rt = _("Crosshair", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["line", { x1: "22", x2: "18", y1: "12", y2: "12", key: "l9bcsi" }],
   ["line", { x1: "6", x2: "2", y1: "12", y2: "12", key: "13hhkx" }],
@@ -236,7 +236,7 @@ const rt = z("Crosshair", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Qt = z("Download", [
+const Qt = _("Download", [
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
   ["polyline", { points: "7 10 12 15 17 10", key: "2ggqvy" }],
   ["line", { x1: "12", x2: "12", y1: "15", y2: "3", key: "1vk2je" }]
@@ -247,7 +247,7 @@ const Qt = z("Download", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Fe = z("ExternalLink", [
+const Fe = _("ExternalLink", [
   ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
   ["path", { d: "M10 14 21 3", key: "gplh6r" }],
   ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
@@ -258,7 +258,7 @@ const Fe = z("ExternalLink", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Zt = z("FastForward", [
+const Zt = _("FastForward", [
   ["polygon", { points: "13 19 22 12 13 5 13 19", key: "587y9g" }],
   ["polygon", { points: "2 19 11 12 2 5 2 19", key: "3pweh0" }]
 ]);
@@ -268,7 +268,7 @@ const Zt = z("FastForward", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const er = z("Globe", [
+const er = _("Globe", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20", key: "13o1zl" }],
   ["path", { d: "M2 12h20", key: "9i4pu4" }]
@@ -279,7 +279,7 @@ const er = z("Globe", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const tr = z("Headphones", [
+const tr = _("Headphones", [
   [
     "path",
     {
@@ -294,7 +294,7 @@ const tr = z("Headphones", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const rr = z("Image", [
+const rr = _("Image", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
   ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
   ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
@@ -305,7 +305,7 @@ const rr = z("Image", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ar = z("Link2", [
+const ar = _("Link2", [
   ["path", { d: "M9 17H7A5 5 0 0 1 7 7h2", key: "8i5ue5" }],
   ["path", { d: "M15 7h2a5 5 0 1 1 0 10h-2", key: "1b9ql8" }],
   ["line", { x1: "8", x2: "16", y1: "12", y2: "12", key: "1jonct" }]
@@ -316,7 +316,7 @@ const ar = z("Link2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const or = z("List", [
+const or = _("List", [
   ["path", { d: "M3 12h.01", key: "nlz23k" }],
   ["path", { d: "M3 18h.01", key: "1tta3j" }],
   ["path", { d: "M3 6h.01", key: "1rqtza" }],
@@ -330,7 +330,7 @@ const or = z("List", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ir = z("Map", [
+const ir = _("Map", [
   [
     "path",
     {
@@ -347,7 +347,7 @@ const ir = z("Map", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const nr = z("Maximize2", [
+const nr = _("Maximize2", [
   ["polyline", { points: "15 3 21 3 21 9", key: "mznyad" }],
   ["polyline", { points: "9 21 3 21 3 15", key: "1avn1i" }],
   ["line", { x1: "21", x2: "14", y1: "3", y2: "10", key: "ota7mn" }],
@@ -359,7 +359,7 @@ const nr = z("Maximize2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ft = z("Minimize2", [
+const ft = _("Minimize2", [
   ["polyline", { points: "4 14 10 14 10 20", key: "11kfnr" }],
   ["polyline", { points: "20 10 14 10 14 4", key: "rlmsce" }],
   ["line", { x1: "14", x2: "21", y1: "10", y2: "3", key: "o5lafz" }],
@@ -371,7 +371,7 @@ const ft = z("Minimize2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const sr = z("Moon", [
+const sr = _("Moon", [
   ["path", { d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z", key: "a7tn18" }]
 ]);
 /**
@@ -380,7 +380,7 @@ const sr = z("Moon", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const lr = z("Package", [
+const lr = _("Package", [
   [
     "path",
     {
@@ -398,7 +398,7 @@ const lr = z("Package", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const cr = z("PanelLeftClose", [
+const cr = _("PanelLeftClose", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M9 3v18", key: "fh3hqa" }],
   ["path", { d: "m16 15-3-3 3-3", key: "14y99z" }]
@@ -409,7 +409,7 @@ const cr = z("PanelLeftClose", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const dr = z("PanelLeftOpen", [
+const dr = _("PanelLeftOpen", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M9 3v18", key: "fh3hqa" }],
   ["path", { d: "m14 9 3 3-3 3", key: "8010ee" }]
@@ -420,7 +420,7 @@ const dr = z("PanelLeftOpen", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const wt = z("Pause", [
+const wt = _("Pause", [
   ["rect", { x: "14", y: "4", width: "4", height: "16", rx: "1", key: "zuxfzm" }],
   ["rect", { x: "6", y: "4", width: "4", height: "16", rx: "1", key: "1okwgv" }]
 ]);
@@ -430,7 +430,7 @@ const wt = z("Pause", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const yt = z("Play", [
+const yt = _("Play", [
   ["polygon", { points: "6 3 20 12 6 21 6 3", key: "1oa8hb" }]
 ]);
 /**
@@ -439,7 +439,7 @@ const yt = z("Play", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const pr = z("Presentation", [
+const pr = _("Presentation", [
   ["path", { d: "M2 3h20", key: "91anmk" }],
   ["path", { d: "M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3", key: "2k9sn8" }],
   ["path", { d: "m7 21 5-5 5 5", key: "bip4we" }]
@@ -450,7 +450,7 @@ const pr = z("Presentation", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ur = z("Quote", [
+const ur = _("Quote", [
   [
     "path",
     {
@@ -472,7 +472,7 @@ const ur = z("Quote", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const hr = z("RotateCcw", [
+const hr = _("RotateCcw", [
   ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
   ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
 ]);
@@ -482,7 +482,7 @@ const hr = z("RotateCcw", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const mr = z("Share2", [
+const mr = _("Share2", [
   ["circle", { cx: "18", cy: "5", r: "3", key: "gq8acd" }],
   ["circle", { cx: "6", cy: "12", r: "3", key: "w7nqdw" }],
   ["circle", { cx: "18", cy: "19", r: "3", key: "1xt0gg" }],
@@ -495,7 +495,7 @@ const mr = z("Share2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const gr = z("SlidersHorizontal", [
+const gr = _("SlidersHorizontal", [
   ["line", { x1: "21", x2: "14", y1: "4", y2: "4", key: "obuewd" }],
   ["line", { x1: "10", x2: "3", y1: "4", y2: "4", key: "1q6298" }],
   ["line", { x1: "21", x2: "12", y1: "12", y2: "12", key: "1iu8h1" }],
@@ -512,7 +512,7 @@ const gr = z("SlidersHorizontal", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const br = z("Sun", [
+const br = _("Sun", [
   ["circle", { cx: "12", cy: "12", r: "4", key: "4exip2" }],
   ["path", { d: "M12 2v2", key: "tus03m" }],
   ["path", { d: "M12 20v2", key: "1lh1kg" }],
@@ -529,7 +529,7 @@ const br = z("Sun", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const fr = z("Type", [
+const fr = _("Type", [
   ["polyline", { points: "4 7 4 4 20 4 20 7", key: "1nosan" }],
   ["line", { x1: "9", x2: "15", y1: "20", y2: "20", key: "swin9y" }],
   ["line", { x1: "12", x2: "12", y1: "4", y2: "20", key: "1tx1rr" }]
@@ -540,7 +540,7 @@ const fr = z("Type", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const wr = z("Volume2", [
+const wr = _("Volume2", [
   [
     "path",
     {
@@ -557,7 +557,7 @@ const wr = z("Volume2", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const yr = z("VolumeX", [
+const yr = _("VolumeX", [
   [
     "path",
     {
@@ -574,7 +574,7 @@ const yr = z("VolumeX", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ge = z("X", [
+const ge = _("X", [
   ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ]), ba = [
@@ -764,15 +764,15 @@ function Ar({
 }) {
   const [c, p] = C(null), [h, y] = C(!1), [x, m] = C(null), [g, A] = C(0), [v, w] = C(s === "freeform" ? "freeform" : "guided"), [f, S] = C(!1), [j, $] = C({}), N = me(() => Ce(c), [c]), E = N[g] || null;
   K(() => {
-    let _ = !1;
+    let z = !1;
     async function B() {
       if (m(null), t) {
         try {
           const I = typeof t == "string" ? JSON.parse(t) : t, H = at(I);
-          if (_) return;
+          if (z) return;
           p(H), n == null || n({ story: H, beatCount: Ce(H).length });
         } catch (I) {
-          if (_) return;
+          if (z) return;
           const H = (I == null ? void 0 : I.message) || "Failed to parse storyData.";
           m(H), o == null || o({ message: H });
         }
@@ -788,18 +788,18 @@ function Ar({
         if (!I.ok)
           throw new Error(`HTTP ${I.status} while loading story manifest from ${e}`);
         const H = await I.json(), W = at(H);
-        if (_) return;
+        if (z) return;
         p(W), n == null || n({ story: W, beatCount: Ce(W).length });
       } catch (I) {
-        if (_) return;
+        if (z) return;
         const H = (I == null ? void 0 : I.message) || "Failed to load story manifest.";
         m(H), o == null || o({ message: H });
       } finally {
-        _ || y(!1);
+        z || y(!1);
       }
     }
     return B(), () => {
-      _ = !0;
+      z = !0;
     };
   }, [e, t]), K(() => {
     var H;
@@ -818,23 +818,23 @@ function Ar({
     A(I), $(ae(((H = N[I]) == null ? void 0 : H.viewState) || {}));
   }, [c, i, l]), K(() => {
     if (!l || !N.length) return;
-    const _ = () => {
+    const z = () => {
       var H;
       const B = ot();
       if (!B) return;
       const I = N.findIndex((W) => W.id === B);
       I >= 0 && I !== g && (A(I), $(ae(((H = N[I]) == null ? void 0 : H.viewState) || {})));
     };
-    return window.addEventListener("hashchange", _), () => window.removeEventListener("hashchange", _);
+    return window.addEventListener("hashchange", z), () => window.removeEventListener("hashchange", z);
   }, [l, N, g]);
   const T = Y(
-    (_, { snapToGuided: B = !1 } = {}) => {
+    (z, { snapToGuided: B = !1 } = {}) => {
       if (!N.length) return;
       let I = g;
-      if (typeof _ == "number")
-        I = Math.max(0, Math.min(N.length - 1, _));
-      else if (typeof _ == "string") {
-        const W = N.findIndex((L) => L.id === _);
+      if (typeof z == "number")
+        I = Math.max(0, Math.min(N.length - 1, z));
+      else if (typeof z == "string") {
+        const W = N.findIndex((L) => L.id === z);
         W >= 0 && (I = W);
       }
       const H = N[I];
@@ -851,24 +851,24 @@ function Ar({
   }, [g, N.length, T]), F = Y(() => {
     g > 0 && T(g - 1);
   }, [g, T]), U = Y(
-    (_, B = "user") => {
-      const I = _ === "freeform" ? "freeform" : "guided";
+    (z, B = "user") => {
+      const I = z === "freeform" ? "freeform" : "guided";
       I !== v && (w(I), I === "freeform" && S(!1), a == null || a({ mode: I, reason: B }));
     },
     [v, a]
   ), R = Y(() => {
     E && ($(ae(E.viewState || {})), w("guided"), a == null || a({ mode: "guided", reason: "return-to-narrative" }));
   }, [E, a]), D = Y(
-    (_) => {
-      _ && typeof _ == "object" && $((B) => ae({ ...B, ..._ })), v === "guided" && (w("freeform"), S(!1), a == null || a({ mode: "freeform", reason: "stage-interaction" }));
+    (z) => {
+      z && typeof z == "object" && $((B) => ae({ ...B, ...z })), v === "guided" && (w("freeform"), S(!1), a == null || a({ mode: "freeform", reason: "stage-interaction" }));
     },
     [v, a]
   );
   return K(() => {
     if (!f || v !== "guided" || !E) return;
-    const _ = E.durationMs || 8e3, B = setTimeout(() => {
+    const z = E.durationMs || 8e3, B = setTimeout(() => {
       g < N.length - 1 ? T(g + 1) : S(!1);
-    }, _);
+    }, z);
     return () => clearTimeout(B);
   }, [f, v, E, g, N.length, T]), {
     story: c,
@@ -967,11 +967,11 @@ const Cr = {
     fr: "Royauté, rituel et pierre : l’Égypte ancienne au British Museum"
   },
   subtitle: {
-    en: "A 2,250-year journey through Room 4 of the British Museum—from the Old Kingdom tomb of Ptahshepses and Nubian royal guardians to Saite funerary magic and the Rosetta Stone",
+    en: "A 2,250-year journey through Room 4 of the British Museum - from the Old Kingdom tomb of Ptahshepses and Nubian royal guardians to Saite funerary magic and the Rosetta Stone",
     fr: "Un voyage de 2 250 ans à travers la salle 4 du British Museum, de l’Ancien Empire à la pierre de Rosette"
   },
-  author: "Department of Egypt and Sudan",
-  institution: "The British Museum",
+  author: "Daniel Pett",
+  institution: "MicroPasts",
   license: "CC-BY-NC-SA",
   theme: "light",
   layout: "folio",
@@ -1499,16 +1499,18 @@ Centuries later in medieval Cairo, a circular drainage hole was drilled through 
           narrative: {
             en: `Most photographs flatten the **Rosetta Stone (EA24)** into a two-dimensional page of text—but rotating it in **3D** immediately reveals its physical reality as a broken, 760-kilogram **granodiorite** [[stela|An upright stone slab carved with commemorative or official inscriptions.]].
 
-Spin the model around to examine its **roughly dressed reverse** (intended to stand against a temple wall), its **thick broken sides**, and the **painted nineteenth-century accession inscriptions** along the edges recording its capture in 1801 and presentation by King George III in 1802. Next, we step directly into the high-resolution epigraphy on its front face.`,
+Spin the model around to examine its **roughly dressed reverse** (intended to stand against a temple wall), its **thick broken sides**, and the **painted nineteenth-century accession inscriptions** along the edges recording its capture in 1801 and presentation by King George III in 1802. Next, we step directly into the high-resolution epigraphy on its front face.
+
+This 3d model was made in July 2017 in an hour, photographed in the case before opening time.`,
             fr: "En observant la **pierre de Rosette (EA24)** en 3D, on découvre sa masse de 760 kg de granodiorite, son revers brut et les fractures qui la réduisirent à un fragment de stèle."
           },
           viewer: "glb",
-          src: "https://sketchfab.com/3d-models/the-rosetta-stone-1e03509704a3490e99a173e53b93e282",
+          src: "https://museologi.st/glb/british-museum/egypt/the_rosetta_stone.glb",
           date: "196 BCE",
           location: {
-            place: "Memphis, Egypt",
-            lat: 29.8447,
-            lng: 31.2508
+            place: "Rosetta,  Lake",
+            lat: 31.4014,
+            lng: 30.4184
           },
           citations: [
             {
@@ -1827,7 +1829,7 @@ function Mr({
             }
           ),
           t.length > 0 && /* @__PURE__ */ r("div", { className: "hidden md:flex items-center gap-1.5 shrink-0", children: t.slice(0, 3).map((R, D) => {
-            const _ = /* @__PURE__ */ r(
+            const z = /* @__PURE__ */ r(
               "img",
               {
                 src: R.url,
@@ -1835,7 +1837,7 @@ function Mr({
                 className: "h-6 max-w-[88px] object-contain"
               }
             );
-            return R.href ? /* @__PURE__ */ r("a", { href: R.href, target: "_blank", rel: "noopener noreferrer", className: "shrink-0", children: _ }, D) : /* @__PURE__ */ r("span", { className: "shrink-0", children: _ }, D);
+            return R.href ? /* @__PURE__ */ r("a", { href: R.href, target: "_blank", rel: "noopener noreferrer", className: "shrink-0", children: z }, D) : /* @__PURE__ */ r("span", { className: "shrink-0", children: z }, D);
           }) }),
           /* @__PURE__ */ u("div", { className: "min-w-0", children: [
             /* @__PURE__ */ r("h1", { className: "text-sm sm:text-base font-semibold tracking-tight text-slate-900 truncate", children: e || "Heritage Story" }),
@@ -2372,7 +2374,7 @@ function Ir({ beat: e, viewState: t, theme: i, onInteraction: s, onManifestHotsp
     }
   );
 }
-const zr = {
+const _r = {
   type: "iiif",
   label: "IIIF",
   packageName: "@micropasts/iiif-viewer",
@@ -2381,7 +2383,7 @@ const zr = {
     return Z.createElement(Ir, e);
   }
 };
-function _r(e) {
+function zr(e) {
   if (!e || typeof e != "string" || !/sketchfab\.com/i.test(e)) return null;
   const t = e.match(/sketchfab\.com\/models\/([a-f0-9]{32})/i);
   if (t) return t[1];
@@ -2389,7 +2391,7 @@ function _r(e) {
   return i ? i[1] : null;
 }
 function $r({ beat: e, viewState: t, theme: i, onInteraction: s }) {
-  const l = O(null), [n, d] = C({ checked: !1, available: !1, tag: null }), a = _r(e.src), o = M(e.title) || "3D Model";
+  const l = O(null), [n, d] = C({ checked: !1, available: !1, tag: null }), a = zr(e.src), o = M(e.title) || "3D Model";
   if (K(() => {
     if (a) return;
     let c = !1;
@@ -3275,7 +3277,7 @@ async function se(e, t) {
     return { available: !1, via: null, tag: t || null, mod: null };
   }
 }
-ee("iiif", zr);
+ee("iiif", _r);
 ee("glb", Dr);
 ee("linked-art", Rr);
 ee("provenance", Br);
@@ -3384,7 +3386,7 @@ function dt({
             {
               type: "button",
               onClick: (D) => {
-                D.stopPropagation(), h((_) => !_);
+                D.stopPropagation(), h((z) => !z);
               },
               className: "mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:text-teal-950 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded",
               children: p ? /* @__PURE__ */ u(Ee, { children: [
@@ -3397,7 +3399,7 @@ function dt({
             }
           )
         ] }) }),
-        !S && ((E = e.media) == null ? void 0 : E.length) > 0 && /* @__PURE__ */ r("div", { className: "mt-3 space-y-2.5", onClick: (D) => D.stopPropagation(), children: e.media.map((D, _) => /* @__PURE__ */ u(
+        !S && ((E = e.media) == null ? void 0 : E.length) > 0 && /* @__PURE__ */ r("div", { className: "mt-3 space-y-2.5", onClick: (D) => D.stopPropagation(), children: e.media.map((D, z) => /* @__PURE__ */ u(
           "figure",
           {
             className: "rounded-md border border-slate-200 bg-slate-50 p-2",
@@ -3406,7 +3408,7 @@ function dt({
               D.caption && /* @__PURE__ */ r("figcaption", { className: "mt-1.5 text-xs text-slate-600", children: M(D.caption, n) })
             ]
           },
-          _
+          z
         )) }),
         !!((T = e.audioCue) != null && T.src && String(e.audioCue.src).trim()) && /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (D) => D.stopPropagation(), children: [
           /* @__PURE__ */ u(
@@ -3428,7 +3430,7 @@ function dt({
           ] })
         ] }),
         (((q = e.hotspots) == null ? void 0 : q.length) > 0 || c.length > 0) && (() => {
-          const D = [...e.hotspots || [], ...c], _ = t ? D.find((B, I) => (B.id || `${e.id}-hs-${I}`) === a) : null;
+          const D = [...e.hotspots || [], ...c], z = t ? D.find((B, I) => (B.id || `${e.id}-hs-${I}`) === a) : null;
           return /* @__PURE__ */ u("div", { className: "mt-3 space-y-2", onClick: (B) => B.stopPropagation(), children: [
             /* @__PURE__ */ u("span", { className: "font-mono uppercase tracking-wider text-[10px] font-semibold text-teal-800 block", children: [
               c.length > 0 ? "Annotations" : "Hotspots",
@@ -3471,8 +3473,8 @@ function dt({
                 H
               );
             }) }),
-            _ && /* @__PURE__ */ u("div", { className: "rounded-md border border-teal-300 bg-teal-50/80 p-2.5 text-xs text-slate-800 flex items-start justify-between gap-2", children: [
-              /* @__PURE__ */ r("p", { className: "leading-relaxed", children: _.fullText || M(_.label, n) }),
+            z && /* @__PURE__ */ u("div", { className: "rounded-md border border-teal-300 bg-teal-50/80 p-2.5 text-xs text-slate-800 flex items-start justify-between gap-2", children: [
+              /* @__PURE__ */ r("p", { className: "leading-relaxed", children: z.fullText || M(z.label, n) }),
               /* @__PURE__ */ r(
                 "button",
                 {
@@ -3529,7 +3531,7 @@ function dt({
             ]
           }
         ),
-        ((R = e.citations) == null ? void 0 : R.length) > 0 && /* @__PURE__ */ r("ul", { className: "mt-3 pt-2 border-t border-slate-200 flex flex-wrap gap-2.5", children: e.citations.map((D, _) => /* @__PURE__ */ r("li", { children: /* @__PURE__ */ u(
+        ((R = e.citations) == null ? void 0 : R.length) > 0 && /* @__PURE__ */ r("ul", { className: "mt-3 pt-2 border-t border-slate-200 flex flex-wrap gap-2.5", children: e.citations.map((D, z) => /* @__PURE__ */ r("li", { children: /* @__PURE__ */ u(
           "a",
           {
             href: D.url || "#",
@@ -3542,7 +3544,7 @@ function dt({
               /* @__PURE__ */ r(Fe, { className: "w-3 h-3", "aria-hidden": "true" })
             ]
           }
-        ) }, _)) })
+        ) }, z)) })
       ]
     }
   );
@@ -4157,8 +4159,8 @@ function da({
   var et;
   const m = O(null), g = O(null), [A, v] = C(i || "auto"), [w, f] = C(
     () => typeof window < "u" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : !0
-  ), [S, j] = C(!1), [$, N] = C(!1), [E, T] = C(!1), [q, F] = C(!1), [U, R] = C(!1), [D, _] = C(!!n), [B, I] = C(!1), [H, W] = C(!1), [L, de] = C("en"), [Ve, Ke] = C(!1), [Se, St] = C(100), [Ue, Tt] = C(!1), [Oe, Pt] = C(!1), [It, Ge] = C(!1), [Q, pe] = C(null), [be, zt] = C({}), Ye = Y((b, V) => {
-    !b || !Array.isArray(V) || zt((G) => ({ ...G, [b]: V }));
+  ), [S, j] = C(!1), [$, N] = C(!1), [E, T] = C(!1), [q, F] = C(!1), [U, R] = C(!1), [D, z] = C(!!n), [B, I] = C(!1), [H, W] = C(!1), [L, de] = C("en"), [Ve, Ke] = C(!1), [Se, St] = C(100), [Ue, Tt] = C(!1), [Oe, Pt] = C(!1), [It, Ge] = C(!1), [Q, pe] = C(null), [be, _t] = C({}), Ye = Y((b, V) => {
+    !b || !Array.isArray(V) || _t((G) => ({ ...G, [b]: V }));
   }, []);
   K(() => {
     v(i || "auto");
@@ -4176,7 +4178,7 @@ function da({
     beats: J,
     activeBeat: P,
     activeBeatIndex: re,
-    loading: _t,
+    loading: zt,
     error: Je,
     mode: ue,
     isPlaying: $t,
@@ -4185,7 +4187,7 @@ function da({
     setMode: Pe,
     goToBeat: Ie,
     nextBeat: we,
-    prevBeat: ze,
+    prevBeat: _e,
     returnToNarrative: Xe,
     handleStageInteraction: Qe
   } = Ar({
@@ -4198,7 +4200,7 @@ function da({
     onBeatChange: p,
     onModeChange: h,
     onStoryError: x
-  }), _e = "light", ye = Y(
+  }), ze = "light", ye = Y(
     (b, V, { highlight: G = !1, id: te = null, label: ie = "", fullText: qt = "" } = {}) => {
       !b || typeof b != "object" || pe((De) => ({
         beatId: V || (P == null ? void 0 : P.id) || null,
@@ -4249,9 +4251,9 @@ function da({
     (b) => {
       var G, te;
       const V = (te = (G = b.target) == null ? void 0 : G.tagName) == null ? void 0 : te.toLowerCase();
-      V === "input" || V === "textarea" || V === "select" || (b.key === "ArrowDown" || b.key === "j" || b.key === "J" ? (b.preventDefault(), we()) : b.key === "ArrowUp" || b.key === "k" || b.key === "K" ? (b.preventDefault(), ze()) : b.key === " " ? (b.preventDefault(), Te((ie) => !ie)) : b.key === "m" || b.key === "M" ? (b.preventDefault(), j((ie) => !ie)) : b.key === "e" || b.key === "E" ? (b.preventDefault(), Pe(ue === "guided" ? "freeform" : "guided", "keyboard")) : b.key === "r" || b.key === "R" ? (b.preventDefault(), $e()) : b.key === "p" || b.key === "P" ? (b.preventDefault(), R((ie) => !ie)) : b.key === "Escape" && (j(!1), N(!1), R(!1)));
+      V === "input" || V === "textarea" || V === "select" || (b.key === "ArrowDown" || b.key === "j" || b.key === "J" ? (b.preventDefault(), we()) : b.key === "ArrowUp" || b.key === "k" || b.key === "K" ? (b.preventDefault(), _e()) : b.key === " " ? (b.preventDefault(), Te((ie) => !ie)) : b.key === "m" || b.key === "M" ? (b.preventDefault(), j((ie) => !ie)) : b.key === "e" || b.key === "E" ? (b.preventDefault(), Pe(ue === "guided" ? "freeform" : "guided", "keyboard")) : b.key === "r" || b.key === "R" ? (b.preventDefault(), $e()) : b.key === "p" || b.key === "P" ? (b.preventDefault(), R((ie) => !ie)) : b.key === "Escape" && (j(!1), N(!1), R(!1)));
     },
-    [we, ze, Te, Pe, ue, $e]
+    [we, _e, Te, Pe, ue, $e]
   ), Bt = Y(() => {
     var V, G;
     const b = m.current;
@@ -4261,7 +4263,7 @@ function da({
   }, []);
   return Y(() => {
     v("dark");
-  }, [_e]), /* @__PURE__ */ r(
+  }, [ze]), /* @__PURE__ */ r(
     "div",
     {
       ref: m,
@@ -4325,7 +4327,7 @@ function da({
                       "button",
                       {
                         type: "button",
-                        onClick: () => _(!0),
+                        onClick: () => z(!0),
                         className: "inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
                         children: [
                           /* @__PURE__ */ r("span", { children: M(k.hero.ctaLabel, L) || "Begin Exhibition" }),
@@ -4370,7 +4372,7 @@ function da({
                 onChangeLang: de,
                 onToggleReadingSettings: () => Ke((b) => !b),
                 onOpenCite: () => Ge(!0),
-                onPrev: ze,
+                onPrev: _e,
                 onNext: we,
                 onTogglePlay: () => Te((b) => !b),
                 onToggleMode: () => ue === "freeform" ? $e() : Pe("freeform", "toolbar"),
@@ -4503,12 +4505,12 @@ function da({
                   story: k,
                   beat: { id: "story-chrono", title: k.title, viewer: "chrono", src: "", data: null },
                   viewState: {},
-                  theme: _e,
+                  theme: ze,
                   onInteraction: Qe,
                   onManifestHotspots: Ye
                 }
               ) }) : /* @__PURE__ */ u(Ee, { children: [
-                _t && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-[#faf8f5]/85 dark:bg-[#111113]/85 backdrop-blur-sm text-sm font-medium", children: "Loading story manifest…" }),
+                zt && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center bg-[#faf8f5]/85 dark:bg-[#111113]/85 backdrop-blur-sm text-sm font-medium", children: "Loading story manifest…" }),
                 Je && /* @__PURE__ */ r("div", { className: "absolute inset-0 z-30 flex items-center justify-center p-6 bg-[#faf8f5]/95 dark:bg-[#111113]/95", children: /* @__PURE__ */ u("div", { className: "max-w-md rounded border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-5 text-rose-800 dark:text-rose-200 text-sm", children: [
                   /* @__PURE__ */ r("p", { className: "font-semibold", children: "Unable to load story" }),
                   /* @__PURE__ */ r("p", { className: "mt-1 text-xs opacity-90", children: Je })
@@ -4538,7 +4540,7 @@ function da({
                       story: k,
                       beat: P,
                       viewState: Dt,
-                      theme: _e,
+                      theme: ze,
                       mode: ue,
                       layout: X === "folio" && q ? "minimal" : X,
                       activeLang: L,
@@ -4863,7 +4865,7 @@ export {
   wa as getLangText,
   Dr as glbAdapter,
   va as hasAdapter,
-  zr as iiifAdapter,
+  _r as iiifAdapter,
   Zr as imageAdapter,
   Rr as linkedArtAdapter,
   ka as listAdapters,

@@ -4,6 +4,8 @@ import {
   normalizeStoryManifest,
   normalizeViewState,
   flattenBeats,
+  getLangText,
+  setLangText,
 } from '../src/schema/storyManifest';
 import { DEMO_STORY } from '../src/utils/demoStory';
 import { STORY_TEMPLATES } from '../site/utils/storyTemplates';
@@ -44,6 +46,15 @@ describe('storyManifest schema', () => {
     const res = validateStoryManifest({ title: 'Empty' });
     expect(res.valid).toBe(false);
     expect(res.errors.length).toBeGreaterThan(0);
+  });
+
+  it('reads and updates multilingual field values with getLangText / setLangText', () => {
+    expect(getLangText('Hello', 'en', 'en')).toBe('Hello');
+    expect(getLangText('Hello', 'fr', 'en')).toBe('');
+    const promoted = setLangText('Hello', 'fr', 'Bonjour', ['en', 'fr']);
+    expect(promoted).toEqual({ en: 'Hello', fr: 'Bonjour' });
+    expect(getLangText(promoted, 'fr', 'en')).toBe('Bonjour');
+    expect(setLangText('Single', 'en', 'Updated', ['en'])).toBe('Updated');
   });
 
   it('normalizes canonical viewState fields', () => {

@@ -141,10 +141,10 @@ function BeatCard({
               key={i}
               className="rounded-md border border-slate-200 bg-slate-50 p-2"
             >
-              <MediaPlayer item={m} fallbackAlt={beat.title} compact />
+              <MediaPlayer item={m} fallbackAlt={titleText} compact />
               {m.caption && (
                 <figcaption className="mt-1.5 text-xs text-slate-600">
-                  {m.caption}
+                  {localize(m.caption, activeLang)}
                 </figcaption>
               )}
             </figure>
@@ -169,7 +169,7 @@ function BeatCard({
             ) : (
               <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-            <span>{beat.audioCue.label || 'Audio cue'}</span>
+            <span>{localize(beat.audioCue.label, activeLang) || 'Audio cue'}</span>
           </button>
 
           {beat.audioCue.transcript && (
@@ -178,7 +178,7 @@ function BeatCard({
                 Audio transcript
               </summary>
               <p className="mt-1.5 text-slate-700 leading-relaxed whitespace-pre-line">
-                {beat.audioCue.transcript}
+                {localize(beat.audioCue.transcript, activeLang)}
               </p>
             </details>
           )}

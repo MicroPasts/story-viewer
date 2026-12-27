@@ -3,11 +3,11 @@ import { renderMarkdown } from '../../utils/markdownRenderer';
 import { MediaPlayer } from '../../utils/mediaEmbed';
 import { localize } from '../../schema/storyManifest';
 
-export function NarrativeStage({ beat }) {
+export function NarrativeStage({ beat, activeLang = 'en' }) {
   const mediaList = Array.isArray(beat.media) ? beat.media : [];
-  const chapterTitle = localize(beat.chapterTitle) || 'Editorial Narrative Panel';
-  const titleText = localize(beat.title);
-  const narrativeText = localize(beat.narrative);
+  const chapterTitle = localize(beat.chapterTitle, activeLang) || 'Editorial Narrative Panel';
+  const titleText = localize(beat.title, activeLang);
+  const narrativeText = localize(beat.narrative, activeLang);
 
   return (
     <div className="w-full h-full overflow-y-auto overscroll-contain story-scroll bg-slate-50 relative flex justify-center">

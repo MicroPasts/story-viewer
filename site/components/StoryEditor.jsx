@@ -18,8 +18,32 @@ import {
   HelpCircle,
   X,
   Image as ImageIcon,
+  Globe,
 } from 'lucide-react';
-import { VIEWER_TYPES, LAYOUT_MODES, ACCENT_THEMES, validateStoryManifest, localize } from '../../src/schema/storyManifest';
+import {
+  VIEWER_TYPES,
+  LAYOUT_MODES,
+  ACCENT_THEMES,
+  validateStoryManifest,
+  localize,
+  getLangText,
+  setLangText,
+} from '../../src/schema/storyManifest';
+
+const LANGUAGE_PRESETS = [
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'Français' },
+  { code: 'es', label: 'Español' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'it', label: 'Italiano' },
+  { code: 'ar', label: 'العربية' },
+  { code: 'cy', label: 'Cymraeg' },
+  { code: 'nl', label: 'Nederlands' },
+  { code: 'pt', label: 'Português' },
+  { code: 'el', label: 'Ελληνικά' },
+  { code: 'ja', label: '日本語' },
+  { code: 'zh', label: '中文' },
+];
 import { StoryViewer } from '../../src/components/StoryViewer';
 import { buildExhibitionHtml } from '../utils/exportExhibitionHtml';
 import { STORY_TEMPLATES } from '../utils/storyTemplates';
@@ -42,6 +66,60 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
   const [splitPreview, setSplitPreview] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [editLang, setEditLang] = useState('en');
+  const [customLangInput, setCustomLangInput] = useState('');
+
+  const languages =
+    Array.isArray(story.languages) && story.languages.length > 0
+      ? story.languages.map((l) => String(l).toLowerCase())
+      : ['en'];
+  const primaryLang = languages[0] || 'en';
+  const activeEditLang = languages.includes(editLang) ? editLang : primaryLang;
+  const isSecondaryLang = activeEditLang !== primaryLang;
+  const langTag = activeEditLang.toUpperCase();
+
+  const addLanguage = (rawCode) => {
+    const code = String(rawCode || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z-]/g, '')
+      .slice(0, 8);
+    if (!code) return;
+    if (!languages.includes(code)) {
+      updateStory((draft) => {
+        const nextLangs =
+          Array.isArray(draft.languages) && draft.languages.length > 0
+            ? [...draft.languages]
+            : ['en'];
+        if (!nextLangs.includes(code)) nextLangs.push(code);
+        draft.languages = nextLangs;
+        return draft;
+      });
+    }
+    setEditLang(code);
+    setCustomLangInput('');
+  };
+
+  const removeLanguage = (code) => {
+    if (code === primaryLang || languages.length <= 1) return;
+    updateStory((draft) => {
+      draft.languages = (draft.languages || ['en']).filter((l) => l !== code);
+      return draft;
+    });
+    if (activeEditLang === code) {
+      setEditLang(primaryLang);
+    }
+  };
+
+  const fieldValue = (val) => getLangText(val, activeEditLang, primaryLang);
+  const fieldPlaceholder = (val, fallback = '') => {
+    if (isSecondaryLang) {
+      const ref = localize(val, primaryLang);
+      if (ref) return `${primaryLang.toUpperCase()}: ${ref.slice(0, 90)}${ref.length > 90 ? '…' : ''}`;
+    }
+    return fallback;
+  };
+  const nextLocalized = (prev, text) => setLangText(prev, activeEditLang, text, languages);
 
   const reorderChapters = (fromIdx, toIdx) => {
     if (fromIdx === null || toIdx === null || fromIdx === toIdx) return;
@@ -267,8 +345,7 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
     updateStory((draft) => {
       if (draft.chapters?.[selectedChapterIdx]) {
         const prev = draft.chapters[selectedChapterIdx].title;
-        draft.chapters[selectedChapterIdx].title =
-          prev && typeof prev === 'object' ? { ...prev, en: title } : title;
+        draft.chapters[selectedChapterIdx].title = nextLocalized(prev, title);
       }
       return draft;
     });
@@ -413,6 +490,105 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
         </div>
       </div>
 
+      {/* Language & Translation Bar */}
+      <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 mr-1">
+            <Globe className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
+            <span>Translations:</span>
+          </span>
+          {languages.map((code) => {
+            const active = code === activeEditLang;
+            const preset = LANGUAGE_PRESETS.find((p) => p.code === code);
+            return (
+              <span
+                key={code}
+                className={`inline-flex items-center rounded-md border transition-colors ${
+                  active
+                    ? 'bg-teal-700 border-teal-700 text-white'
+                    : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setEditLang(code)}
+                  className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide"
+                  title={preset ? `${preset.label} (${code})` : code}
+                >
+                  {code}
+                  {code === primaryLang ? ' · base' : ''}
+                </button>
+                {code !== primaryLang && (
+                  <button
+                    type="button"
+                    onClick={() => removeLanguage(code)}
+                    aria-label={`Remove ${code.toUpperCase()} translation`}
+                    title={`Remove ${code.toUpperCase()}`}
+                    className={`pr-1.5 pl-0.5 py-1 ${
+                      active ? 'text-teal-100 hover:text-white' : 'text-slate-400 hover:text-rose-600'
+                    }`}
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+              </span>
+            );
+          })}
+
+          <select
+            aria-label="Add translation language"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) addLanguage(e.target.value);
+            }}
+            className="px-2 py-1 rounded-md border border-dashed border-teal-500 bg-teal-50/60 text-teal-900 text-[11px] font-medium cursor-pointer"
+          >
+            <option value="">+ Add language…</option>
+            {LANGUAGE_PRESETS.filter((p) => !languages.includes(p.code)).map((p) => (
+              <option key={p.code} value={p.code}>
+                {p.label} ({p.code.toUpperCase()})
+              </option>
+            ))}
+          </select>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              addLanguage(customLangInput);
+            }}
+            className="inline-flex items-center gap-1"
+          >
+            <input
+              type="text"
+              value={customLangInput}
+              onChange={(e) => setCustomLangInput(e.target.value)}
+              placeholder="ISO (e.g. pl)"
+              aria-label="Custom ISO language code"
+              className="w-20 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 font-mono text-[11px]"
+            />
+            {customLangInput.trim() && (
+              <button
+                type="submit"
+                className="px-2 py-1 rounded-md bg-teal-700 text-white text-[11px] font-semibold"
+              >
+                Add
+              </button>
+            )}
+          </form>
+        </div>
+
+        {isSecondaryLang ? (
+          <span className="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] font-medium">
+            Translating into <strong className="font-mono">{langTag}</strong> — empty fields show{' '}
+            <strong className="font-mono">{primaryLang.toUpperCase()}</strong> reference
+          </span>
+        ) : (
+          <span className="text-[11px] text-slate-500">
+            Select or add a language above to translate every text field
+          </span>
+        )}
+      </div>
+
       {showHelp && (
         <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-4 text-xs text-slate-800 space-y-2.5 shrink-0">
           <div className="flex items-center justify-between gap-2">
@@ -551,7 +727,7 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                 } ${dragChapterIdx === idx ? 'opacity-50' : ''}`}
               >
                 <GripVertical className="w-3 h-3 text-slate-400 shrink-0" />
-                <span>{localize(ch.title) || `Chapter ${idx + 1}`}</span>
+                <span>{localize(ch.title, activeEditLang) || `Chapter ${idx + 1}`}</span>
               </button>
             ))}
           </div>
@@ -560,10 +736,10 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
             <div className="flex items-center gap-1.5 pt-1">
               <input
                 type="text"
-                aria-label="Chapter title"
-                value={localize(activeChapter.title)}
+                aria-label={`Chapter title (${langTag})`}
+                value={fieldValue(activeChapter.title)}
                 onChange={(e) => updateChapterTitle(e.target.value)}
-                placeholder="Chapter title for menu…"
+                placeholder={fieldPlaceholder(activeChapter.title, 'Chapter title for menu…')}
                 className="flex-1 px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               />
               {chapters.length > 1 && (
@@ -640,7 +816,7 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                   <span className="font-mono text-[10px] text-teal-800 mr-1.5">
                     {b.viewer}
                   </span>
-                  {localize(b.title)}
+                  {localize(b.title, activeEditLang)}
                 </button>
                 <div className="flex items-center gap-0.5 shrink-0">
                   <button
@@ -694,7 +870,12 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
         } rounded-lg border border-slate-200 bg-white p-5 flex flex-col gap-4 overflow-y-auto story-scroll`}
       >
         {editorPane === 'branding' ? (
-          <StoryBrandingPane story={story} updateStory={updateStory} />
+          <StoryBrandingPane
+            story={story}
+            updateStory={updateStory}
+            editLang={activeEditLang}
+            languages={languages}
+          />
         ) : editorPane === 'events' ? (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
@@ -717,19 +898,28 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
             </div>
 
             <label className="block text-xs max-w-md">
-              <span className="text-[11px] font-medium text-slate-700">
-                Timeline Bar Title (shown at the bottom of the viewer)
+              <span className="text-[11px] font-medium text-slate-700 inline-flex items-center gap-1.5">
+                <span>Timeline Bar Title (shown at the bottom of the viewer)</span>
+                <span className="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10px]">
+                  {langTag}
+                </span>
               </span>
               <input
                 type="text"
-                value={story.timeline?.title || ''}
+                value={fieldValue(story.timeline?.title)}
                 onChange={(e) =>
                   updateStory((d) => ({
                     ...d,
-                    timeline: { ...(d.timeline || { events: [] }), title: e.target.value },
+                    timeline: {
+                      ...(d.timeline || { events: [] }),
+                      title: nextLocalized(d.timeline?.title, e.target.value),
+                    },
                   }))
                 }
-                placeholder="e.g., Provenance Spine, Excavation Chronology, Object History"
+                placeholder={fieldPlaceholder(
+                  story.timeline?.title,
+                  'e.g., Provenance Spine, Excavation Chronology, Object History'
+                )}
                 className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-teal-700"
               />
             </label>
@@ -753,9 +943,13 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                       />
                       <input
                         type="text"
-                        value={evt.title || ''}
-                        onChange={(e) => updateTimelineEvent(idx, { title: e.target.value })}
-                        placeholder="Event title…"
+                        value={fieldValue(evt.title)}
+                        onChange={(e) =>
+                          updateTimelineEvent(idx, {
+                            title: nextLocalized(evt.title, e.target.value),
+                          })
+                        }
+                        placeholder={fieldPlaceholder(evt.title, `Event title (${langTag})…`)}
                         className="sm:col-span-8 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-medium"
                       />
                       <button
@@ -819,7 +1013,7 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                 <p className="text-[10px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400">
                   Editing Beat · {activeBeat.id}
                 </p>
-                <h3 className="text-lg font-semibold">{localize(activeBeat.title)}</h3>
+                <h3 className="text-lg font-semibold">{localize(activeBeat.title, activeEditLang)}</h3>
               </div>
               <button
                 type="button"
@@ -833,16 +1027,19 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <label className="block">
-                <span className="text-[10px] font-mono uppercase text-slate-500">Beat Title</span>
+                <span className="text-[10px] font-mono uppercase text-slate-500 inline-flex items-center gap-1.5">
+                  <span>Beat Title</span>
+                  <span className="px-1 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-[9px]">
+                    {langTag}
+                  </span>
+                </span>
                 <input
                   type="text"
-                  value={localize(activeBeat.title)}
+                  value={fieldValue(activeBeat.title)}
+                  placeholder={fieldPlaceholder(activeBeat.title, 'Beat title…')}
                   onChange={(e) =>
                     updateBeat({
-                      title:
-                        activeBeat.title && typeof activeBeat.title === 'object'
-                          ? { ...activeBeat.title, en: e.target.value }
-                          : e.target.value,
+                      title: nextLocalized(activeBeat.title, e.target.value),
                     })
                   }
                   className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
@@ -893,14 +1090,14 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                   <div className="relative h-40 rounded-md overflow-hidden border border-slate-300 bg-slate-950">
                     <img
                       src={activeBeat.src}
-                      alt={activeBeat.caption || localize(activeBeat.title)}
+                      alt={localize(activeBeat.caption, activeEditLang) || localize(activeBeat.title, activeEditLang)}
                       className={`w-full h-full ${
                         activeBeat.viewState?.imageFit === 'contain' ? 'object-contain' : 'object-cover'
                       }`}
                     />
-                    {(activeBeat.viewState?.overlayTitle ||
-                      activeBeat.caption ||
-                      activeBeat.viewState?.overlayCredit) && (
+                    {(localize(activeBeat.viewState?.overlayTitle, activeEditLang) ||
+                      localize(activeBeat.caption, activeEditLang) ||
+                      localize(activeBeat.viewState?.overlayCredit, activeEditLang)) && (
                       <div
                         className={`absolute bottom-2 right-2 max-w-[75%] rounded-md px-2.5 py-1.5 text-[11px] shadow-lg ${
                           activeBeat.viewState?.captionTheme === 'light'
@@ -908,15 +1105,19 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                             : 'bg-slate-950/88 text-white border border-white/20'
                         }`}
                       >
-                        {activeBeat.viewState?.overlayTitle && (
-                          <div className="font-semibold truncate">{activeBeat.viewState.overlayTitle}</div>
+                        {localize(activeBeat.viewState?.overlayTitle, activeEditLang) && (
+                          <div className="font-semibold truncate">
+                            {localize(activeBeat.viewState.overlayTitle, activeEditLang)}
+                          </div>
                         )}
-                        {activeBeat.caption && (
-                          <div className="line-clamp-2 opacity-90">{activeBeat.caption}</div>
+                        {localize(activeBeat.caption, activeEditLang) && (
+                          <div className="line-clamp-2 opacity-90">
+                            {localize(activeBeat.caption, activeEditLang)}
+                          </div>
                         )}
-                        {activeBeat.viewState?.overlayCredit && (
+                        {localize(activeBeat.viewState?.overlayCredit, activeEditLang) && (
                           <div className="text-[10px] font-mono opacity-75 mt-0.5 truncate">
-                            {activeBeat.viewState.overlayCredit}
+                            {localize(activeBeat.viewState.overlayCredit, activeEditLang)}
                           </div>
                         )}
                       </div>
@@ -926,48 +1127,80 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <label className="block">
-                    <span className="text-[10px] font-mono uppercase text-slate-600">
-                      Overlay Heading (optional)
+                    <span className="text-[10px] font-mono uppercase text-slate-600 inline-flex items-center gap-1.5">
+                      <span>Overlay Heading (optional)</span>
+                      <span className="px-1 py-0.5 rounded bg-white border border-sky-200 text-sky-800 text-[9px]">
+                        {langTag}
+                      </span>
                     </span>
                     <input
                       type="text"
-                      value={activeBeat.viewState?.overlayTitle || ''}
+                      value={fieldValue(activeBeat.viewState?.overlayTitle)}
                       onChange={(e) =>
                         updateBeat({
-                          viewState: { ...(activeBeat.viewState || {}), overlayTitle: e.target.value },
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            overlayTitle: nextLocalized(
+                              activeBeat.viewState?.overlayTitle,
+                              e.target.value
+                            ),
+                          },
                         })
                       }
-                      placeholder="e.g. Temple Courtyard at Dawn"
+                      placeholder={fieldPlaceholder(
+                        activeBeat.viewState?.overlayTitle,
+                        'e.g. Temple Courtyard at Dawn'
+                      )}
                       className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10px] font-mono uppercase text-slate-600">
-                      Photo Credit / Attribution
+                    <span className="text-[10px] font-mono uppercase text-slate-600 inline-flex items-center gap-1.5">
+                      <span>Photo Credit / Attribution</span>
+                      <span className="px-1 py-0.5 rounded bg-white border border-sky-200 text-sky-800 text-[9px]">
+                        {langTag}
+                      </span>
                     </span>
                     <input
                       type="text"
-                      value={activeBeat.viewState?.overlayCredit || ''}
+                      value={fieldValue(activeBeat.viewState?.overlayCredit)}
                       onChange={(e) =>
                         updateBeat({
-                          viewState: { ...(activeBeat.viewState || {}), overlayCredit: e.target.value },
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            overlayCredit: nextLocalized(
+                              activeBeat.viewState?.overlayCredit,
+                              e.target.value
+                            ),
+                          },
                         })
                       }
-                      placeholder="e.g. © Trustees of the British Museum"
+                      placeholder={fieldPlaceholder(
+                        activeBeat.viewState?.overlayCredit,
+                        'e.g. © Trustees of the British Museum'
+                      )}
                       className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
                     />
                   </label>
                 </div>
 
                 <label className="block">
-                  <span className="text-[10px] font-mono uppercase text-slate-600">
-                    Overlaid Caption
+                  <span className="text-[10px] font-mono uppercase text-slate-600 inline-flex items-center gap-1.5">
+                    <span>Overlaid Caption</span>
+                    <span className="px-1 py-0.5 rounded bg-white border border-sky-200 text-sky-800 text-[9px]">
+                      {langTag}
+                    </span>
                   </span>
                   <textarea
                     rows={2}
-                    value={typeof activeBeat.caption === 'string' ? activeBeat.caption : localize(activeBeat.caption)}
-                    onChange={(e) => updateBeat({ caption: e.target.value })}
-                    placeholder="Caption overlaid on top of the image…"
+                    value={fieldValue(activeBeat.caption)}
+                    onChange={(e) =>
+                      updateBeat({ caption: nextLocalized(activeBeat.caption, e.target.value) })
+                    }
+                    placeholder={fieldPlaceholder(
+                      activeBeat.caption,
+                      'Caption overlaid on top of the image…'
+                    )}
                     className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs"
                   />
                 </label>
@@ -1162,8 +1395,11 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
             {/* Markdown Narrative Editor with quick-insert buttons */}
             <div className="space-y-1.5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[10px] font-mono uppercase text-slate-500">
-                  Markdown Narrative (supports headings, quotes, lists, ![alt](imageUrl))
+                <span className="text-[10px] font-mono uppercase text-slate-500 inline-flex items-center gap-1.5">
+                  <span>Markdown Narrative (headings, quotes, lists, [[term|def]])</span>
+                  <span className="px-1 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-[9px]">
+                    {langTag}
+                  </span>
                 </span>
                 <div className="flex items-center gap-1 text-[10px] font-mono">
                   {[
@@ -1177,12 +1413,9 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                       key={btn.label}
                       type="button"
                       onClick={() => {
-                        const nextNarr = `${localize(activeBeat.narrative)}${btn.snippet}`;
+                        const nextNarr = `${fieldValue(activeBeat.narrative)}${btn.snippet}`;
                         updateBeat({
-                          narrative:
-                            activeBeat.narrative && typeof activeBeat.narrative === 'object'
-                              ? { ...activeBeat.narrative, en: nextNarr }
-                              : nextNarr,
+                          narrative: nextLocalized(activeBeat.narrative, nextNarr),
                         });
                       }}
                       className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -1194,13 +1427,11 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               </div>
               <textarea
                 rows={5}
-                value={localize(activeBeat.narrative)}
+                value={fieldValue(activeBeat.narrative)}
+                placeholder={fieldPlaceholder(activeBeat.narrative, 'Write Markdown narrative…')}
                 onChange={(e) =>
                   updateBeat({
-                    narrative:
-                      activeBeat.narrative && typeof activeBeat.narrative === 'object'
-                        ? { ...activeBeat.narrative, en: e.target.value }
-                        : e.target.value,
+                    narrative: nextLocalized(activeBeat.narrative, e.target.value),
                   })
                 }
                 className="w-full p-2.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs"
@@ -1226,13 +1457,17 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
-                  value={activeBeat.audioCue?.label || ''}
+                  value={fieldValue(activeBeat.audioCue?.label)}
                   onChange={(e) => {
-                    const label = e.target.value;
+                    const label = nextLocalized(activeBeat.audioCue?.label, e.target.value);
                     const src = activeBeat.audioCue?.src || '';
-                    updateBeat({ audioCue: label || src ? { label, src } : null });
+                    const transcript = activeBeat.audioCue?.transcript || '';
+                    updateBeat({ audioCue: { label, src, transcript } });
                   }}
-                  placeholder="Label (e.g. Curator note 0:42)…"
+                  placeholder={fieldPlaceholder(
+                    activeBeat.audioCue?.label,
+                    `Audio label (${langTag})…`
+                  )}
                   className="px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                 />
                 <input
@@ -1252,16 +1487,19 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               </div>
               <textarea
                 rows={2}
-                value={activeBeat.audioCue?.transcript || ''}
+                value={fieldValue(activeBeat.audioCue?.transcript)}
                 onChange={(e) => {
-                  const transcript = e.target.value;
+                  const transcript = nextLocalized(activeBeat.audioCue?.transcript, e.target.value);
                   const label = activeBeat.audioCue?.label || '';
                   const src = activeBeat.audioCue?.src || '';
                   updateBeat({
-                    audioCue: label || src || transcript ? { label, src, transcript } : null,
+                    audioCue: { label, src, transcript },
                   });
                 }}
-                placeholder="Optional WCAG audio transcript…"
+                placeholder={fieldPlaceholder(
+                  activeBeat.audioCue?.transcript,
+                  `Optional WCAG audio transcript (${langTag})…`
+                )}
                 className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-xs"
               />
             </div>
@@ -1304,9 +1542,11 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
                   />
                   <input
                     type="text"
-                    value={m.caption || ''}
-                    onChange={(e) => updateMedia(mIdx, { caption: e.target.value })}
-                    placeholder="Caption…"
+                    value={fieldValue(m.caption)}
+                    onChange={(e) =>
+                      updateMedia(mIdx, { caption: nextLocalized(m.caption, e.target.value) })
+                    }
+                    placeholder={fieldPlaceholder(m.caption, `Caption (${langTag})…`)}
                     className="sm:col-span-4 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
                   />
                   <button
@@ -1324,8 +1564,11 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
             {/* Look Closer Curatorial Prompt */}
             <div className="pt-3 border-t border-slate-200 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase text-amber-800 font-semibold">
-                  Look Closer Prompt (Education / Reveal Answer)
+                <span className="text-[10px] font-mono uppercase text-amber-800 font-semibold inline-flex items-center gap-1.5">
+                  <span>Look Closer Prompt (Education / Reveal Answer)</span>
+                  <span className="px-1 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-900 text-[9px]">
+                    {langTag}
+                  </span>
                 </span>
                 {activeBeat.prompt?.question && (
                   <button
@@ -1339,32 +1582,36 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               </div>
               <input
                 type="text"
-                value={
-                  typeof activeBeat.prompt?.question === 'string'
-                    ? activeBeat.prompt.question
-                    : activeBeat.prompt?.question?.en || ''
-                }
+                value={fieldValue(activeBeat.prompt?.question)}
                 onChange={(e) =>
                   updateBeat({
-                    prompt: { ...(activeBeat.prompt || {}), question: e.target.value },
+                    prompt: {
+                      ...(activeBeat.prompt || {}),
+                      question: nextLocalized(activeBeat.prompt?.question, e.target.value),
+                    },
                   })
                 }
-                placeholder="Prompt question (e.g., Why did scribes leave wide margins?)"
+                placeholder={fieldPlaceholder(
+                  activeBeat.prompt?.question,
+                  `Prompt question (${langTag})…`
+                )}
                 className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50"
               />
               <textarea
                 rows={2}
-                value={
-                  typeof activeBeat.prompt?.answer === 'string'
-                    ? activeBeat.prompt.answer
-                    : activeBeat.prompt?.answer?.en || ''
-                }
+                value={fieldValue(activeBeat.prompt?.answer)}
                 onChange={(e) =>
                   updateBeat({
-                    prompt: { ...(activeBeat.prompt || {}), answer: e.target.value },
+                    prompt: {
+                      ...(activeBeat.prompt || {}),
+                      answer: nextLocalized(activeBeat.prompt?.answer, e.target.value),
+                    },
                   })
                 }
-                placeholder="Revealable curator answer…"
+                placeholder={fieldPlaceholder(
+                  activeBeat.prompt?.answer,
+                  `Revealable curator answer (${langTag})…`
+                )}
                 className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50"
               />
               <RegionBoxPicker

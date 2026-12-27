@@ -10,16 +10,17 @@ const POSITION_CLASSES = {
   center: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center',
 };
 
-export function ImageStage({ beat, viewState = {} }) {
+export function ImageStage({ beat, viewState = {}, activeLang = 'en' }) {
   const imgSrc = beat.src || beat.coverImage || beat.media?.[0]?.src || '';
   const altText =
-    localize(viewState.alt) ||
-    localize(beat.caption) ||
-    localize(beat.title) ||
+    localize(viewState.alt, activeLang) ||
+    localize(beat.caption, activeLang) ||
+    localize(beat.title, activeLang) ||
     'Exhibition image';
-  const overlayTitle = localize(viewState.overlayTitle) || '';
-  const captionText = localize(beat.caption) || localize(viewState.overlayCaption) || '';
-  const creditText = localize(viewState.overlayCredit) || '';
+  const overlayTitle = localize(viewState.overlayTitle, activeLang) || '';
+  const captionText =
+    localize(beat.caption, activeLang) || localize(viewState.overlayCaption, activeLang) || '';
+  const creditText = localize(viewState.overlayCredit, activeLang) || '';
   const imageFit = viewState.imageFit === 'contain' ? 'object-contain' : 'object-cover';
   const positionKey = POSITION_CLASSES[viewState.captionPosition]
     ? viewState.captionPosition

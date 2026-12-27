@@ -303,7 +303,7 @@ export function StoryViewer({
                 </div>
               )}
               <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-mono uppercase tracking-widest">
-                {story.hero.badge || story.institution || 'Digital Exhibition'}
+                {localize(story.hero.badge, activeLang) || story.institution || 'Digital Exhibition'}
               </span>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
                 {localize(story.title, activeLang)}
@@ -323,7 +323,7 @@ export function StoryViewer({
                   onClick={() => setHeroDismissed(true)}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
                 >
-                  <span>{story.hero.ctaLabel || 'Begin Exhibition'}</span>
+                  <span>{localize(story.hero.ctaLabel, activeLang) || 'Begin Exhibition'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
           </div>
@@ -552,6 +552,7 @@ export function StoryViewer({
                 theme={resolvedTheme}
                 mode={mode}
                 layout={resolvedLayout === 'folio' && folioCollapsed ? 'minimal' : resolvedLayout}
+                activeLang={activeLang}
                 onInteraction={handleStageInteraction}
                 onManifestHotspots={handleManifestHotspots}
               />
@@ -682,6 +683,7 @@ export function StoryViewer({
             timeline={story?.timeline}
             beats={beats}
             activeBeat={activeBeat}
+            activeLang={activeLang}
             onSelectBeat={handleSelectBeat}
           />
         )}

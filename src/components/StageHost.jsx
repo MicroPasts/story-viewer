@@ -39,6 +39,7 @@ export function StageHost({
   theme,
   mode,
   layout,
+  activeLang = 'en',
   onInteraction,
   onManifestHotspots,
 }) {
@@ -69,6 +70,7 @@ export function StageHost({
           viewState,
           theme,
           mode,
+          activeLang,
           onInteraction,
           onManifestHotspots,
         })

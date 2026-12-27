@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Clock, ChevronUp, ChevronDown } from 'lucide-react';
+import { localize } from '../schema/storyManifest';
 
-export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
+export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', onSelectBeat }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const events = timeline?.events;
@@ -38,7 +39,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
             <span className="font-mono text-[11px] font-semibold text-teal-800 shrink-0">
               {activeEvent?.date}
             </span>
-            <span className="truncate font-medium">{activeEvent?.title}</span>
+            <span className="truncate font-medium">{localize(activeEvent?.title, activeLang)}</span>
           </span>
           <span className="flex items-center gap-1 text-[11px] font-mono text-slate-600 shrink-0">
             <span>{events.length}</span>
@@ -71,7 +72,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
                       : 'border-transparent text-slate-500 cursor-default'
                   }`}
                 >
-                  <span className="truncate font-medium">{evt.title}</span>
+                  <span className="truncate font-medium">{localize(evt.title, activeLang)}</span>
                   <span className="text-[11px] font-mono font-semibold text-teal-800 shrink-0">
                     {evt.date}
                   </span>
@@ -88,7 +89,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
           <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-700 shrink-0">
             <Clock className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
             <span>
-              {timeline.title || 'Provenance'} ({events.length})
+              {localize(timeline.title, activeLang) || 'Provenance'} ({events.length})
             </span>
           </div>
 
@@ -107,8 +108,8 @@ export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
                 onClick={() => handleEventClick(evt.id)}
                 title={
                   hasBeat
-                    ? `${evt.date} — ${evt.title} (${evt.place || evt.actor || ''}) — Click to jump`
-                    : `${evt.date} — ${evt.title} (${evt.place || evt.actor || ''})`
+                    ? `${evt.date} — ${localize(evt.title, activeLang)} (${evt.place || evt.actor || ''}) — Click to jump`
+                    : `${evt.date} — ${localize(evt.title, activeLang)} (${evt.place || evt.actor || ''})`
                 }
                 className={`shrink-0 px-2.5 py-1 rounded-md border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 ${
                   isActive
@@ -121,7 +122,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, onSelectBeat }) {
                 <span className="text-[11px] font-mono font-semibold mr-1.5 text-teal-800">
                   {evt.date}
                 </span>
-                <span className="text-xs font-medium">{evt.title}</span>
+                <span className="text-xs font-medium">{localize(evt.title, activeLang)}</span>
               </button>
             );
           })}

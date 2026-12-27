@@ -1,6 +1,6 @@
 import React from 'react';
 import { Plus, Trash2, Image as ImageIcon, Headphones, Palette, Building2 } from 'lucide-react';
-import { LAYOUT_MODES } from '../../src/schema/storyManifest';
+import { LAYOUT_MODES, getLangText, setLangText, localize } from '../../src/schema/storyManifest';
 
 const THEME_SWATCHES = [
   { id: 'teal', label: 'Museum Teal', swatch: 'bg-teal-700' },
@@ -18,10 +18,24 @@ const FONT_OPTIONS = [
   { id: 'accessible', label: 'Atkinson Hyperlegible', note: 'High-Legibility WCAG', family: "'Atkinson Hyperlegible', 'Verdana', sans-serif" },
 ];
 
-export function StoryBrandingPane({ story, updateStory }) {
-  const titleVal = typeof story.title === 'string' ? story.title : story.title?.en || '';
-  const subtitleVal =
-    typeof story.subtitle === 'string' ? story.subtitle : story.subtitle?.en || '';
+export function StoryBrandingPane({
+  story,
+  updateStory,
+  editLang = 'en',
+  languages = ['en'],
+}) {
+  const primaryLang = languages[0] || 'en';
+  const isSecondary = editLang !== primaryLang;
+  const langTag = editLang.toUpperCase();
+
+  const titleVal = getLangText(story.title, editLang, primaryLang);
+  const titleHint = isSecondary ? localize(story.title, primaryLang) : '';
+  const subtitleVal = getLangText(story.subtitle, editLang, primaryLang);
+  const subtitleHint = isSecondary ? localize(story.subtitle, primaryLang) : '';
+  const badgeVal = getLangText(story.hero?.badge, editLang, primaryLang);
+  const badgeHint = isSecondary ? localize(story.hero?.badge, primaryLang) : 'Digital Exhibition';
+  const ctaVal = getLangText(story.hero?.ctaLabel, editLang, primaryLang);
+  const ctaHint = isSecondary ? localize(story.hero?.ctaLabel, primaryLang) : 'Begin Exhibition';
 
   return (
     <div className="space-y-6 max-w-3xl">
@@ -36,20 +50,42 @@ export function StoryBrandingPane({ story, updateStory }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <label className="block sm:col-span-2">
-            <span className="text-[11px] font-medium text-slate-700">Exhibition Title</span>
+            <span className="text-[11px] font-medium text-slate-700 inline-flex items-center gap-1.5">
+              <span>Exhibition Title</span>
+              <span className="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10px]">
+                {langTag}
+              </span>
+            </span>
             <input
               type="text"
               value={titleVal}
-              onChange={(e) => updateStory((d) => ({ ...d, title: e.target.value }))}
+              placeholder={titleHint ? `${primaryLang.toUpperCase()}: ${titleHint}` : ''}
+              onChange={(e) =>
+                updateStory((d) => ({
+                  ...d,
+                  title: setLangText(d.title, editLang, e.target.value, languages),
+                }))
+              }
               className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-700"
             />
           </label>
           <label className="block sm:col-span-2">
-            <span className="text-[11px] font-medium text-slate-700">Subtitle / Standfirst</span>
+            <span className="text-[11px] font-medium text-slate-700 inline-flex items-center gap-1.5">
+              <span>Subtitle / Standfirst</span>
+              <span className="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10px]">
+                {langTag}
+              </span>
+            </span>
             <textarea
               rows={2}
               value={subtitleVal}
-              onChange={(e) => updateStory((d) => ({ ...d, subtitle: e.target.value }))}
+              placeholder={subtitleHint ? `${primaryLang.toUpperCase()}: ${subtitleHint}` : ''}
+              onChange={(e) =>
+                updateStory((d) => ({
+                  ...d,
+                  subtitle: setLangText(d.subtitle, editLang, e.target.value, languages),
+                }))
+              }
               className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-teal-700"
             />
           </label>
@@ -227,32 +263,48 @@ export function StoryBrandingPane({ story, updateStory }) {
             </div>
           )}
           <label className="block">
-            <span className="text-[11px] font-medium text-slate-700">Splash Eyebrow Badge</span>
+            <span className="text-[11px] font-medium text-slate-700 inline-flex items-center gap-1.5">
+              <span>Splash Eyebrow Badge</span>
+              <span className="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10px]">
+                {langTag}
+              </span>
+            </span>
             <input
               type="text"
-              value={story.hero?.badge || ''}
+              value={badgeVal}
               onChange={(e) =>
                 updateStory((d) => ({
                   ...d,
-                  hero: { ...(d.hero || {}), badge: e.target.value },
+                  hero: {
+                    ...(d.hero || {}),
+                    badge: setLangText(d.hero?.badge, editLang, e.target.value, languages),
+                  },
                 }))
               }
-              placeholder="Digital Exhibition"
+              placeholder={badgeHint}
               className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-700"
             />
           </label>
           <label className="block">
-            <span className="text-[11px] font-medium text-slate-700">Start Button Label</span>
+            <span className="text-[11px] font-medium text-slate-700 inline-flex items-center gap-1.5">
+              <span>Start Button Label</span>
+              <span className="px-1.5 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10px]">
+                {langTag}
+              </span>
+            </span>
             <input
               type="text"
-              value={story.hero?.ctaLabel || ''}
+              value={ctaVal}
               onChange={(e) =>
                 updateStory((d) => ({
                   ...d,
-                  hero: { ...(d.hero || {}), ctaLabel: e.target.value },
+                  hero: {
+                    ...(d.hero || {}),
+                    ctaLabel: setLangText(d.hero?.ctaLabel, editLang, e.target.value, languages),
+                  },
                 }))
               }
-              placeholder="Begin Exhibition"
+              placeholder={ctaHint}
               className="mt-1 w-full px-3 py-2 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-700"
             />
           </label>

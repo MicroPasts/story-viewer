@@ -28,6 +28,40 @@ export function localize(value, lang = 'en') {
 }
 
 /**
+ * Read the exact translation string for `lang` without falling back to another language.
+ * Used by authoring UIs so untranslated fields show as empty instead of overwriting the primary language.
+ */
+export function getLangText(value, lang = 'en', primaryLang = 'en') {
+  if (typeof value === 'string') {
+    return lang === primaryLang ? value : '';
+  }
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return typeof value[lang] === 'string' ? value[lang] : '';
+  }
+  return '';
+}
+
+/**
+ * Update a plain string or localized map for `lang`, promoting strings to `{ [primaryLang]: prev, [lang]: next }`
+ * whenever multiple languages exist or editing a non-primary language.
+ */
+export function setLangText(prev, lang = 'en', nextText = '', languages = ['en']) {
+  const primaryLang = (Array.isArray(languages) && languages[0]) || 'en';
+  const multi = (Array.isArray(languages) && languages.length > 1) || lang !== primaryLang;
+  if (!multi && (typeof prev !== 'object' || prev === null)) {
+    return nextText;
+  }
+  const base =
+    prev && typeof prev === 'object' && !Array.isArray(prev)
+      ? { ...prev }
+      : typeof prev === 'string' && prev
+      ? { [primaryLang]: prev }
+      : {};
+  base[lang] = nextText;
+  return base;
+}
+
+/**
  * Normalize a beat viewState into the canonical serialisable shape.
  * Unknown custom properties are preserved so third-party adapters can extend it.
  */
@@ -207,8 +241,8 @@ export function normalizeStoryManifest(raw) {
               .map((m) => ({
                 type: ['image', 'video', 'audio'].includes(m.type) ? m.type : 'image',
                 src: String(m.src),
-                caption: m.caption ? String(m.caption) : '',
-                alt: m.alt ? String(m.alt) : '',
+                caption: m.caption || '',
+                alt: m.alt || '',
               }))
           : [],
         audioCue: beat.audioCue && typeof beat.audioCue === 'object' ? beat.audioCue : null,

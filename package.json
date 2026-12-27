@@ -104,6 +104,11 @@
     "lucide-react": "^0.468.0"
   },
   "devDependencies": {
+    "@micropasts/chrono-manifest": "^1.0.4",
+    "@micropasts/glb-model-viewer": "^1.0.36",
+    "@micropasts/iiif-viewer": "^1.0.29",
+    "@micropasts/linked-art-viewer": "^1.0.10",
+    "@micropasts/provenance-timeline": "^1.0.4",
     "@micropasts/splat-viewer": "^0.1.2",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",

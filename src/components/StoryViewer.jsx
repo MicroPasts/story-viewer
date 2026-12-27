@@ -317,16 +317,38 @@ export function StoryViewer({
                 {beats.length} Plates · ~{Math.max(2, Math.ceil(beats.length * 0.8))} min read
                 {story.author ? ` · ${story.author}` : ''}
           </div>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setHeroDismissed(true)}
+                  onClick={() => {
+                    setHeroDismissed(true);
+                    handleSelectBeat(0);
+                    requestAnimationFrame(() => {
+                      railRef.current?.scrollTo?.({ top: 0, behavior: 'auto' });
+                    });
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
                 >
                   <span>{localize(story.hero.ctaLabel, activeLang) || 'Begin Exhibition'}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
-          </div>
+                {activeBeatIndex > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroDismissed(true);
+                      if (activeBeat?.id) {
+                        requestAnimationFrame(() => scrollToBeat(activeBeat.id));
+                      }
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium backdrop-blur-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+                  >
+                    <span>
+                      Resume Plate {String(activeBeatIndex + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}

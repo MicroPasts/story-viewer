@@ -351,6 +351,19 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
         }, 400);
       },
     });
+    if (viewer.wrapper) {
+      viewer.wrapper.style.height = '100%';
+      viewer.wrapper.style.width = '100%';
+      const rootEl = viewer.wrapper.querySelector?.('[data-el="viewer-root"]');
+      if (rootEl) {
+        rootEl.style.height = '100%';
+        rootEl.style.minHeight = '0';
+        rootEl.classList.remove('rounded-xl', 'border', 'shadow-lg');
+      }
+      requestAnimationFrame(() => {
+        if (!cancelled) viewer.handleViewportResize?.();
+      });
+    }
     viewer.osdController?.setAnnotationsVisible?.(false);
     viewerRef.current = viewer;
 

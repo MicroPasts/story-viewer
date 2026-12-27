@@ -55,11 +55,11 @@
   "author": "MicroPasts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/micropasts/story-viewer.git"
+    "url": "https://github.com/MicroPasts/story-viewer.git"
   },
   "homepage": "https://micropasts.github.io/story-viewer/",
   "bugs": {
-    "url": "https://github.com/micropasts/story-viewer/issues"
+    "url": "https://github.com/MicroPasts/story-viewer/issues"
   },
   "peerDependencies": {
     "@micropasts/chrono-manifest": "*",

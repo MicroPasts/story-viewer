@@ -81,25 +81,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22 (GitHub Packages)
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@micropasts'
 
-      - name: Install dependencies
+      - name: Install dependencies from npmjs.org
         run: npm install
 
       - name: Build library bundles
         run: npm run build
+
+      - name: Configure GitHub Packages auth
+        run: |
+          echo "@micropasts:registry=https://npm.pkg.github.com" >> .npmrc
+          echo "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" >> .npmrc
 
       - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            npm publish --dry-run
+            npm publish --registry=https://npm.pkg.github.com --dry-run
           else
-            npm publish
+            npm publish --registry=https://npm.pkg.github.com
           fi

@@ -1,6 +1,6 @@
 {
   "name": "@micropasts/story-viewer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shadow DOM museum scrollytelling and narrative orchestrator web component and React library for @micropasts/* viewers",
   "license": "MIT",
   "publishConfig": {

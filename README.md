@@ -1,6 +1,6 @@
 # Story Viewer (`@micropasts/story-viewer`)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](./LICENSE) [![Shadow DOM](https://img.shields.io/badge/Web%20Component-Shadow%20DOM-0f766e.svg)](#quick-start) [![React](https://img.shields.io/badge/React-18%2B-4f46e5.svg)](#react-jsx-component)
+[![CI](https://github.com/micropasts/story-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/micropasts/story-viewer/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](./LICENSE) [![Shadow DOM](https://img.shields.io/badge/Web%20Component-Shadow%20DOM-0f766e.svg)](#quick-start) [![React](https://img.shields.io/badge/React-18%2B-4f46e5.svg)](#react-jsx-component)
 
 A modular, zero-backend, open-source **museum scrollytelling and narrative orchestrator** web component (`<micropasts-story-viewer>`) and React library. Designed for museums, archives, libraries, and digital heritage exhibitions to weave deep-zoom **IIIF** manuscripts, **3D** models (`.glb`/`.gltf` and Sketchfab), **Linked Art** semantic graphs, **Provenance** timelines, **ChronoMap** geographic views, **Before/After** comparisons, **DICOM**, **RTI**, and rich editorial essays into a single guided and freeform experience.
 

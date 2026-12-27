@@ -9,11 +9,11 @@ export const DEMO_STORY = {
     "fr": "Royauté, rituel et pierre : l’Égypte ancienne au British Museum"
   },
   "subtitle": {
-    "en": "A 2,250-year journey through Room 4 of the British Museum—from the Old Kingdom tomb of Ptahshepses and Nubian royal guardians to Saite funerary magic and the Rosetta Stone",
+    "en": "A 2,250-year journey through Room 4 of the British Museum - from the Old Kingdom tomb of Ptahshepses and Nubian royal guardians to Saite funerary magic and the Rosetta Stone",
     "fr": "Un voyage de 2 250 ans à travers la salle 4 du British Museum, de l’Ancien Empire à la pierre de Rosette"
   },
-  "author": "Department of Egypt and Sudan",
-  "institution": "The British Museum",
+  "author": "Daniel Pett",
+  "institution": "MicroPasts",
   "license": "CC-BY-NC-SA",
   "theme": "light",
   "layout": "folio",
@@ -517,16 +517,16 @@ export const DEMO_STORY = {
             "fr": "La pierre de Rosette en trois dimensions (EA24)"
           },
           "narrative": {
-            "en": "Most photographs flatten the **Rosetta Stone (EA24)** into a two-dimensional page of text—but rotating it in **3D** immediately reveals its physical reality as a broken, 760-kilogram **granodiorite** [[stela|An upright stone slab carved with commemorative or official inscriptions.]].\n\nSpin the model around to examine its **roughly dressed reverse** (intended to stand against a temple wall), its **thick broken sides**, and the **painted nineteenth-century accession inscriptions** along the edges recording its capture in 1801 and presentation by King George III in 1802. Next, we step directly into the high-resolution epigraphy on its front face.",
+            "en": "Most photographs flatten the **Rosetta Stone (EA24)** into a two-dimensional page of text—but rotating it in **3D** immediately reveals its physical reality as a broken, 760-kilogram **granodiorite** [[stela|An upright stone slab carved with commemorative or official inscriptions.]].\n\nSpin the model around to examine its **roughly dressed reverse** (intended to stand against a temple wall), its **thick broken sides**, and the **painted nineteenth-century accession inscriptions** along the edges recording its capture in 1801 and presentation by King George III in 1802. Next, we step directly into the high-resolution epigraphy on its front face.\n\nThis 3d model was made in July 2017 in an hour, photographed in the case before opening time.",
             "fr": "En observant la **pierre de Rosette (EA24)** en 3D, on découvre sa masse de 760 kg de granodiorite, son revers brut et les fractures qui la réduisirent à un fragment de stèle."
           },
           "viewer": "glb",
-          "src": "https://sketchfab.com/3d-models/the-rosetta-stone-1e03509704a3490e99a173e53b93e282",
+          "src": "https://museologi.st/glb/british-museum/egypt/the_rosetta_stone.glb",
           "date": "196 BCE",
           "location": {
-            "place": "Memphis, Egypt",
-            "lat": 29.8447,
-            "lng": 31.2508
+            "place": "Rosetta,  Lake",
+            "lat": 31.4014,
+            "lng": 30.4184
           },
           "citations": [
             {

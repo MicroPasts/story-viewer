@@ -9,12 +9,46 @@ export const VIEWER_TYPES = [
   'narrative',
   'compare',
   'image',
+  'splat',
 ];
 export const LAYOUT_MODES = ['folio', 'split-left', 'split-right', 'overlay', 'minimal'];
 export const THEME_MODES = ['light', 'dark', 'auto'];
 export const ACCENT_THEMES = ['teal', 'indigo', 'amber', 'emerald', 'rose'];
 export const FONT_PRESETS = ['inter', 'editorial', 'humanist', 'geometric', 'accessible'];
 export const STORY_MODES = ['guided', 'freeform'];
+export const THEME_VAR_KEYS = [
+  '--sv-accent',
+  '--sv-accent-hover',
+  '--sv-accent-soft',
+  '--sv-accent-ink',
+  '--sv-accent-contrast',
+  '--sv-bg',
+  '--sv-surface',
+  '--sv-text',
+  '--sv-text-muted',
+  '--sv-border',
+  '--sv-font-body',
+  '--sv-font-heading',
+  '--sv-font-mono',
+  '--sv-radius',
+];
+
+/**
+ * Sanitize a map of --sv-* CSS custom properties.
+ * Rejects non---sv-* keys and unsafe CSS syntax (semicolons, braces, url(), HTML tags).
+ */
+export function normalizeThemeVars(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  for (const [key, val] of Object.entries(raw)) {
+    if (!/^--sv-[a-z0-9-]+$/i.test(key)) continue;
+    if (val === null || val === undefined) continue;
+    const str = String(val).trim();
+    if (!str || /[;{}<>]|url\s*\(/i.test(str)) continue;
+    out[key] = str;
+  }
+  return out;
+}
 
 /**
  * Resolve a plain string or multi-language map ({ en: '...', fr: '...' }) to a string.
@@ -120,6 +154,20 @@ export function normalizeViewState(raw = {}) {
 
   if (raw.selectedEntityId !== undefined) {
     out.selectedEntityId = String(raw.selectedEntityId);
+  }
+
+  if (raw.mmPerUnit !== undefined && raw.mmPerUnit !== null && raw.mmPerUnit !== '') {
+    const n = Number(raw.mmPerUnit);
+    if (Number.isFinite(n) && n > 0) out.mmPerUnit = n;
+  }
+  if (raw.measureUnit !== undefined && ['mm', 'cm', 'in'].includes(String(raw.measureUnit))) {
+    out.measureUnit = String(raw.measureUnit);
+  }
+  if (raw.paged !== undefined) {
+    out.paged = Boolean(raw.paged);
+  }
+  if (raw.badge !== undefined) {
+    out.badge = String(raw.badge);
   }
 
   return out;
@@ -310,6 +358,7 @@ export function normalizeStoryManifest(raw) {
     theme: THEME_MODES.includes(raw.theme) ? raw.theme : 'auto',
     accent: ACCENT_THEMES.includes(raw.accent) ? raw.accent : 'teal',
     font: FONT_PRESETS.includes(raw.font) ? raw.font : 'inter',
+    themeVars: normalizeThemeVars(raw.themeVars),
     logos: Array.isArray(raw.logos)
       ? raw.logos
           .filter((l) => l && l.url)

@@ -56,6 +56,7 @@ export function AudioGuideBar({ audioGuide, activeBeat, onAutoAdvance }) {
 
   return (
     <div
+      part="audio-guide"
       role="region"
       aria-label="Exhibition audio guide"
       className="flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 bg-white border-t border-slate-200 text-slate-800 shrink-0"

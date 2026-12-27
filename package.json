@@ -70,6 +70,7 @@
     "@micropasts/linked-art-viewer": "*",
     "@micropasts/provenance-timeline": "*",
     "@micropasts/rti-viewer": "*",
+    "@micropasts/splat-viewer": "*",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
@@ -94,12 +95,16 @@
     },
     "@micropasts/rti-viewer": {
       "optional": true
+    },
+    "@micropasts/splat-viewer": {
+      "optional": true
     }
   },
   "dependencies": {
     "lucide-react": "^0.468.0"
   },
   "devDependencies": {
+    "@micropasts/splat-viewer": "^0.1.2",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",

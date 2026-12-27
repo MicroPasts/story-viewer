@@ -33,6 +33,8 @@ const QUICK_SNIPPET = `<script type="module">
 const ADAPTERS = [
   { key: 'iiif', label: 'IIIF Deep Zoom', badge: 'bg-teal-50 text-teal-800 border-teal-200', desc: 'Presentation v2/v3 canvases, hidden-until-activated annotations, and smooth region zooming.' },
   { key: 'glb', label: '3D Models & Sketchfab', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200', desc: 'Three.js .glb/.gltf meshes with saved camera orbits plus native Sketchfab 3D embeds.' },
+  { key: 'splat', label: 'Gaussian Splat 3D', badge: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200', desc: '3D Gaussian Splats (.spz, .ply, .splat, .ksplat, .sog, streamed .rad) via @micropasts/splat-viewer.' },
+  { key: 'image', label: 'Image & Caption Overlay', badge: 'bg-sky-50 text-sky-800 border-sky-200', desc: 'Full-bleed photography with positioned, high-contrast overlaid captions and credits.' },
   { key: 'linked-art', label: 'Linked Art Graph', badge: 'bg-indigo-50 text-indigo-800 border-indigo-200', desc: 'Interactive CIDOC-CRM JSON-LD entity graphs for provenance, materials, and actors.' },
   { key: 'provenance', label: 'Provenance Timeline', badge: 'bg-sky-50 text-sky-800 border-sky-200', desc: 'Chronological custody chains synchronized with the bottom exhibition timeline strip.' },
   { key: 'chrono', label: 'ChronoMap View', badge: 'bg-cyan-50 text-cyan-800 border-cyan-200', desc: 'Whole-story spatiotemporal map plotting dated and geolocated beats across regions.' },
@@ -221,7 +223,7 @@ export function HomePage() {
               Adapter Registry
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 mt-0.5">
-              Nine Built-In Viewer Adapters
+              Eleven Built-In Viewer Adapters
             </h2>
           </div>
           <a

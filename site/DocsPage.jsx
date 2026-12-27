@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: 'manifest-schema', label: 'Story Manifest Schema' },
   { id: 'iiif-annotations', label: 'IIIF Annotations & Prompts' },
   { id: 'adapters', label: 'Viewer Adapters' },
+  { id: 'theming', label: 'Institutional Theming' },
   { id: 'api-reference', label: 'API & Events Reference' },
   { id: 'layouts-a11y', label: 'Layouts & Accessibility' },
   { id: 'story-builder', label: 'Story Builder & Export' },
@@ -134,8 +135,8 @@ export function DocsPage() {
 
 # Optional companion viewer peers (install only what your story uses)
 npm install @micropasts/iiif-viewer @micropasts/glb-model-viewer \\
-  @micropasts/linked-art-viewer @micropasts/provenance-timeline \\
-  @micropasts/chrono-manifest`}
+  @micropasts/splat-viewer @micropasts/linked-art-viewer \\
+  @micropasts/provenance-timeline @micropasts/chrono-manifest`}
             />
           </section>
 
@@ -288,6 +289,8 @@ registerPackageLoader('@micropasts/iiif-viewer', () => import('@micropasts/iiif-
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   <tr><td className="py-2 pr-3 font-mono font-semibold text-teal-800">iiif</td><td className="py-2 pr-3 font-mono">@micropasts/iiif-viewer</td><td className="py-2">Deep zoom, regionBox focus, manifest annotations, Look Closer highlights</td></tr>
                   <tr><td className="py-2 pr-3 font-mono font-semibold text-emerald-800">glb</td><td className="py-2 pr-3 font-mono">@micropasts/glb-model-viewer / Sketchfab</td><td className="py-2">3D .glb/.gltf meshes with camera presets + native Sketchfab URL embeds</td></tr>
+                  <tr><td className="py-2 pr-3 font-mono font-semibold text-fuchsia-800">splat</td><td className="py-2 pr-3 font-mono">@micropasts/splat-viewer</td><td className="py-2">3D Gaussian Splats (.spz, .ply, .splat, .ksplat, .sog, streamed .rad) with physical scale bar</td></tr>
+                  <tr><td className="py-2 pr-3 font-mono font-semibold text-sky-800">image</td><td className="py-2 pr-3 font-mono">Built-in</td><td className="py-2">Full-bleed photography with positioned high-contrast overlaid caption &amp; credits</td></tr>
                   <tr><td className="py-2 pr-3 font-mono font-semibold text-indigo-800">linked-art</td><td className="py-2 pr-3 font-mono">@micropasts/linked-art-viewer</td><td className="py-2">CIDOC-CRM Linked Art JSON-LD semantic entity graph</td></tr>
                   <tr><td className="py-2 pr-3 font-mono font-semibold text-sky-800">provenance</td><td className="py-2 pr-3 font-mono">@micropasts/provenance-timeline</td><td className="py-2">Custody &amp; ownership history timeline</td></tr>
                   <tr><td className="py-2 pr-3 font-mono font-semibold text-cyan-800">chrono</td><td className="py-2 pr-3 font-mono">@micropasts/chrono-manifest</td><td className="py-2">Whole-story geographic and chronological map</td></tr>
@@ -310,6 +313,50 @@ registerAdapter('custom-map', {
   },
 });`}
             />
+          </section>
+
+          {/* Institutional Theming */}
+          <section id="theming" className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4 shadow-2xs scroll-mt-20">
+            <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2">
+              Institutional Theming (<code className="font-mono text-base">--sv-*</code> Tokens &amp; <code className="font-mono text-base">::part()</code>)
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Match institutional colours, typography, and radii safely without injecting raw CSS into the Shadow DOM.
+              CSS custom properties inherit naturally across the ShadowRoot boundary, or can be set via{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">story.json</code>{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">themeVars</code>, the React{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">themeVars</code> prop, or{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">viewer.setThemeVars()</code>.
+            </p>
+            <CodeBlock
+              title="Host CSS (pierces Shadow DOM)"
+              code={`micropasts-story-viewer {
+  --sv-accent: #7c2d12;
+  --sv-accent-hover: #9a3412;
+  --sv-accent-soft: #fff7ed;
+  --sv-accent-ink: #7c2d12;
+  --sv-bg: #faf8f5;
+  --sv-surface: #ffffff;
+  --sv-font-heading: 'Georgia', serif;
+  --sv-radius: 0.25rem;
+}
+
+micropasts-story-viewer::part(card active) {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}`}
+            />
+            <p className="text-xs text-slate-600 leading-relaxed">
+              <strong>Available Shadow Parts:</strong>{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">root</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">hero</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">toolbar</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">rail</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">card</code> /{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">card active</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">stage</code>,{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">timeline</code>, and{' '}
+              <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">audio-guide</code>.
+            </p>
           </section>
 
           {/* API & Events */}

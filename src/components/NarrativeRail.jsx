@@ -16,6 +16,7 @@ const BADGE_STYLES = {
   rti: 'text-amber-900 bg-amber-50 border border-amber-300',
   narrative: 'text-rose-900 bg-rose-50 border border-rose-300',
   image: 'text-sky-900 bg-sky-50 border border-sky-300',
+  splat: 'text-fuchsia-900 bg-fuchsia-50 border border-fuchsia-300',
 };
 
 function toPlainSnippet(markdown, maxLen = 145) {
@@ -63,6 +64,7 @@ function BeatCard({
   return (
     <article
       ref={registerRef}
+      part={isActive ? 'card active' : 'card'}
       data-beat-id={beat.id}
       onClick={onSelect}
       tabIndex={0}
@@ -345,6 +347,7 @@ export function NarrativeRail({
     return (
       <nav
         ref={railRef}
+        part="rail"
         aria-label="Long-form Folio narrative"
         className="h-full overflow-y-auto overscroll-contain story-scroll px-3 sm:px-6 py-4 lg:py-8 pointer-events-auto"
       >
@@ -403,6 +406,7 @@ export function NarrativeRail({
   return (
     <nav
       ref={railRef}
+      part="rail"
       aria-label="Story narrative rail"
       className={`h-full overflow-y-auto overscroll-contain story-scroll p-4 sm:p-5 space-y-5 ${
         layout === 'overlay' ? 'bg-white' : 'bg-slate-50'

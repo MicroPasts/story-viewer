@@ -245,15 +245,22 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
 
   const addBeat = (viewerType = 'iiif') => {
     const isImage = viewerType === 'image';
+    const isSplat = viewerType === 'splat';
     updateStory((draft) => {
       const ch = draft.chapters?.[selectedChapterIdx];
       if (!ch) return draft;
       ch.beats.push({
         id: `beat-${Date.now()}`,
-        title: isImage ? `Image Section ${ch.beats.length + 1}` : `Beat ${ch.beats.length + 1}`,
+        title: isImage
+          ? `Image Section ${ch.beats.length + 1}`
+          : isSplat
+          ? `Gaussian Splat ${ch.beats.length + 1}`
+          : `Beat ${ch.beats.length + 1}`,
         viewer: viewerType,
         narrative: isImage
           ? 'Add curatorial context for this full-bleed image section…'
+          : isSplat
+          ? 'Explore this 3D Gaussian Splat reconstruction. Drag to orbit or zoom closely to inspect fine surface geometry.'
           : 'Describe this object or viewState…',
         src: '',
         caption: isImage ? 'Add an overlaid caption displayed directly on the image.' : '',
@@ -264,6 +271,12 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               captionTheme: 'dark',
               overlayTitle: '',
               overlayCredit: '',
+            }
+          : isSplat
+          ? {
+              badge: 'SPLAT',
+              measureUnit: 'mm',
+              paged: false,
             }
           : {},
         media: [],
@@ -774,6 +787,14 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               </button>
               <button
                 type="button"
+                onClick={() => addBeat('splat')}
+                className="text-[11px] font-medium text-fuchsia-700 flex items-center gap-1 hover:underline"
+                title="Add a 3D Gaussian Splat beat (@micropasts/splat-viewer)"
+              >
+                <Sparkles className="w-3 h-3" /> + Splat
+              </button>
+              <button
+                type="button"
                 onClick={() => addBeat('iiif')}
                 className="text-[11px] font-medium text-amber-700 dark:text-amber-400 flex items-center gap-1 hover:underline"
               >
@@ -1065,16 +1086,121 @@ export function StoryEditor({ story, onApplyStory, onPreviewInViewer }) {
               <span className="text-[10px] font-mono uppercase text-slate-500">
                 {activeBeat.viewer === 'image'
                   ? 'Image URL (.jpg / .png / .webp / .svg)'
-                  : 'Resource URL (Manifest / GLB / Sketchfab / Chrono / PTM)'}
+                  : activeBeat.viewer === 'splat'
+                  ? 'Gaussian Splat URL (.spz / .ply / .splat / .ksplat / .sog / .rad)'
+                  : 'Resource URL (Manifest / GLB / Sketchfab / Splat / Chrono / PTM)'}
               </span>
               <input
                 type="url"
                 value={activeBeat.src || ''}
                 onChange={(e) => updateBeat({ src: e.target.value })}
-                placeholder="https://..."
+                placeholder={
+                  activeBeat.viewer === 'splat'
+                    ? 'https://example.org/models/artifact.spz'
+                    : 'https://...'
+                }
                 className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs"
               />
             </label>
+
+            {activeBeat.viewer === 'splat' && (
+              <div className="rounded-lg border border-fuchsia-200 bg-fuchsia-50/50 p-3.5 space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-2 border-b border-fuchsia-200/80 pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-fuchsia-900">
+                    <Sparkles className="w-3.5 h-3.5 text-fuchsia-700" aria-hidden="true" />
+                    Gaussian Splat 3D (@micropasts/splat-viewer)
+                  </span>
+                  <span className="text-[10px] font-mono text-fuchsia-700">
+                    .spz · .ply · .splat · .ksplat · .sog · .rad
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Scale (mm per unit)
+                    </span>
+                    <input
+                      type="number"
+                      step="any"
+                      min="0"
+                      value={activeBeat.viewState?.mmPerUnit ?? ''}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            mmPerUnit: e.target.value === '' ? undefined : Number(e.target.value),
+                          },
+                        })
+                      }
+                      placeholder="e.g. 1000 (enables scale bar)"
+                      className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white font-mono text-xs"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Measure Unit
+                    </span>
+                    <select
+                      value={activeBeat.viewState?.measureUnit || 'mm'}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            measureUnit: e.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full px-2 py-1.5 rounded border border-slate-200 bg-white text-xs"
+                    >
+                      <option value="mm">Millimetres (mm)</option>
+                      <option value="cm">Centimetres (cm)</option>
+                      <option value="in">Inches (in)</option>
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[10px] font-mono uppercase text-slate-600">
+                      Format Badge
+                    </span>
+                    <input
+                      type="text"
+                      value={activeBeat.viewState?.badge || ''}
+                      onChange={(e) =>
+                        updateBeat({
+                          viewState: {
+                            ...(activeBeat.viewState || {}),
+                            badge: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="SPLAT / SPZ / PLY / RAD"
+                      className="mt-1 w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white font-mono text-xs"
+                    />
+                  </label>
+                </div>
+
+                <label className="flex items-center gap-2 cursor-pointer text-[11px] text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(activeBeat.viewState?.paged)}
+                    onChange={(e) =>
+                      updateBeat({
+                        viewState: {
+                          ...(activeBeat.viewState || {}),
+                          paged: e.target.checked,
+                        },
+                      })
+                    }
+                    className="accent-fuchsia-700"
+                  />
+                  <span>
+                    Enable paged / streamed loading (recommended for large <code className="font-mono">.rad</code> splats)
+                  </span>
+                </label>
+              </div>
+            )}
 
             {activeBeat.viewer === 'image' && (
               <div className="rounded-lg border border-sky-200 bg-sky-50/50 p-3.5 space-y-3 text-xs">

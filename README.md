@@ -34,6 +34,14 @@ A modular, zero-backend, open-source **museum scrollytelling and narrative orche
 - [Viewer Adapters](#viewer-adapters)
   - [Built-In Adapters](#built-in-adapters)
   - [Registering Custom Adapters & Package Loaders](#registering-custom-adapters--package-loaders)
+- [Institutional Theming & Branding (`--sv-*` Tokens & `::part()`)](#institutional-theming--branding---sv--tokens--part)
+  - [Why Design Tokens Instead of Arbitrary CSS Injection](#why-design-tokens-instead-of-arbitrary-css-injection)
+  - [Supported `--sv-*` Design Tokens](#supported---sv--design-tokens)
+  - [Option 1: Host Page CSS (Pierces Shadow DOM)](#option-1-host-page-css-pierces-shadow-dom)
+  - [Option 2: Declarative `themeVars` in `story.json`](#option-2-declarative-themevars-in-storyjson)
+  - [Option 3: Programmatic `setThemeVars()` & React `themeVars` Prop](#option-3-programmatic-setthemevars--react-themevars-prop)
+  - [Stable `::part(...)` Styling Hooks](#stable-part-styling-hooks)
+  - [Mapping Bootstrap / Institutional CMS Variables](#mapping-bootstrap--institutional-cms-variables)
 - [API Reference](#api-reference)
   - [Web Component Attributes & Properties](#web-component-attributes--properties)
   - [React `<StoryViewer>` Props](#react-storyviewer-props)
@@ -50,7 +58,7 @@ A modular, zero-backend, open-source **museum scrollytelling and narrative orche
 ## Features
 
 * **Open Shadow DOM Encapsulation:** Compiled Tailwind CSS is injected directly into the ShadowRoot via `adoptedStyleSheets` (with a `<style>` fallback). Host page styles never leak in and viewer styles never leak out.
-* **Nine Pluggable Viewer Adapters:** Orchestrates `iiif`, `glb` (`.glb`/`.gltf` via `@micropasts/glb-model-viewer` **and** native Sketchfab 3D embeds), `linked-art`, `provenance`, `chrono`, `compare`, `narrative`, `dicom`, and `rti`—with graceful fallback cards whenever an optional peer package is not installed.
+* **Eleven Pluggable Viewer Adapters:** Orchestrates `iiif`, `glb` (`.glb`/`.gltf` via `@micropasts/glb-model-viewer` **and** native Sketchfab 3D embeds), `splat` (3D Gaussian Splats via `@micropasts/splat-viewer`), `image` (full-bleed photography with overlaid captions), `linked-art`, `provenance`, `chrono`, `compare`, `narrative`, `dicom`, and `rti`—with graceful fallback cards whenever an optional peer package is not installed.
 * **Guided & Freeform Modes:** Smooth `IntersectionObserver` scroll-syncing, autoplay tour mode, and automatic unlock into **Freeform** exploration whenever a visitor interacts with the stage—paired with a one-click return to the active beat’s curated `viewState`.
 * **Opening Hero Splash & Institutional Branding:** Optional full-bleed exhibition cover screen with badge, subtitle, estimated read time, institutional logos, and customizable accent themes (`teal`, `indigo`, `amber`, `emerald`, `rose`) and font presets (`inter`, `editorial`, `humanist`, `geometric`, `accessible`).
 * **Whole-Story ChronoMap & Timeline Spine:** Synchronized bottom chronology strip and one-click **ChronoMap** toggle plotting dated and geolocated beats across space and time.
@@ -137,7 +145,7 @@ npm install @micropasts/iiif-viewer @micropasts/glb-model-viewer \
   @micropasts/chrono-manifest
 ```
 
-Additional optional peers: `@micropasts/iiif-manifest-summary`, `@micropasts/dicom-viewer`, `@micropasts/rti-viewer`.
+Additional optional peers: `@micropasts/splat-viewer`, `@micropasts/iiif-manifest-summary`, `@micropasts/dicom-viewer`, `@micropasts/rti-viewer`.
 
 ---
 
@@ -240,8 +248,8 @@ viewer.storyData = {
 | `id` | `string` | Unique beat identifier (used for `#beat=...` deep links). |
 | `title` | `string \| LocalizedMap` | Beat heading. |
 | `narrative` | `string \| LocalizedMap` | Markdown narrative supporting headings, quotes, lists, links, images, and `[[term\|definition]]` glossary tooltips. |
-| `viewer` | `ViewerType` | Adapter key: `iiif`, `glb`, `linked-art`, `provenance`, `chrono`, `dicom`, `rti`, `narrative`, `compare`. |
-| `src` | `string` | Resource URL (IIIF manifest, `.glb` or Sketchfab URL, RTI/DICOM source). |
+| `viewer` | `ViewerType` | Adapter key: `iiif`, `glb`, `splat`, `image`, `linked-art`, `provenance`, `chrono`, `dicom`, `rti`, `narrative`, `compare`. |
+| `src` | `string` | Resource URL (IIIF manifest, `.glb` or Sketchfab URL, Gaussian Splat `.spz`/`.ply`/`.splat`/`.ksplat`/`.sog`/`.rad`, image URL, RTI/DICOM source). |
 | `data` | `object` | Inline JSON-LD or structured payload (for `linked-art`, `provenance`, etc.). |
 | `viewState` | `ViewState` | Curated camera, IIIF `regionBox`, lighting, or selected entity state. |
 | `prompt` | `{ question?, answer?, hint?, focusViewState? }` | Look Closer inquiry card with revealable answer and **Show on Stage** zoom button. |
@@ -268,6 +276,10 @@ viewer.storyData = {
   "lightAzimuth": 42,
   "lightElevation": 20,
   "shaderMode": "specular",
+  "mmPerUnit": 1000,
+  "measureUnit": "mm",
+  "paged": false,
+  "badge": "SPZ",
   "layerOpacity": 1.0
 }
 ```
@@ -304,6 +316,8 @@ Carved from [[granodiorite|A coarse-grained intrusive igneous rock quarried at A
 | --- | --- | --- | --- |
 | `iiif` | IIIF | `@micropasts/iiif-viewer` | Presentation v2/v3, hidden-until-activated annotations, smooth region zoom. |
 | `glb` | 3D Model | `@micropasts/glb-model-viewer` / Sketchfab | Renders `.glb`/`.gltf` via Three.js or auto-embeds Sketchfab 3D model URLs. |
+| `splat` | Splat 3D | `@micropasts/splat-viewer` | Optional lazy adapter for 3D Gaussian Splats (`.spz`, `.ply`, `.splat`, `.ksplat`, `.sog`, streamed `.rad`) with scale bar (`mmPerUnit`). |
+| `image` | Image | Built-in | Full-bleed photography (`cover`/`contain`) with positioned, high-contrast overlaid caption & credit cards. |
 | `linked-art` | Linked Art | `@micropasts/linked-art-viewer` | Interactive CIDOC-CRM Linked Art JSON-LD entity graph. |
 | `provenance` | Provenance | `@micropasts/provenance-timeline` | Chronological custody & ownership chain visualization. |
 | `chrono` | ChronoMap | `@micropasts/chrono-manifest` | Whole-story interactive map and chronological playback. |
@@ -317,8 +331,9 @@ Carved from [[granodiorite|A coarse-grained intrusive igneous rock quarried at A
 ```js
 import { registerAdapter, registerPackageLoader } from '@micropasts/story-viewer';
 
-// Register a bundler-friendly dynamic import for an optional peer package
+// Register bundler-friendly dynamic imports for optional peer packages
 registerPackageLoader('@micropasts/iiif-viewer', () => import('@micropasts/iiif-viewer'));
+registerPackageLoader('@micropasts/splat-viewer', () => import('@micropasts/splat-viewer'));
 
 // Register a custom viewer adapter
 registerAdapter('custom-map', {
@@ -330,6 +345,152 @@ registerAdapter('custom-map', {
   },
 });
 ```
+
+---
+
+## Institutional Theming & Branding (`--sv-*` Tokens & `::part()`)
+
+Institutions (museums, libraries, universities, and archives) can align `<micropasts-story-viewer>` with their visual identity without sacrificing Shadow DOM isolation or breaking internal layouts.
+
+### Why Design Tokens Instead of Arbitrary CSS Injection
+
+`<micropasts-story-viewer>` intentionally does **not** inject raw external CSS files into its ShadowRoot:
+
+* **Layout safety:** Host CMS rules (WordPress, Drupal, Bootstrap) cannot accidentally break `folio` overlays, z-index stacking, scroll containers, or OpenSeadragon / 3D canvases.
+* **Upgrade stability:** Institutions target documented `--sv-*` custom properties and `::part(...)` landmarks instead of internal utility classes that may change across releases.
+* **Security & portability:** `story.json` `themeVars` are strictly sanitized by `normalizeThemeVars()`—only `--sv-*` keys with safe scalar values (no semicolons, braces, HTML tags, or `url(...)`) are accepted.
+
+### Supported `--sv-*` Design Tokens
+
+| Token | Default | Controls |
+| --- | --- | --- |
+| `--sv-accent` | `#0f766e` | Primary brand fill (active buttons, progress bar, CTA button, active card border) |
+| `--sv-accent-hover` | `#115e59` | Hover colour for primary brand buttons |
+| `--sv-accent-soft` | `#f0fdfa` | Soft tinted background for active timeline pills, TOC items, and annotation chips |
+| `--sv-accent-ink` | `#115e59` | High-contrast accent text paired with `--sv-accent-soft` and white surfaces |
+| `--sv-accent-contrast` | `#ffffff` | Foreground text colour rendered on top of `--sv-accent` (ensure WCAG AA ≥ 4.5:1) |
+| `--sv-bg` | `#f8fafc` | Outer viewer canvas and narrative rail backdrop |
+| `--sv-surface` | `#ffffff` | Toolbar, beat cards, timeline strip, and audio guide surfaces |
+| `--sv-text` | `#0f172a` | Primary body and heading text ink |
+| `--sv-text-muted` | `#475569` | Secondary labels, captions, and metadata text |
+| `--sv-border` | `#cbd5e1` | Standard hairline borders across cards and bars |
+| `--sv-font-body` | `'Inter', sans-serif` | Body typeface (overrides the manifest `font` preset) |
+| `--sv-font-heading` | `inherit` | Heading typeface (`h1`, `h2`, `h3`) |
+| `--sv-font-mono` | `ui-monospace, ...` | Monospace metadata, dates, and code badges |
+| `--sv-radius` | `0.5rem` | Border radius for outer frame and beat cards |
+
+**Precedence order (highest wins):** React `themeVars` prop / `el.setThemeVars()` → `story.json` `themeVars` → host CSS `--sv-*` on `micropasts-story-viewer` → manifest `accent` / `font` presets → built-in defaults.
+
+### Option 1: Host Page CSS (Pierces Shadow DOM)
+
+CSS Custom Properties inherit naturally across the Open Shadow DOM boundary—no JavaScript required:
+
+```css
+/* In your museum or CMS stylesheet */
+micropasts-story-viewer {
+  --sv-accent: #7c2d12;
+  --sv-accent-hover: #9a3412;
+  --sv-accent-soft: #fff7ed;
+  --sv-accent-ink: #7c2d12;
+  --sv-accent-contrast: #ffffff;
+  --sv-bg: #faf8f5;
+  --sv-surface: #ffffff;
+  --sv-text: #1c1917;
+  --sv-border: #d6d3d1;
+  --sv-font-heading: 'Georgia', serif;
+  --sv-font-body: 'Source Sans 3', system-ui, sans-serif;
+  --sv-radius: 0.25rem;
+}
+```
+
+### Option 2: Declarative `themeVars` in `story.json`
+
+Bundle institutional branding directly inside a portable `story.json` manifest (automatically sanitized by `normalizeThemeVars()`):
+
+```json
+{
+  "id": "museum-exhibition",
+  "title": "Stone & Script",
+  "themeVars": {
+    "--sv-accent": "#1e3a8a",
+    "--sv-accent-hover": "#1d4ed8",
+    "--sv-accent-soft": "#eff6ff",
+    "--sv-accent-ink": "#1e3a8a",
+    "--sv-font-heading": "'Plus Jakarta Sans', sans-serif",
+    "--sv-radius": "0.375rem"
+  },
+  "chapters": [ ... ]
+}
+```
+
+### Option 3: Programmatic `setThemeVars()` & React `themeVars` Prop
+
+```js
+// Web Component API (mirrors @micropasts/iiif-viewer)
+const viewer = document.querySelector('micropasts-story-viewer');
+viewer.setThemeVars({
+  '--sv-accent': '#065f46',
+  '--sv-accent-soft': '#ecfdf5',
+  '--sv-font-body': "'Atkinson Hyperlegible', sans-serif",
+});
+
+// Clear a single token or reset all overrides
+viewer.setThemeVars({ '--sv-font-body': null });
+viewer.setThemeVars(null);
+```
+
+```jsx
+// React JSX
+<StoryViewer
+  storyData={story}
+  themeVars={{
+    '--sv-accent': '#065f46',
+    '--sv-accent-soft': '#ecfdf5',
+  }}
+/>
+```
+
+### Stable `::part(...)` Styling Hooks
+
+For targeted styling on major landmarks without touching internal classes, use standard CSS Shadow Parts:
+
+| Part | Element |
+| --- | --- |
+| `::part(root)` | Outer viewer frame |
+| `::part(hero)` | Opening cover splash screen |
+| `::part(toolbar)` | Top navigation bar |
+| `::part(rail)` | Scrollable narrative rail container |
+| `::part(card)` | Individual beat cards (`::part(card active)` for the active beat) |
+| `::part(stage)` | Main interactive viewer stage |
+| `::part(timeline)` | Bottom synchronized timeline strip |
+| `::part(audio-guide)` | Exhibition audio guide bar |
+
+```css
+micropasts-story-viewer::part(toolbar) {
+  border-bottom: 2px solid var(--sv-accent);
+}
+
+micropasts-story-viewer::part(card active) {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+```
+
+### Mapping Bootstrap / Institutional CMS Variables
+
+If your host site already exposes CSS variables (for example Bootstrap 5 or a museum design system), map them directly onto `<micropasts-story-viewer>`:
+
+```css
+micropasts-story-viewer {
+  --sv-accent: var(--bs-primary, #0f766e);
+  --sv-bg: var(--bs-body-bg, #f8fafc);
+  --sv-text: var(--bs-body-color, #0f172a);
+  --sv-border: var(--bs-border-color, #cbd5e1);
+  --sv-font-body: var(--bs-body-font-family, 'Inter', sans-serif);
+  --sv-radius: var(--bs-border-radius, 0.5rem);
+}
+```
+
+> **WCAG Contrast Tip:** Whenever overriding `--sv-accent`, verify that `--sv-accent-contrast` on `--sv-accent` and `--sv-accent-ink` on `--sv-accent-soft` / `--sv-surface` achieve at least **4.5:1** contrast for normal text (WCAG 2.1 AA).
 
 ---
 

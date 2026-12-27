@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, ExternalLink } from 'lucide-react';
 import { getAdapter } from '../adapters/adapterRegistry';
 
-const FULL_BLEED_VIEWERS = new Set(['iiif', 'glb', 'chrono', 'image']);
+const FULL_BLEED_VIEWERS = new Set(['iiif', 'glb', 'chrono', 'image', 'splat']);
 
 function UnknownViewerFallback({ beat }) {
   return (
@@ -58,6 +58,7 @@ export function StageHost({
   return (
     <div
       key={beat.viewer}
+      part="stage"
       className={`w-full h-full transition-opacity duration-300 bg-slate-100 dark:bg-slate-900 ${
         needsFolioOffset ? 'lg:pl-[440px] xl:pl-[480px]' : ''
       }`}

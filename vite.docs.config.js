@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [react({ include: /\.[jt]sx?$/ })],
   root: resolve(__dirname, 'site'),
   base: './',
+  optimizeDeps: {
+    include: ['three', '@sparkjsdev/spark', '@micropasts/splat-viewer'],
+  },
   build: {
     outDir: resolve(__dirname, 'docs'),
     emptyOutDir: true,
@@ -19,6 +22,7 @@ export default defineConfig({
     },
   },
   resolve: {
+    dedupe: ['react', 'react-dom', 'three'],
     alias: {
       '@micropasts/story-viewer': resolve(__dirname, 'src/index.js'),
       '@micropasts/rti-viewer': resolve(__dirname, '../rti-viewer/dist/rti-viewer.js'),

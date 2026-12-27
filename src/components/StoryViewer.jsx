@@ -12,12 +12,13 @@ import { BeatAuthorDrawer } from './BeatAuthorDrawer';
 import { AudioGuideBar } from './AudioGuideBar';
 import { CitationModal } from './CitationModal';
 import { ChronoStage } from '../adapters/stages/ChronoStage';
-import { localize } from '../schema/storyManifest';
+import { localize, normalizeThemeVars } from '../schema/storyManifest';
 
 export function StoryViewer({
   src = '',
   storyData = null,
   theme = 'light',
+  themeVars = null,
   layout = 'split-left',
   mode: initialMode = 'guided',
   initialBeat = '',
@@ -109,6 +110,19 @@ export function StoryViewer({
   });
 
   const resolvedTheme = 'light';
+
+  const mergedThemeVars = useMemo(() => {
+    const fromStory = normalizeThemeVars(story?.themeVars);
+    const fromProp = normalizeThemeVars(themeVars);
+    return { ...fromStory, ...fromProp };
+  }, [story?.themeVars, themeVars]);
+
+  const hasCustomAccent = Boolean(
+    mergedThemeVars['--sv-accent'] ||
+      mergedThemeVars['--sv-accent-ink'] ||
+      mergedThemeVars['--sv-accent-soft']
+  );
+  const hasCustomMuted = Boolean(mergedThemeVars['--sv-text-muted']);
 
   const handleFocusHotspot = useCallback(
     (nextViewState, beatId, { highlight = false, id = null, label = '', fullText = '' } = {}) => {
@@ -251,7 +265,11 @@ export function StoryViewer({
       className={`${resolvedTheme === 'dark' ? 'dark' : ''} w-full h-full flex flex-col focus:outline-none overscroll-contain ${className}`}
     >
       <div
-        className={`w-full h-full flex flex-col bg-slate-50 text-slate-900 border border-slate-200 rounded-lg overflow-hidden shadow-sm relative overscroll-contain ${
+        part="root"
+        style={Object.keys(mergedThemeVars).length > 0 ? mergedThemeVars : undefined}
+        className={`story-root w-full h-full flex flex-col bg-slate-50 text-slate-900 border border-slate-200 rounded-lg overflow-hidden shadow-sm relative overscroll-contain ${
+          hasCustomAccent ? 'has-sv-accent' : ''
+        } ${hasCustomMuted ? 'has-sv-text-muted' : ''} ${
           highContrast ? 'contrast-125' : ''
         } ${relaxedSpacing ? 'leading-loose tracking-wide' : ''} ${
           textScale === 115 ? 'story-scale-115' : textScale === 130 ? 'story-scale-130' : ''
@@ -268,6 +286,7 @@ export function StoryViewer({
         {/* Opening Cover Splash (when story.hero is defined) */}
         {story?.hero && !heroDismissed && (
           <div
+            part="hero"
             role="dialog"
             aria-label={localize(story.title, activeLang)}
             className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900 text-white overflow-hidden"

@@ -53,6 +53,7 @@ export function Toolbar({
 
   return (
     <header
+      part="toolbar"
       role="banner"
       className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 border-b border-slate-200 bg-white z-20 shrink-0"
     >

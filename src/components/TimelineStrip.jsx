@@ -23,6 +23,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', 
 
   return (
     <section
+      part="timeline"
       aria-label="Provenance timeline synchronization"
       className="border-t border-slate-200 bg-white shrink-0"
     >

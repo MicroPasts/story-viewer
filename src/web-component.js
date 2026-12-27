@@ -37,6 +37,7 @@ export class MicroPastsStoryViewerElement extends HTMLElement {
       src: '',
       storyData: null,
       theme: 'auto',
+      themeVars: null,
       layout: 'split-left',
       mode: 'guided',
       initialBeat: '',
@@ -137,6 +138,38 @@ export class MicroPastsStoryViewerElement extends HTMLElement {
     this._render();
   }
 
+  get themeVars() {
+    return this._props.themeVars;
+  }
+  set themeVars(val) {
+    this._props.themeVars = val && typeof val === 'object' ? { ...val } : null;
+    this._render();
+  }
+
+  /**
+   * Apply or update --sv-* design tokens programmatically on this viewer instance.
+   */
+  setThemeVars(vars) {
+    if (vars === null) {
+      this._props.themeVars = null;
+      this._render();
+      return;
+    }
+    if (!vars || typeof vars !== 'object' || Array.isArray(vars)) {
+      throw new TypeError('setThemeVars expects an object of --sv-* CSS custom properties or null.');
+    }
+    const next = { ...(this._props.themeVars || {}) };
+    for (const [k, v] of Object.entries(vars)) {
+      if (v === null || v === undefined || v === '') {
+        delete next[k];
+      } else {
+        next[k] = String(v);
+      }
+    }
+    this._props.themeVars = Object.keys(next).length > 0 ? next : null;
+    this._render();
+  }
+
   get layout() {
     return this._props.layout;
   }
@@ -182,6 +215,7 @@ export class MicroPastsStoryViewerElement extends HTMLElement {
         src: this._props.src,
         storyData: this._props.storyData,
         theme: this._props.theme,
+        themeVars: this._props.themeVars,
         layout: this._props.layout,
         mode: this._props.mode,
         initialBeat: this._props.initialBeat,

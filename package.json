@@ -36,6 +36,7 @@
     "build:docs": "vite build --config vite.docs.config.js",
     "preview:docs": "vite preview --config vite.docs.config.js",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -110,8 +111,11 @@
     "@micropasts/linked-art-viewer": "^1.0.10",
     "@micropasts/provenance-timeline": "^1.0.4",
     "@micropasts/splat-viewer": "^0.1.2",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "happy-dom": "^21.0.4",
     "postcss": "^8.4.49",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

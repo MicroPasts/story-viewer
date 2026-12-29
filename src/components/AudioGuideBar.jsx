@@ -1,14 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Headphones, FastForward } from 'lucide-react';
+import { localize } from '../schema/storyManifest';
+import { formatTime } from '../utils/viewerHelpers';
 
-function formatTime(sec) {
-  if (!Number.isFinite(sec) || sec < 0) return '0:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${s < 10 ? '0' : ''}${s}`;
-}
-
-export function AudioGuideBar({ audioGuide, activeBeat, onAutoAdvance }) {
+export function AudioGuideBar({ audioGuide, activeBeat, activeLang = 'en', onAutoAdvance }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -16,7 +11,11 @@ export function AudioGuideBar({ audioGuide, activeBeat, onAutoAdvance }) {
   const [autoAdvance, setAutoAdvance] = useState(false);
 
   const src = String(activeBeat?.audioCue?.src || audioGuide?.src || '').trim();
-  const label = activeBeat?.audioCue?.label || audioGuide?.label || audioGuide?.title || 'Exhibition Audio Guide';
+  const label =
+    localize(activeBeat?.audioCue?.label, activeLang) ||
+    localize(audioGuide?.label, activeLang) ||
+    localize(audioGuide?.title, activeLang) ||
+    'Exhibition Audio Guide';
 
   useEffect(() => {
     setPlaying(false);

@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X, PanelLeftClose, PanelLeftOpen, ArrowRight, Minimize2 } from 'lucide-react';
 import { useStoryEngine } from '../hooks/useStoryEngine';
 import { useScrollSync } from '../hooks/useScrollSync';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { DEMO_STORY } from '../utils/demoStory';
+import { buildBeatPermalink, padBeatNumber } from '../utils/viewerHelpers';
 import { Toolbar } from './Toolbar';
 import { NarrativeRail } from './NarrativeRail';
 import { StageHost } from './StageHost';
@@ -34,12 +36,6 @@ export function StoryViewer({
   const rootRef = useRef(null);
   const railRef = useRef(null);
 
-  const [themePref, setThemePref] = useState(theme || 'auto');
-  const [systemDark, setSystemDark] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-      : true
-  );
   const [showToc, setShowToc] = useState(false);
   const [showAuthorDrawer, setShowAuthorDrawer] = useState(false);
   const [showChronoView, setShowChronoView] = useState(false);
@@ -47,7 +43,7 @@ export function StoryViewer({
   const [presentationMode, setPresentationMode] = useState(false);
   const [heroDismissed, setHeroDismissed] = useState(Boolean(initialBeat));
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [linkCopied, setLinkCopied] = useState(false);
+  const { copied: linkCopied, copy: copyPermalink } = useCopyFeedback(1800);
   const [activeLang, setActiveLang] = useState('en');
   const [showReadingSettings, setShowReadingSettings] = useState(false);
   const [textScale, setTextScale] = useState(100);
@@ -60,18 +56,6 @@ export function StoryViewer({
   const handleManifestHotspots = useCallback((beatId, hotspots) => {
     if (!beatId || !Array.isArray(hotspots)) return;
     setManifestHotspotsByBeat((prev) => ({ ...prev, [beatId]: hotspots }));
-  }, []);
-
-  useEffect(() => {
-    setThemePref(theme || 'auto');
-  }, [theme]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = (e) => setSystemDark(e.matches);
-    mq.addEventListener?.('change', handler);
-    return () => mq.removeEventListener?.('change', handler);
   }, []);
 
   const effectiveSource = useMemo(() => {
@@ -161,17 +145,10 @@ export function StoryViewer({
     return liveViewState;
   }, [liveViewState, hotspotTarget, activeBeat?.id]);
 
-  const handleShareBeat = useCallback(async () => {
-    if (typeof window === 'undefined' || !activeBeat) return;
-    const url = `${window.location.origin}${window.location.pathname}#beat=${encodeURIComponent(activeBeat.id)}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setLinkCopied(true);
-      setTimeout(() => setLinkCopied(false), 1800);
-    } catch {
-      // Clipboard may be restricted
-    }
-  }, [activeBeat]);
+  const handleShareBeat = useCallback(() => {
+    if (!activeBeat) return;
+    copyPermalink(buildBeatPermalink(activeBeat.id));
+  }, [activeBeat, copyPermalink]);
 
   const resolvedLayout = layout || story?.layout || 'split-left';
   const beatIds = useMemo(() => beats.map((b) => b.id), [beats]);
@@ -251,9 +228,21 @@ export function StoryViewer({
     }
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setThemePref(resolvedTheme === 'dark' ? 'light' : 'dark');
-  }, [resolvedTheme]);
+  const narrativeRailProps = {
+    story,
+    beats,
+    activeBeatId: activeBeat?.id,
+    activeBeatIndex,
+    railRef,
+    registerCardRef,
+    onSelectBeat: handleSelectBeat,
+    layout: resolvedLayout,
+    activeLang,
+    onFocusHotspot: handleFocusHotspot,
+    activeHotspotId,
+    onClearHotspot: handleClearHotspot,
+    manifestHotspotsByBeat,
+  };
 
   return (
     <div
@@ -566,21 +555,7 @@ export function StoryViewer({
 
           {resolvedLayout === 'split-left' && (
             <div className="w-full lg:w-[390px] xl:w-[430px] h-[42%] lg:h-full min-h-0 overflow-hidden border-t lg:border-t-0 lg:border-r border-slate-200 dark:border-slate-800 shrink-0 order-2 lg:order-1">
-              <NarrativeRail
-                story={story}
-                beats={beats}
-                activeBeatId={activeBeat?.id}
-                activeBeatIndex={activeBeatIndex}
-                railRef={railRef}
-                registerCardRef={registerCardRef}
-                onSelectBeat={handleSelectBeat}
-                layout={resolvedLayout}
-                activeLang={activeLang}
-                onFocusHotspot={handleFocusHotspot}
-                activeHotspotId={activeHotspotId}
-                onClearHotspot={handleClearHotspot}
-                manifestHotspotsByBeat={manifestHotspotsByBeat}
-              />
+              <NarrativeRail {...narrativeRailProps} />
             </div>
           )}
 
@@ -609,7 +584,7 @@ export function StoryViewer({
                 <PanelLeftOpen className="w-4 h-4 text-teal-800" />
                 <span>Show story</span>
                 <span className="font-mono text-[10px] text-teal-800 font-bold">
-                  {String(activeBeatIndex + 1).padStart(2, '0')}/{String(beats.length).padStart(2, '0')}
+                  {padBeatNumber(activeBeatIndex)}/{String(beats.length).padStart(2, '0')}
                 </span>
               </button>
             )}
@@ -626,62 +601,20 @@ export function StoryViewer({
                   <PanelLeftClose className="w-3.5 h-3.5 text-teal-800" />
                   <span>Hide</span>
                 </button>
-                <NarrativeRail
-                  story={story}
-                  beats={beats}
-                  activeBeatId={activeBeat?.id}
-                  activeBeatIndex={activeBeatIndex}
-                  railRef={railRef}
-                  registerCardRef={registerCardRef}
-                  onSelectBeat={handleSelectBeat}
-                  layout={resolvedLayout}
-                  activeLang={activeLang}
-                  onFocusHotspot={handleFocusHotspot}
-                  activeHotspotId={activeHotspotId}
-                  onClearHotspot={handleClearHotspot}
-                  manifestHotspotsByBeat={manifestHotspotsByBeat}
-                />
-          </div>
+                <NarrativeRail {...narrativeRailProps} />
+              </div>
             )}
 
             {resolvedLayout === 'overlay' && (
               <div className="w-full h-[42%] shrink-0 lg:h-[52%] lg:absolute lg:bottom-4 lg:left-4 lg:right-auto lg:w-[390px] lg:rounded-lg border-t lg:border-2 border-slate-300 bg-white shadow-2xl overflow-hidden z-30">
-                <NarrativeRail
-                  story={story}
-                  beats={beats}
-                  activeBeatId={activeBeat?.id}
-                  activeBeatIndex={activeBeatIndex}
-                  railRef={railRef}
-                  registerCardRef={registerCardRef}
-                  onSelectBeat={handleSelectBeat}
-                  layout={resolvedLayout}
-                  activeLang={activeLang}
-                  onFocusHotspot={handleFocusHotspot}
-                  activeHotspotId={activeHotspotId}
-                  onClearHotspot={handleClearHotspot}
-                  manifestHotspotsByBeat={manifestHotspotsByBeat}
-                />
-          </div>
+                <NarrativeRail {...narrativeRailProps} />
+              </div>
             )}
           </div>
 
           {resolvedLayout === 'split-right' && (
             <div className="w-full lg:w-[390px] xl:w-[430px] h-[42%] lg:h-full min-h-0 overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 shrink-0 order-3">
-              <NarrativeRail
-                story={story}
-                beats={beats}
-                activeBeatId={activeBeat?.id}
-                activeBeatIndex={activeBeatIndex}
-                railRef={railRef}
-                registerCardRef={registerCardRef}
-                onSelectBeat={handleSelectBeat}
-                layout={resolvedLayout}
-                activeLang={activeLang}
-                onFocusHotspot={handleFocusHotspot}
-                activeHotspotId={activeHotspotId}
-                onClearHotspot={handleClearHotspot}
-                manifestHotspotsByBeat={manifestHotspotsByBeat}
-              />
+              <NarrativeRail {...narrativeRailProps} />
             </div>
           )}
             </>
@@ -715,6 +648,7 @@ export function StoryViewer({
           <AudioGuideBar
             audioGuide={story?.audioGuide}
             activeBeat={activeBeat}
+            activeLang={activeLang}
             onAutoAdvance={nextBeat}
           />
         )}

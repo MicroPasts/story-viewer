@@ -3,6 +3,28 @@ import { tryLoadPackage } from '../adapterRegistry';
 import { MissingPeerPlaceholder } from './MissingPeerPlaceholder';
 import { localize } from '../../schema/storyManifest';
 
+const MINIMAL_FALSE_ATTRS = [
+  'show-header',
+  'show-bottom-toolbar',
+  'show-scale-bar',
+  'show-reference-objects',
+  'show-animation-timeline',
+  'show-theme-toggle',
+  'show-locale-toggle',
+  'show-telemetry',
+  'show-paradata',
+  'show-controls-toggle',
+  'enable-texture-filters',
+  'enable-measure',
+  'enable-calibrate',
+  'enable-export',
+  'enable-fullscreen',
+  'enable-ar',
+  'enable-deep-link',
+  'show-annotations',
+  'show-filmstrip',
+];
+
 /**
  * Extract a 32-character Sketchfab model UID from a Sketchfab model or embed URL.
  */
@@ -18,13 +40,18 @@ export function extractSketchfabUid(url) {
 
 export function GlbStage({ beat, viewState, theme, onInteraction }) {
   const containerRef = useRef(null);
+  const elRef = useRef(null);
+  const latestRef = useRef({ viewState, onInteraction });
+  latestRef.current = { viewState, onInteraction };
+
   const [pkgState, setPkgState] = useState({ checked: false, available: false, tag: null });
 
-  const sketchfabUid = extractSketchfabUid(beat.src);
+  const modelSrc = typeof beat.src === 'string' ? beat.src.trim() : '';
+  const sketchfabUid = extractSketchfabUid(modelSrc);
   const titleText = localize(beat.title) || '3D Model';
 
   useEffect(() => {
-    if (sketchfabUid) return undefined;
+    if (sketchfabUid || !modelSrc) return undefined;
     let cancelled = false;
     tryLoadPackage('@micropasts/glb-model-viewer/web-component', 'glb-model-viewer').then((res) => {
       if (!cancelled) setPkgState({ checked: true, ...res });
@@ -32,55 +59,55 @@ export function GlbStage({ beat, viewState, theme, onInteraction }) {
     return () => {
       cancelled = true;
     };
-  }, [sketchfabUid]);
+  }, [sketchfabUid, modelSrc]);
 
+  // Mount effect: recreate WebGL custom element only when package or modelSrc changes
   useEffect(() => {
-    if (sketchfabUid || !pkgState.available || !pkgState.tag || !containerRef.current) return undefined;
+    if (sketchfabUid || !modelSrc || !pkgState.available || !pkgState.tag || !containerRef.current) {
+      return undefined;
+    }
     const el = document.createElement(pkgState.tag);
-    el.setAttribute('model-url', beat.src || '');
+    el.setAttribute('model-url', modelSrc);
     el.setAttribute('initial-theme', theme === 'light' ? 'light' : 'dark');
     if (titleText) el.setAttribute('title', titleText);
-    const minimalFalseAttrs = [
-      'show-header',
-      'show-bottom-toolbar',
-      'show-scale-bar',
-      'show-reference-objects',
-      'show-animation-timeline',
-      'show-theme-toggle',
-      'show-locale-toggle',
-      'show-telemetry',
-      'show-paradata',
-      'show-controls-toggle',
-      'enable-texture-filters',
-      'enable-measure',
-      'enable-calibrate',
-      'enable-export',
-      'enable-fullscreen',
-      'enable-ar',
-      'enable-deep-link',
-      'show-annotations',
-      'show-filmstrip',
-    ];
-    minimalFalseAttrs.forEach((attr) => el.setAttribute(attr, 'false'));
+    MINIMAL_FALSE_ATTRS.forEach((attr) => el.setAttribute(attr, 'false'));
     el.style.width = '100%';
     el.style.height = '100%';
     el.style.display = 'block';
 
     const onPointer = () => {
-      onInteraction?.({
-        camera: viewState.camera || { position: [2, 1.5, 2.5], target: [0, 0, 0], fov: 38 },
+      const { viewState: vs, onInteraction: cb } = latestRef.current;
+      cb?.({
+        camera: vs?.camera || { position: [2, 1.5, 2.5], target: [0, 0, 0], fov: 38 },
       });
     };
     el.addEventListener('pointerdown', onPointer);
     const host = containerRef.current;
+    elRef.current = el;
     host.appendChild(el);
+
     return () => {
       el.removeEventListener('pointerdown', onPointer);
-      queueMicrotask(() => {
-        if (el.parentNode === host) host.removeChild(el);
-      });
+      if (elRef.current === el) elRef.current = null;
+      if (el.parentNode === host) {
+        host.removeChild(el);
+      }
     };
-  }, [sketchfabUid, pkgState, beat.src, titleText, theme]);
+  }, [sketchfabUid, pkgState, modelSrc]);
+
+  // Prop-sync effect: update theme and title without tearing down the WebGL context
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
+    const nextTheme = theme === 'light' ? 'light' : 'dark';
+    el.setAttribute('initial-theme', nextTheme);
+    el.setAttribute('theme', nextTheme);
+    if (titleText) {
+      el.setAttribute('title', titleText);
+    } else {
+      el.removeAttribute('title');
+    }
+  }, [theme, titleText]);
 
   if (sketchfabUid) {
     const uiTheme = theme === 'dark' ? 'dark' : 'light';
@@ -96,6 +123,19 @@ export function GlbStage({ beat, viewState, theme, onInteraction }) {
           allowFullScreen
           loading="lazy"
         />
+      </div>
+    );
+  }
+
+  if (!modelSrc) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-900 text-slate-300">
+        <div className="max-w-sm rounded-xl border border-slate-700 bg-slate-950/90 p-6 space-y-2 shadow-lg">
+          <h3 className="text-sm font-semibold text-white">3D Model Section</h3>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Provide a <code className="font-mono">.glb</code> / <code className="font-mono">.gltf</code> URL or a Sketchfab model link to load this 3D object.
+          </p>
+        </div>
       </div>
     );
   }

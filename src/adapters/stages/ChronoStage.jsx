@@ -1,147 +1,70 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { tryLoadPackage } from '../adapterRegistry';
-import { flattenBeats, localize } from '../../schema/storyManifest';
+import { buildChronoDatasetFromStory, yearToTimestamp } from '../../utils/chronoDataset';
 import { MissingPeerPlaceholder } from './MissingPeerPlaceholder';
 
-function yearToTimestamp(yearOrDate) {
-  if (typeof yearOrDate === 'number' && Number.isFinite(yearOrDate)) {
-    const d = new Date(0);
-    d.setUTCFullYear(yearOrDate, 0, 1);
-    return d.getTime();
+export { buildChronoDatasetFromStory, yearToTimestamp };
+
+const CHRONO_STYLE_ID = 'story-viewer-chrono-layout';
+
+function applyMapWidthStyle(el, pct, hideTimeline) {
+  if (!el) return;
+  el.style.setProperty('--chrono-map-width', `${pct}%`);
+  el.style.setProperty('--chrono-detail-width', `${100 - pct}%`);
+  el.dataset.timelineCollapsed = hideTimeline ? 'true' : 'false';
+
+  const root = el.shadowRoot || el;
+  if (!root || typeof root.querySelector !== 'function') return;
+
+  let style = root.querySelector(`#${CHRONO_STYLE_ID}`);
+  if (!style) {
+    style = document.createElement('style');
+    style.id = CHRONO_STYLE_ID;
+    root.appendChild(style);
   }
-  const str = String(yearOrDate || '');
-  const bce = str.match(/(\d+)\s*BCE/i);
-  if (bce) {
-    const d = new Date(0);
-    d.setUTCFullYear(-parseInt(bce[1], 10), 0, 1);
-    return d.getTime();
-  }
-  const yr = str.match(/(\d{3,4})/);
-  if (yr) {
-    const d = new Date(0);
-    d.setUTCFullYear(parseInt(yr[1], 10), 0, 1);
-    return d.getTime();
-  }
-  return Date.UTC(2025, 0, 1);
+  style.textContent = `
+    @media (min-width: 1024px) {
+      .lg\\:grid-cols-12 { grid-template-columns: ${pct}% ${100 - pct}%; }
+      .lg\\:grid-cols-12 > .lg\\:col-span-5,
+      .lg\\:grid-cols-12 > .lg\\:col-span-6,
+      .lg\\:grid-cols-12 > .lg\\:col-span-7 { grid-column: auto; }
+    }
+    @media (max-width: 767px) {
+      .maplibregl-map { min-height: 260px; }
+    }
+    ${
+      hideTimeline
+        ? `[data-chrono-timeline], .chrono-timeline, [data-el="timeline"] { display: none; }`
+        : ''
+    }
+  `;
+  window.dispatchEvent(new Event('resize'));
 }
 
-/**
- * Synthesize a ChronoDataset conforming to @micropasts/chrono-manifest's specification
- * from the active story's beats (IIIF, 3D GLB, Linked Art) and timeline events.
- */
-function buildChronoDatasetFromStory(story) {
-  if (!story) return null;
-  const beats = flattenBeats(story);
-  const events = story.timeline?.events || [];
-  const eventsById = new Map(events.map((e) => [e.id, e]));
-  const coveredEventIds = new Set();
-
-  const items = [];
-
-  // 1. Include all beats that have a date (directly or via timelineEventId) or media
-  beats.forEach((b) => {
-    const evt = b.timelineEventId ? eventsById.get(b.timelineEventId) : null;
-    const dateLabel = b.date || evt?.date || '';
-    const lat = Number.isFinite(b.location?.lat) ? b.location.lat : evt?.lat;
-    const lng = Number.isFinite(b.location?.lng) ? b.location.lng : evt?.lng;
-
-    let mediaType = 'map';
-    if (b.viewer === 'iiif' && b.src) mediaType = 'iiif';
-    else if (b.viewer === 'glb' && b.src) mediaType = '3d';
-    else if (b.viewer === 'linked-art' && (b.src || b.data)) mediaType = 'linked-art';
-
-    if (!dateLabel && mediaType === 'map') return;
-    if (evt?.id) coveredEventIds.add(evt.id);
-
-    items.push({
-      id: b.id,
-      title: localize(b.title),
-      displayDate: dateLabel || 'Undated',
-      start: yearToTimestamp(b.date || (evt?.year ?? evt?.date)),
-      summary: b.caption || localize(b.narrative).slice(0, 220) || '',
-      location:
-        Number.isFinite(lat) && Number.isFinite(lng)
-          ? { lat, lng, zoom: 5 }
-          : undefined,
-      media: {
-        type: mediaType,
-        sourceUrl: b.src || b.data?.id || '',
-      },
-      raw: b.data || undefined,
-    });
-  });
-
-  // 2. Include all remaining dated timeline events (with or without geolocation)
-  events.forEach((evt) => {
-    if (!evt?.date || coveredEventIds.has(evt.id)) return;
-    items.push({
-      id: evt.id,
-      title: evt.title || evt.id,
-      displayDate: evt.date,
-      start: yearToTimestamp(evt.year ?? evt.date),
-      summary: [evt.actor, evt.place].filter(Boolean).join(' · '),
-      location:
-        Number.isFinite(evt.lat) && Number.isFinite(evt.lng)
-          ? { lat: evt.lat, lng: evt.lng, zoom: 5 }
-          : undefined,
-      media: {
-        type: 'map',
-        sourceUrl: '',
-      },
-      raw: evt,
-    });
-  });
-
-  if (items.length === 0) return null;
-  items.sort((a, b) => a.start - b.start);
-
-  return {
-    id: `${story.id || 'story'}-chrono`,
-    title: localize(story.title) || 'Story ChronoManifest',
-    subtitle: localize(story.subtitle) || 'Synchronized spatio-temporal resources',
-    format: 'mixed',
-    items,
-  };
+function removeMapWidthStyle(el) {
+  const root = el?.shadowRoot || el;
+  const style = root?.querySelector?.(`#${CHRONO_STYLE_ID}`);
+  if (style?.parentNode) {
+    style.parentNode.removeChild(style);
+  }
 }
 
 export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
   const wrapperRef = useRef(null);
   const containerRef = useRef(null);
   const elRef = useRef(null);
+  const dragCleanupRef = useRef(null);
+  const latestRef = useRef({ viewState, beatId: beat.id, onInteraction });
+  latestRef.current = { viewState, beatId: beat.id, onInteraction };
+
   const [pkgState, setPkgState] = useState({ checked: false, available: false, tag: null });
   const [mapWidthPct, setMapWidthPct] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [timelineCollapsed, setTimelineCollapsed] = useState(false);
+  const layoutRef = useRef({ mapWidthPct, timelineCollapsed });
+  layoutRef.current = { mapWidthPct, timelineCollapsed };
 
   const synthesizedDataset = useMemo(() => buildChronoDatasetFromStory(story), [story]);
-
-  const applyMapWidthStyle = (el, pct, hideTimeline) => {
-    const root = el?.shadowRoot || el;
-    if (!root) return;
-    let style = root.querySelector?.('#story-viewer-chrono-layout');
-    if (!style) {
-      style = document.createElement('style');
-      style.id = 'story-viewer-chrono-layout';
-      root.appendChild(style);
-    }
-    style.textContent = `
-      @media (min-width: 1024px) {
-        .lg\\:grid-cols-12 { grid-template-columns: ${pct}% ${100 - pct}% !important; }
-        .lg\\:grid-cols-12 > .lg\\:col-span-5,
-        .lg\\:grid-cols-12 > .lg\\:col-span-6,
-        .lg\\:grid-cols-12 > .lg\\:col-span-7 { grid-column: auto !important; }
-      }
-      @media (max-width: 767px) {
-        .maplibregl-map { min-height: 260px !important; }
-      }
-      ${
-        hideTimeline
-          ? `[data-chrono-timeline], .chrono-timeline, footer, [aria-label*="timeline" i], [aria-label*="Timeline" i] { display: none !important; }`
-          : ''
-      }
-    `;
-    window.dispatchEvent(new Event('resize'));
-  };
 
   useEffect(() => {
     if (elRef.current) {
@@ -149,9 +72,19 @@ export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
     }
   }, [mapWidthPct, timelineCollapsed]);
 
+  // Ensure any active drag window listeners are always removed on unmount
+  useEffect(() => {
+    return () => {
+      dragCleanupRef.current?.();
+      dragCleanupRef.current = null;
+    };
+  }, []);
+
   const handleStartDrag = (e) => {
     e.preventDefault();
+    dragCleanupRef.current?.();
     setDragging(true);
+
     const onMove = (ev) => {
       const rect = wrapperRef.current?.getBoundingClientRect();
       if (!rect || rect.width <= 0) return;
@@ -159,14 +92,24 @@ export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
       const rawPct = ((clientX - rect.left) / rect.width) * 100;
       setMapWidthPct(Math.round(Math.max(35, Math.min(85, rawPct))));
     };
-    const onUp = () => {
-      setDragging(false);
+
+    const cleanup = () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      dragCleanupRef.current = null;
+    };
+
+    const onUp = () => {
+      cleanup();
+      setDragging(false);
       window.dispatchEvent(new Event('resize'));
     };
+
+    dragCleanupRef.current = cleanup;
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
   };
 
   useEffect(() => {
@@ -179,6 +122,7 @@ export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
     };
   }, []);
 
+  // Mount effect: recreate the custom element only when package or data source changes
   useEffect(() => {
     if (!pkgState.available || !pkgState.tag || !containerRef.current) return undefined;
     const el = document.createElement(pkgState.tag);
@@ -188,8 +132,8 @@ export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
       el.initialData = beat.data || synthesizedDataset;
     }
     el.setAttribute('theme', theme === 'light' ? 'light' : 'dark');
-    if (viewState.selectedEntityId) {
-      el.setAttribute('initial-item-id', viewState.selectedEntityId);
+    if (latestRef.current.viewState?.selectedEntityId) {
+      el.setAttribute('initial-item-id', latestRef.current.viewState.selectedEntityId);
     }
     el.setAttribute('show-ingest', 'false');
     el.setAttribute('show-theme-toggle', 'false');
@@ -199,24 +143,42 @@ export function ChronoStage({ story, beat, viewState, theme, onInteraction }) {
     el.style.display = 'block';
 
     const onPointer = () => {
-      onInteraction?.({ selectedEntityId: viewState.selectedEntityId || beat.id });
+      const { viewState: vs, beatId, onInteraction: cb } = latestRef.current;
+      cb?.({ selectedEntityId: vs?.selectedEntityId || beatId });
     };
     el.addEventListener('pointerdown', onPointer);
     const host = containerRef.current;
     elRef.current = el;
     host.appendChild(el);
 
-    const timer = setTimeout(() => applyMapWidthStyle(el, mapWidthPct, timelineCollapsed), 120);
+    const rafId = requestAnimationFrame(() => {
+      if (elRef.current === el) {
+        applyMapWidthStyle(el, layoutRef.current.mapWidthPct, layoutRef.current.timelineCollapsed);
+      }
+    });
 
     return () => {
-      clearTimeout(timer);
-      elRef.current = null;
+      cancelAnimationFrame(rafId);
+      removeMapWidthStyle(el);
+      if (elRef.current === el) elRef.current = null;
       el.removeEventListener('pointerdown', onPointer);
-      queueMicrotask(() => {
-        if (el.parentNode === host) host.removeChild(el);
-      });
+      if (el.parentNode === host) {
+        host.removeChild(el);
+      }
     };
-  }, [pkgState, beat.src, beat.data, synthesizedDataset, theme, viewState.selectedEntityId]);
+  }, [pkgState, beat.src, beat.data, synthesizedDataset]);
+
+  // Prop-sync effect: update theme and selected entity without remounting
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return;
+    el.setAttribute('theme', theme === 'light' ? 'light' : 'dark');
+    if (viewState?.selectedEntityId) {
+      el.setAttribute('initial-item-id', viewState.selectedEntityId);
+    } else {
+      el.removeAttribute('initial-item-id');
+    }
+  }, [theme, viewState?.selectedEntityId]);
 
   if (!pkgState.checked) {
     return (

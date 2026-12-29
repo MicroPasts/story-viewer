@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Clock, ChevronUp, ChevronDown } from 'lucide-react';
 import { localize } from '../schema/storyManifest';
+import { findLinkedBeat, resolveActiveTimelineEvent } from '../utils/viewerHelpers';
 
 export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', onSelectBeat }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -8,13 +9,10 @@ export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', 
   const events = timeline?.events;
   if (!Array.isArray(events) || events.length === 0) return null;
 
-  const activeEventId = activeBeat?.timelineEventId || activeBeat?.viewState?.selectedEntityId;
-  const activeEvent = events.find((e) => e.id === activeEventId) || events[0];
+  const { activeEventId, activeEvent } = resolveActiveTimelineEvent(timeline, activeBeat);
 
   const handleEventClick = (eventId) => {
-    const linkedBeat = beats.find(
-      (b) => b.timelineEventId === eventId || b.viewState?.selectedEntityId === eventId
-    );
+    const linkedBeat = findLinkedBeat(beats, eventId);
     if (linkedBeat) {
       onSelectBeat?.(linkedBeat.id);
       setMobileOpen(false);
@@ -56,9 +54,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', 
           <div className="max-h-48 overflow-y-auto overscroll-contain story-scroll border-t border-slate-200 px-3 py-2 space-y-1.5 bg-slate-50">
             {events.map((evt) => {
               const isActive = evt.id === activeEventId;
-              const hasBeat = beats.some(
-                (b) => b.timelineEventId === evt.id || b.viewState?.selectedEntityId === evt.id
-              );
+              const hasBeat = Boolean(findLinkedBeat(beats, evt.id));
               return (
                 <button
                   key={evt.id}
@@ -98,9 +94,7 @@ export function TimelineStrip({ timeline, beats, activeBeat, activeLang = 'en', 
             <div className="flex items-center gap-1.5">
           {events.map((evt) => {
             const isActive = evt.id === activeEventId;
-            const hasBeat = beats.some(
-              (b) => b.timelineEventId === evt.id || b.viewState?.selectedEntityId === evt.id
-            );
+            const hasBeat = Boolean(findLinkedBeat(beats, evt.id));
             return (
               <button
                 key={evt.id}

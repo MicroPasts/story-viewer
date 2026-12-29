@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Camera, Copy, Check, Download, X } from 'lucide-react';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { applyViewStateToStory, downloadJsonFile } from '../utils/viewerHelpers';
 
 export function BeatAuthorDrawer({
   isOpen,
@@ -9,46 +11,12 @@ export function BeatAuthorDrawer({
   onCaptureViewState,
   onClose,
 }) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyFeedback(1800);
 
   if (!isOpen || !activeBeat) return null;
 
-  const updatedStory = story
-    ? {
-        ...story,
-        chapters: story.chapters.map((ch) => ({
-          ...ch,
-          beats: ch.beats.map((b) =>
-            b.id === activeBeat.id ? { ...b, viewState: liveViewState } : b
-          ),
-        })),
-      }
-    : null;
-
+  const updatedStory = applyViewStateToStory(story, activeBeat.id, liveViewState);
   const payload = JSON.stringify(liveViewState || {}, null, 2);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(payload);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard may be restricted
-    }
-  };
-
-  const handleDownload = () => {
-    if (!updatedStory) return;
-    const blob = new Blob([JSON.stringify(updatedStory, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${updatedStory.id || 'story'}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   return (
     <aside
@@ -90,7 +58,7 @@ export function BeatAuthorDrawer({
 
         <button
           type="button"
-          onClick={handleCopy}
+          onClick={() => copy(payload)}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-neutral-700 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-neutral-800 text-xs font-medium transition-colors"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -100,7 +68,7 @@ export function BeatAuthorDrawer({
         {updatedStory && (
           <button
             type="button"
-            onClick={handleDownload}
+            onClick={() => downloadJsonFile(updatedStory, `${updatedStory.id || 'story'}.json`)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-neutral-700 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-neutral-800 text-xs font-medium transition-colors"
           >
             <Download className="w-3.5 h-3.5" />

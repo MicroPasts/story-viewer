@@ -1,49 +1,22 @@
 import React, { useState } from 'react';
 import { X, Copy, Check, Link2 } from 'lucide-react';
-import { localize } from '../schema/storyManifest';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { buildCitations } from '../utils/viewerHelpers';
+
+const CITATION_TABS = [
+  { id: 'apa', label: 'APA' },
+  { id: 'chicago', label: 'Chicago' },
+  { id: 'bibtex', label: 'BibTeX' },
+];
 
 export function CitationModal({ isOpen, story, activeBeat, activeLang = 'en', onClose }) {
-  const [format, setFormat] = useState('apa'); // 'apa' | 'chicago' | 'bibtex'
-  const [copied, setCopied] = useState(false);
+  const [format, setFormat] = useState('apa');
+  const { copied, copy } = useCopyFeedback(1800);
 
   if (!isOpen || !story) return null;
 
-  const title = localize(story.title, activeLang) || 'Untitled Exhibition';
-  const beatTitle = activeBeat ? localize(activeBeat.title, activeLang) : '';
-  const author = story.author || story.institution || 'MicroPasts Contributors';
-  const institution = story.institution || 'Digital Heritage Archive';
-  const year = new Date().getFullYear();
-  const baseUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}${window.location.pathname}`
-      : 'https://micropasts.org';
-  const permalink = activeBeat
-    ? `${baseUrl}#beat=${encodeURIComponent(activeBeat.id)}`
-    : baseUrl;
-
-  const citations = {
-    apa: `${author}. (${year}). ${beatTitle ? `${beatTitle}. In ` : ''}${title}. ${institution}. ${permalink}`,
-    chicago: `${author}. "${beatTitle || title}." In ${title}. ${institution}, ${year}. ${permalink}.`,
-    bibtex: `@misc{${(story.id || 'exhibition').replace(/[^a-zA-Z0-9_-]/g, '_')}_${year},
-  author = {${author}},
-  title = {${beatTitle ? `${beatTitle} — ${title}` : title}},
-  howpublished = {${institution}},
-  year = {${year}},
-  url = {${permalink}}
-}`,
-  };
-
+  const citations = buildCitations(story, activeBeat, activeLang);
   const activeText = citations[format] || citations.apa;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(activeText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // ignore
-    }
-  };
 
   return (
     <div
@@ -67,11 +40,7 @@ export function CitationModal({ isOpen, story, activeBeat, activeLang = 'en', on
 
         <div className="p-4 space-y-3">
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Citation format">
-            {[
-              { id: 'apa', label: 'APA' },
-              { id: 'chicago', label: 'Chicago' },
-              { id: 'bibtex', label: 'BibTeX' },
-            ].map((tab) => (
+            {CITATION_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -96,11 +65,11 @@ export function CitationModal({ isOpen, story, activeBeat, activeLang = 'en', on
           <div className="flex items-center justify-between gap-2 pt-1">
             <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 truncate">
               <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">{permalink}</span>
+              <span className="truncate">{citations.permalink}</span>
             </span>
             <button
               type="button"
-              onClick={handleCopy}
+              onClick={() => copy(activeText)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}

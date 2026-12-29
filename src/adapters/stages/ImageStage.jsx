@@ -21,7 +21,7 @@ export function ImageStage({ beat, viewState = {}, activeLang = 'en' }) {
   const captionText =
     localize(beat.caption, activeLang) || localize(viewState.overlayCaption, activeLang) || '';
   const creditText = localize(viewState.overlayCredit, activeLang) || '';
-  const imageFit = viewState.imageFit === 'contain' ? 'object-contain' : 'object-cover';
+  const imageFit = viewState.imageFit === 'cover' ? 'object-cover' : 'object-contain';
   const positionKey = POSITION_CLASSES[viewState.captionPosition]
     ? viewState.captionPosition
     : 'bottom-right';
@@ -45,11 +45,11 @@ export function ImageStage({ beat, viewState = {}, activeLang = 'en' }) {
   }
 
   return (
-    <figure className="relative w-full h-full overflow-hidden bg-slate-950 select-none">
+    <figure className="relative w-full h-full overflow-hidden bg-slate-950">
       <img
         src={imgSrc}
         alt={altText}
-        className={`w-full h-full ${imageFit} block`}
+        className={`w-full h-full ${imageFit} block select-none`}
       />
 
       {/* Subtle bottom gradient scrim to ensure caption legibility over bright photography */}

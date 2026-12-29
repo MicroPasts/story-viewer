@@ -5,6 +5,7 @@ import { useAudioCue } from '../hooks/useAudioCue';
 import { renderMarkdown } from '../utils/markdownRenderer';
 import { MediaPlayer } from '../utils/mediaEmbed';
 import { localize } from '../schema/storyManifest';
+import { padBeatNumber, toPlainSnippet } from '../utils/viewerHelpers';
 
 const BADGE_STYLES = {
   iiif: 'text-teal-900 bg-teal-50 border border-teal-300',
@@ -18,21 +19,6 @@ const BADGE_STYLES = {
   image: 'text-sky-900 bg-sky-50 border border-sky-300',
   splat: 'text-fuchsia-900 bg-fuchsia-50 border border-fuchsia-300',
 };
-
-function toPlainSnippet(markdown, maxLen = 145) {
-  const plain = String(markdown || '')
-    .replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^>\s*/gm, '')
-    .replace(/^[-*+]\s+/gm, '')
-    .replace(/[*_`~]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (plain.length <= maxLen) return plain;
-  return `${plain.slice(0, maxLen).trim()}…`;
-}
 
 function BeatCard({
   beat,
@@ -96,7 +82,7 @@ function BeatCard({
           {adapter?.label || beat.viewer}
         </span>
         <span className="text-[11px] font-mono text-slate-700 font-medium">
-          {String(beat.globalIndex + 1).padStart(2, '0')}
+          {padBeatNumber(beat.globalIndex)}
         </span>
       </div>
 
@@ -343,6 +329,26 @@ export function NarrativeRail({
   const progressPct = beats.length > 0 ? Math.round(((activeBeatIndex + 1) / beats.length) * 100) : 0;
   const isFolio = layout === 'folio';
 
+  const renderChapterBeats = (chapter) =>
+    chapter.beats.map((beat) => {
+      const flat = beats.find((b) => b.id === beat.id) || beat;
+      return (
+        <BeatCard
+          key={beat.id}
+          beat={flat}
+          isActive={beat.id === activeBeatId}
+          registerRef={registerCardRef(beat.id)}
+          onSelect={() => onSelectBeat(beat.id)}
+          activeLang={activeLang}
+          onFocusHotspot={onFocusHotspot}
+          activeHotspotId={activeHotspotId}
+          onClearHotspot={onClearHotspot}
+          manifestHotspots={manifestHotspotsByBeat[beat.id] || []}
+          isFolio={isFolio}
+        />
+      );
+    });
+
   if (isFolio) {
     return (
       <nav
@@ -378,24 +384,7 @@ export function NarrativeRail({
                 </h2>
               </div>
 
-              {chapter.beats.map((beat) => {
-                const flat = beats.find((b) => b.id === beat.id) || beat;
-                return (
-                  <BeatCard
-                    key={beat.id}
-                    beat={flat}
-                    isActive={beat.id === activeBeatId}
-                    registerRef={registerCardRef(beat.id)}
-                    onSelect={() => onSelectBeat(beat.id)}
-                    activeLang={activeLang}
-                    onFocusHotspot={onFocusHotspot}
-                    activeHotspotId={activeHotspotId}
-                    onClearHotspot={onClearHotspot}
-                    manifestHotspots={manifestHotspotsByBeat[beat.id] || []}
-                    isFolio
-                  />
-                );
-              })}
+              {renderChapterBeats(chapter)}
             </section>
           ))}
         </div>
@@ -439,25 +428,7 @@ export function NarrativeRail({
             </h2>
           </div>
 
-          <div className="space-y-2.5">
-            {chapter.beats.map((beat) => {
-              const flat = beats.find((b) => b.id === beat.id) || beat;
-              return (
-                <BeatCard
-                  key={beat.id}
-                  beat={flat}
-                  isActive={beat.id === activeBeatId}
-                  registerRef={registerCardRef(beat.id)}
-                  onSelect={() => onSelectBeat(beat.id)}
-                  activeLang={activeLang}
-                  onFocusHotspot={onFocusHotspot}
-                  activeHotspotId={activeHotspotId}
-                  onClearHotspot={onClearHotspot}
-                  manifestHotspots={manifestHotspotsByBeat[beat.id] || []}
-                />
-              );
-            })}
-          </div>
+          <div className="space-y-2.5">{renderChapterBeats(chapter)}</div>
         </section>
       ))}
     </nav>

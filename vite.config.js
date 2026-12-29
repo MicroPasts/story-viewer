@@ -17,12 +17,19 @@ const OPTIONAL_MICROPASTS_PEERS = [
   '@micropasts/rti-viewer/web-component',
   '@micropasts/chrono-manifest',
   '@micropasts/chrono-manifest/web-component',
+  '@micropasts/splat-viewer',
 ];
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react({ include: /\.[jt]sx?$/ })],
-  define: {
-    'process.env.NODE_ENV': JSON.stringify('production'),
+  define:
+    mode === 'test'
+      ? undefined
+      : {
+          'process.env.NODE_ENV': JSON.stringify('production'),
+        },
+  test: {
+    include: ['tests/**/*.test.{js,jsx}'],
   },
   build: {
     lib: {
@@ -58,4 +65,4 @@ export default defineConfig({
     sourcemap: true,
     emptyOutDir: true,
   },
-});
+}));

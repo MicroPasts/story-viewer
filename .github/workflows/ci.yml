@@ -52,3 +52,28 @@ jobs:
           test -f docs/index.html
           test -f docs/demo.html
           test -f docs/docs.html
+
+  e2e:
+    name: Playwright E2E
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build multi-page docs & demo site
+        run: npm run build:docs
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e

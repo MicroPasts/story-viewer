@@ -280,6 +280,13 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
   const manifestLoadedRef = useRef(false);
   const latestViewStateRef = useRef(viewState);
   latestViewStateRef.current = viewState;
+  const latestCallbacksRef = useRef({ onInteraction, onManifestHotspots });
+  latestCallbacksRef.current = { onInteraction, onManifestHotspots };
+
+  const regionBoxKey =
+    Array.isArray(viewState?.regionBox) && viewState.regionBox.length === 4
+      ? viewState.regionBox.join(',')
+      : '';
 
   const [pkgState, setPkgState] = useState({ checked: false, available: false, mod: null });
 
@@ -300,6 +307,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
     let cancelled = false;
     let initFocusTimer = null;
     let extAnnoTimer = null;
+    const fetchController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     manifestLoadedRef.current = false;
     parsedManifestRef.current = null;
     canvasSizesRef.current = [];
@@ -310,7 +318,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
       const fromRaw = raw ? extractIiifHotspots(raw) : [];
       const extracted = fromParsed.length >= fromRaw.length ? fromParsed : fromRaw;
       if (extracted.length > 0) {
-        onManifestHotspots?.(beat.id, extracted);
+        latestCallbacksRef.current.onManifestHotspots?.(beat.id, extracted);
       }
     };
 
@@ -324,6 +332,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
       externalViewers: false,
       onManifestLoad: (parsedManifest, rawManifest) => {
         if (cancelled) return;
+        fetchController?.abort();
         viewerRef.current?.osdController?.setAnnotationsVisible?.(false);
         parsedManifestRef.current = parsedManifest || null;
         canvasSizesRef.current = getCanvasMeta(parsedManifest, rawManifest);
@@ -367,9 +376,10 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
     viewer.osdController?.setAnnotationsVisible?.(false);
     viewerRef.current = viewer;
 
-    // Fallback fetch in case manifest has inline annotations not yet surfaced
+    // Fallback fetch in case manifest has inline annotations not yet surfaced;
+    // aborted automatically once onManifestLoad fires or on unmount.
     if (beat.src) {
-      fetch(beat.src)
+      fetch(beat.src, fetchController ? { signal: fetchController.signal } : undefined)
         .then((r) => (r.ok ? r.json() : null))
         .then((rawManifest) => {
           if (cancelled || !rawManifest) return;
@@ -384,7 +394,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
     }
 
     const handlePointer = () => {
-      onInteraction?.({
+      latestCallbacksRef.current.onInteraction?.({
         canvasIndex: latestViewStateRef.current?.canvasIndex ?? 0,
         regionBox: latestViewStateRef.current?.regionBox,
       });
@@ -393,6 +403,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
 
     return () => {
       cancelled = true;
+      fetchController?.abort();
       clearTimeout(initFocusTimer);
       clearTimeout(extAnnoTimer);
       host.removeEventListener('pointerdown', handlePointer);
@@ -415,7 +426,7 @@ export function IIIFStage({ beat, viewState, theme, onInteraction, onManifestHot
     applyRegionFocus(viewer, viewState, canvasSizesRef.current);
   }, [
     viewState?.canvasIndex,
-    JSON.stringify(viewState?.regionBox),
+    regionBoxKey,
     viewState?._highlightRegion,
     viewState?._focusNonce,
   ]);
